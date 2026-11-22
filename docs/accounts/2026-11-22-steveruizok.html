@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@steveruizok（Steve Ruiz） · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-b.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 把修bug写成提示词</span>
+    <h1>@steveruizok（Steve Ruiz）</h1>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/steveruizok</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-11-22 ~09:15 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Steve Ruiz / @steveruizok</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2010-03-12（约 16 年 8 个月）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>64969 / 864 / 23141</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>verified=true；verified_type=blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>media=5327；listed=663</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 <strong>75.2:1</strong>，健康。Bio：founder @tldraw。站点 <a href="https://steveruiz.me">steveruiz.me</a>。用户 id：122246321。所在地 London。近采 2 页共 50 条（原创 10、引用 4、回复 32、转帖 4），覆盖 2026-11-15 04:23 至 2026-11-22 06:11 Asia/Shanghai，仍有 next_token；近 7 天约 47 条（主帖 9 / 引用 4 / 回复 30 / 转帖 4）。主帖+引用曝光中位数约 6766，书签中位数 13。判定：<strong>可学</strong>（把一周 bug 收成一条可复用的架构提示词，BIR 可到 2.38%）；玩笑和品牌锁up当调剂。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>tldraw 创始人这周最值得抄的不是画布 Demo，而是他把「上周修过的 bug」喂回模型，问：如果重来，怎样的架构能让这些问题不再出现。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 极简，只说自己是 tldraw 创始人。外链个人站。</li>
+<li><strong>时间线实际：</strong> 近窗同时在推进手写应用的跨端正确性（iOS / Web / Android）、拿 canvas 给 agent 当工作面、偶尔秀 lockup 和星期五文案。回复极多，像工作室门厅。</li>
+<li><strong>目标受众：</strong> 做画布、本地协作和「AI 要在画布上干活」的产品工程师。</li>
+<li><strong>差异点 / 人设钩子：</strong> 他不把一周修 bug 写成苦情，而写成一条别人能直接贴进对话的提示词。这是把现场经验产品化。</li>
+<li><strong>与 Bio 的错位：</strong> 没有。简介是产品，时间线是还在自己修正确性的人。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>把修 bug 写成可复用提示词</td>
+<td>低条数、最高资产</td>
+<td><a href="https://x.com/steveruizok/status/2124233664326467953">用上周 bugfix 倒逼架构</a></td>
+<td>17543 曝 / 438 赞 / 8 回复 / 418 藏，BIR≈2.383%</td>
+</tr>
+<tr>
+<td>跨端正确性的长复盘</td>
+<td>中</td>
+<td><a href="https://x.com/steveruizok/status/2122608443563352564">一周消灭 iOS/Web/Android 的正确性与一致性问题</a></td>
+<td>7381 曝 / 116 赞 / 13 回复 / 79 藏，BIR≈1.070%</td>
+</tr>
+<tr>
+<td>Agent × Canvas 的再确认</td>
+<td>中</td>
+<td><a href="https://x.com/steveruizok/status/2122447885702778899">a canvas? for working with agents??</a></td>
+<td>22742 曝 / 485 赞 / 19 回复 / 259 藏，BIR≈1.139%</td>
+</tr>
+<tr>
+<td>工程师幽默 / 品牌物件</td>
+<td>中</td>
+<td><a href="https://x.com/steveruizok/status/2122091242821402804">React 该设千年奖</a></td>
+<td>37247 曝 / 312 赞 / 14 回复 / 122 藏，BIR≈0.328%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>近采主帖+引用按<strong>曝光</strong>取 Top5。书签冠军也在名单里。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/steveruizok/status/2122091242821402804">we need a millennium prize for react</a>（2026-11-16 06:15 Asia/Shanghai，附视频）</td>
+<td>37247</td>
+<td>312</td>
+<td>14</td>
+<td>可学钩子是夸张主张 + 演示；BIR 仅 0.328%，更多是圈内会心一笑，不是可执行资产。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/steveruizok/status/2122447885702778899">引用：a canvas? for working with agents??</a>（2026-11-17 05:53）</td>
+<td>22742</td>
+<td>485</td>
+<td>19</td>
+<td>可学：两个问号把行业动向收成一句定位。BIR≈1.139%。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/steveruizok/status/2124233664326467953">sadly the hundreds of correctness bugs were worth it just to prompt: 用上周 bugfix 倒逼架构</a>（2026-11-22 04:09）</td>
+<td>17543</td>
+<td>438</td>
+<td>8</td>
+<td>可学：提示词全文可抄。BIR≈2.383%，近窗（也几乎是整批里）最高书签率。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/steveruizok/status/2123797715616178501">outrageously proud of this lockup</a>（2026-11-20 23:16）</td>
+<td>9316</td>
+<td>204</td>
+<td>15</td>
+<td>可学调剂：工艺品可以秀，但 BIR 0.386%，别当成增长主菜。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/steveruizok/status/2123864328449454466">A canvas? For managing Claude??</a>（2026-11-21 03:41）</td>
+<td>8110</td>
+<td>104</td>
+<td>4</td>
+<td>与第 2 条同构，强化定位。BIR≈0.727%。</td>
+</tr>
+</tbody>
+</table>
+<p>应与第 3 条连读的是前几天那条长复盘：<a href="https://x.com/steveruizok/status/2122608443563352564">一周修跨端正确性后，让各模型研究并给防漂移架构</a>（2026-11-17 16:31，7381 曝 / 79 藏，BIR≈1.070%）。他先写出两类 bug（await 之后的权限/状态、三端行为漂移），再得到「把应用逻辑几乎全部下沉到 Rust 状态机，客户端只负责事件和渲染」的结论。第 3 条是把这周功课收成一句提示词。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天约 47 条，50 条窗口几乎全在一周内。</li>
+<li>主帖+引用 : 回复 ≈ 14 : 32，回复是维护产品社区的工时。</li>
+<li>时段随伦敦工作日，换算到 Asia/Shanghai 多在凌晨到上午。</li>
+<li>高频来自回复，主帖仍然「有东西才发」——一周里真正的资产就那几条复盘。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li>粉关比约 75.2:1，健康。</li>
+<li>回复工时很高，用来把 tldraw / 画布讨论留在附近。</li>
+<li>钩子：可复制提示词、反问句定位、工程师自嘲（探索用户边界：开始分片上传然后在另一个标签页登出）。</li>
+<li>平台激励：蓝标；视频和锁屏图帮忙打开，但收藏仍流向文字资产。</li>
+<li>擦边：无。</li>
+<li>跨平台：个人站、tldraw 产品，漏斗清楚。</li>
+<li>其他：同一主题先写长复盘、再写一句可抄提示词，是连续两天的漏斗，不是单条爆款运气。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（收藏向）</th>
+<th>虚荣曝光</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/steveruizok/status/2124233664326467953">用上周 bug 倒逼架构的提示词</a></td>
+<td><a href="https://x.com/steveruizok/status/2122091242821402804">React 千年奖</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>一句可粘贴的 prompt，前置「这些 bug 值回票价」</td>
+<td>夸张主张 + 视频</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>1.8 万曝、418 藏，BIR≈2.383%</td>
+<td>3.7 万曝、122 藏，BIR≈0.328%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>本周最高曝光不是最值得抄的。<strong>能被别人明天就用上的句子</strong>，书签率可以高过「行业段子」一个数量级。</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>低曝光对照如 <a href="https://x.com/steveruizok/status/2123883873474171360">friday night copywriting</a>（2082 曝 / 3 藏）不构成资产，略过即可。重点是：同一周里，修 bug 的过程文案远比功能演示更值得藏。</p>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>把一周缺陷收成架构提示词</strong> → 微李玩AI / 院内助手：周五把本周 LIS 或小程序的修复列表丢给模型，问「如果重来，哪些结构能让这些问题不再出现」。</li>
+<li><strong>先写清 bug 的类型，再要方案</strong> → AI 入企：他先分成「await 后状态失效」和「三端行为漂移」两类，模型才给得出「逻辑下沉到状态机」的建议。不要只扔一句「帮我重构」。</li>
+<li><strong>用反问句给产品定位</strong> → 微李玩AI：「一块画布？用来跟 agent 一起工作？？」比功能清单更容易被转发收藏。</li>
+<li><strong>长复盘和一句可抄提示词拆成两条</strong> → 先写过程，再把过程收成工具，让不同阅读深度的人都能拿走。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>圈内幽默（千年奖、过期的 20 万英镑云积分）能加热，但书签率一般，不宜当主菜。</li>
+<li>回复密度高，小账号照搬会变成无效串门。</li>
+<li>提示词有效的前提是：你真的刚修过那一周 bug。没有现场就去仿写，会变成空洞金句。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周五把最近一周的缺陷列表（LIS 出报告、检验流程、小程序交互均可）交给常用模型，使用他这条提示词的中文版，把建议写进一条微李玩AI。</li>
+<li>提问时先手工归类缺陷（状态时效 / 多端不一致 / 口径冲突），不要直接「帮我重构」。</li>
+<li>演示类视频可以发，但同一主题一定再补一条「可被复制的做法」。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据：2026-11-22 ~09:15 Asia/Shanghai；get_users_posts 2 页共 50 条（仍有 next_token）。BIR = 书签 / 曝光；时间已换算 Asia/Shanghai。</li>
+<li>提示词原文要点：Look at the last week of bugfixes. If we were to start this project over from scratch, what architecture decisions or feature adjustments would totally obviate those problems?</li>
+<li>站点：<a href="https://steveruiz.me">steveruiz.me</a></li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

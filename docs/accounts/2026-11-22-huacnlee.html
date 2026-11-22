@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@huacnlee（Jason Lee） · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-c.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 开源现场数字</span>
+    <h1>@huacnlee（Jason Lee）</h1>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/huacnlee</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-11-22 ~09:15 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Jason Lee / @huacnlee</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2008-04-10（约 18 年 7 个月）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>13972 / 228 / 18261</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>verified=true；verified_type=blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>media=886；listed=186</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 <strong>61.3:1</strong>，健康。Bio 为空，站点即产品：<a href="https://nsh.dev">nsh.dev</a>（Native Shell，仓库 <a href="https://github.com/longbridge/nsh">longbridge/nsh</a>）。用户 id：14347537。近采 2 页共 46 条（原创 16、引用 5、回复 25、转帖 0），覆盖 2026-11-15 09:46 至 2026-11-21 22:49 Asia/Shanghai，仍有 next_token；近 7 天这 46 条几乎都在窗口内。主帖+引用曝光中位数约 4557，书签中位数 15——一周高强度「带数字的现场」。判定：<strong>可学</strong>（用前后对比和外部落地证明框架，而不是口号）；语言站队帖当对照。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>长桥开源建造者的施工日志：NSH 不靠「跨平台」三个字吃饭，靠「44 秒变成 0.1 秒」「2–3 天迁完」「67 人一周合 510 个 PR」。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 空白。信任不靠简介，靠域名和连续一周的演示。</li>
+<li><strong>时间线实际：</strong> 几乎全部绕着 NSH：自己做 Brewman / 麻将验证跨端，转述 Deskfolk、Noop、Eta 等外部/内部落地，发 v0.6.0 更新，夹一条 rustup 把 fork 冲掉的排障笔记。</li>
+<li><strong>目标受众：</strong> 想做桌面/多端应用、又厌倦 WebView 包袱的开发者；以及公司内正在从 GPUI 迁走的同事。</li>
+<li><strong>差异点 / 人设钩子：</strong> 他愿意把「别人迁过来之后发生了什么」写进时间线，证据链是别人的 Release Notes 和 App Store 链接，不是自夸。</li>
+<li><strong>与 Bio 的错位：</strong> 无简介，所以谈不上错位。这是产品即人设。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外部落地的前后数字</td>
+<td>高（本周主菜）</td>
+<td><a href="https://x.com/huacnlee/status/2122580382541631995">Deskfolk：Tauri 打开大 Markdown 44 秒 → NSH 0.1 秒</a></td>
+<td>8740 曝 / 111 赞 / 8 回复 / 50 藏，BIR≈0.572%</td>
+</tr>
+<tr>
+<td>内部迁移速度 + 文档/Skill 资产</td>
+<td>高</td>
+<td><a href="https://x.com/huacnlee/status/2124153298366407078">GPUI 应用迁 NSH，2–3 天</a></td>
+<td>4349 曝 / 73 赞 / 3 回复 / 40 藏，BIR≈0.920%（近窗最高书签率）</td>
+</tr>
+<tr>
+<td>自己动手的验证 Demo</td>
+<td>中</td>
+<td><a href="https://x.com/huacnlee/status/2123609273498550518">Brewman：TSX 调 Homebrew + GPU Shader 背景</a></td>
+<td>7517 曝 / 110 赞 / 13 回复 / 49 藏，BIR≈0.652%</td>
+</tr>
+<tr>
+<td>社区与体积等硬指标</td>
+<td>中</td>
+<td><a href="https://x.com/huacnlee/status/2123943947487871334">一周 67 位贡献者、510 个 PR</a></td>
+<td>4941 曝 / 92 赞 / 7 回复 / 6 藏，BIR≈0.121%（数字亮，收藏一般）</td>
+</tr>
+<tr>
+<td>语言/栈之争（对照）</td>
+<td>低</td>
+<td><a href="https://x.com/huacnlee/status/2123663376509518318">「你一直陷在 PHP 领域」</a></td>
+<td>10602 曝 / 27 赞 / 5 回复 / 17 藏，BIR≈0.160%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>近采主帖+引用按<strong>曝光</strong>取 Top5，并把书签冠军单独标出。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/huacnlee/status/2123663376509518318">引用争议：别的语言也能在进程里跑另一种语言</a>（2026-11-20 14:22 Asia/Shanghai）</td>
+<td>10602</td>
+<td>27</td>
+<td>5</td>
+<td>慎学对照：争论能把曝光抬到本周最高，BIR 只有 0.160%，且容易伤到 PHP 同行。证据在演示里，不在反驳里。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/huacnlee/status/2123609273498550518">Brewman 验证 NSH 做 macOS 应用，附仓库和视频</a>（2026-11-20 10:48）→ <a href="https://github.com/huacnlee/brewman">github.com/huacnlee/brewman</a></td>
+<td>7517</td>
+<td>110</td>
+<td>13</td>
+<td>可学：用一个真实小工具证明框架，而不是再写一篇「为什么跨端」。BIR≈0.652%。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/huacnlee/status/2123406470461206854">麻将「血战到底」：一份 TSX，六端能跑</a>（2026-11-19 21:22）→ <a href="https://nsh.dev">nsh.dev</a> / <a href="https://github.com/huacnlee/mojang">mojang</a></td>
+<td>7324</td>
+<td>72</td>
+<td>6</td>
+<td>可学：用一个好玩、可打开的东西展示跨端，比特性列表更像现场。BIR≈0.355%。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/huacnlee/status/2122580382541631995">Deskfolk v0.5.0 从 Tauri 迁到 NSH：44 秒 → 0.1 秒</a>（2026-11-17 14:39）</td>
+<td>8740</td>
+<td>111</td>
+<td>8</td>
+<td>可学：钩子是别人的前后数字。BIR≈0.572%。按曝光应排更高，按收藏也强。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/huacnlee/status/2123943947487871334">一周 67 位贡献者、合并 510 个 PR；同事从 5–6 人扩开</a>（2026-11-21 08:57）</td>
+<td>4941</td>
+<td>92</td>
+<td>7</td>
+<td>可学：社区数字要带「以前只有多少人」的基线。BIR 仅 0.121%——开源战报赞多、藏少，不如迁移故事。</td>
+</tr>
+</tbody>
+</table>
+<p>书签冠军不在曝光 Top5 里：<a href="https://x.com/huacnlee/status/2124153298366407078">内部应用 2–3 天迁完，因组件和 Skill 已经备好</a>（2026-11-21 22:49，4349 曝 / 73 赞 / 40 藏，BIR≈0.920%）。可学点是「资产复用让迁移变短」，不是「我们很快」。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天这 46 条几乎全部落在窗口内（主帖 16 / 引用 5 / 回复 25）：一周施工高峰。</li>
+<li>主帖+引用 : 回复 ≈ 21 : 25，回复多在解答 NSH 细节。</li>
+<li>时段以东亚白天到晚间为主。</li>
+<li>高频来自真实发版和外部案例，不是模板短句。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li>粉关比约 61.3:1，健康。</li>
+<li>回复工时：高，用来把框架问答留在自己的时间线。</li>
+<li>钩子：前后对比（44s→0.1s、23.0 MB→9.7 MB、2–3 天）、可点开的 Demo、App Store 链接。</li>
+<li>平台激励：蓝标；英文发版帖与中文现场混发，便于出海读者。</li>
+<li>擦边：无。语言之争是唯一的情绪流量。</li>
+<li>跨平台：nsh.dev、GitHub、App Store（<a href="https://apps.apple.com/sg/app/noop-agent/id6835723652">Noop 含 OTA 仍过审</a>），漏斗完整。</li>
+<li>其他：把以前 GPUI Kit 的积累写成「迁得快的原因」，是在公开资产负债表。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（收藏向）</th>
+<th>平帖 / 虚荣曝光</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/huacnlee/status/2124153298366407078">2–3 天迁完</a></td>
+<td><a href="https://x.com/huacnlee/status/2123663376509518318">PHP 领域之争</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>引用他人迁移 + 解释「因为组件、文档、Skill 已经在」</td>
+<td>反驳性引用，对栈做判断</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>4349 曝、40 藏，BIR≈0.920%</td>
+<td>10602 曝、17 藏，BIR≈0.160%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>本周最高曝光不是最值得学的。<strong>别人的前后数字和迁移时长</strong>比赢得一场语言争论更像权威资产。</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>同窗还有 <a href="https://x.com/huacnlee/status/2122672350009405469">Linux 最小应用 23.0 MB→9.7 MB（-58%）</a>（5667 曝 / 33 藏，BIR≈0.582%）和 <a href="https://x.com/huacnlee/status/2123225494695170388">Noop 过 App Store、含 OTA</a>（8116 曝 / 48 藏，BIR≈0.591%）——都是「可核对的证明」，不是态度。</p>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>用别人的前后数字为产品作证</strong> → 微李玩AI / LIS：发案例时写「原来出一份报告要 N 分钟，现在是多少」，并注明来源是客户或公开 Release Notes。</li>
+<li><strong>先做一块最小可演示的真东西</strong> → 小程序 / 定制：不要空讲技术栈，做一枚能打开的「Brewman」式小工具再开讲。</li>
+<li><strong>迁移故事要写清「为什么快」</strong> → AI 入企：2–3 天不是奇迹，是组件、文档和 Skill 提前备好。对外试点也先报清单，再报工期。</li>
+<li><strong>社区数字带基线</strong> → 开源或内部分享：写「本周 67 人 / 510 PR」之前，先写「以前只有 5–6 人」。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流风险低。</li>
+<li>信任损耗：点名某个语言社区「陷在里面」，会把本来可学的技术帖变成站队；我们做 LIS、也常写 PHP，尤其不要学这一下。</li>
+<li>开源战报（PR 数）容易变成虚荣指标，需搭配外部落地才有说服力。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周选一个真实前后对比（出报告时长、录入步数、体积、打开耗时），写成一条带来源的现场帖。</li>
+<li>若讲「AI 入企很快」，先列已经备好的模板/Skill/文档，再报工期。</li>
+<li>避免任何「某语言/某行业已经过时」的反驳帖；有不同看法，用演示回答。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据：2026-11-22 ~09:15 Asia/Shanghai；get_users_posts 2 页共 46 条（仍有 next_token）+ get_posts_by_ids。BIR = 书签 / 曝光；时间已换算 Asia/Shanghai。</li>
+<li>关键站点：<a href="https://nsh.dev">nsh.dev</a> · <a href="https://github.com/longbridge/nsh">github.com/longbridge/nsh</a></li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@onevcat（onevcat） · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-a.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · Agent同事设定</span>
+    <h1>@onevcat（onevcat）</h1>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/onevcat</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-11-22 ~09:15 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>onevcat / @onevcat</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2009-05-25（约 17 年 6 个月）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>14608 / 493 / 2676</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>verified=true；verified_type=blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>media=358；listed=218</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 <strong>29.6:1</strong>，健康。Bio：A creator creating for creators: thinking, building, evolving. 站点 <a href="https://onev.cat">onev.cat</a>。用户 id：42320751。所在地 Japan。近采 get_users_posts 2 页共 50 条（原创 11、引用 10、回复 28、转帖 1），覆盖 2026-09-05 21:03 至 2026-11-21 14:40 Asia/Shanghai，仍有 next_token。近 7 天约 6 条（主帖 1 / 引用 1 / 回复 3 / 转帖 1）。主帖+引用曝光中位数约 7372，书签中位数 5——日常不刷屏，头部被「可复用的工作规则」拉开。判定：<strong>可学</strong>（把对 agent 的约束写成别人能抄的条文，产品更新写到「新肌肉记忆」）；模型骂战当对照，不学泄愤。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>华语独立开发者里少见的「把 agent 当同事来管」的人：产品是 Prowl / sim-use，真正被收藏的却是他写进全局 AGENTS.md 的两条规矩。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 为创作者而创造。外链个人站，不挂公司头衔。</li>
+<li><strong>时间线实际：</strong> 近窗主线是 Prowl（看管 coding agent 的桌面工具）和 sim-use（给 agent 用的 iOS 模拟器 CLI）；穿插一篇「代码审核」长文，以及偶尔对模型表现的当场评价。也会转述东家 LINE ヤフー技术博文（Agent Cluster：任务数 31.6 倍、总成本只升 7.5 倍），但口吻是「还在雏形，以后再讲细节」，不是公关通稿。</li>
+<li><strong>目标受众：</strong> 自己在用 agent 写代码、又不愿把审稿权交出去的开发者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 他不贩卖「AI 取代程序员」，而是给模型立人设——「你是同事，不是奴仆」。这比再发一条评测更可迁移。</li>
+<li><strong>与 Bio 的错位：</strong> 几乎没有。简介是创作者，时间线是在做给创作者用的 agent 工具；公司基建只作为现场旁证出现。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可复用的 agent 工作规则</td>
+<td>低条数、最高资产</td>
+<td><a href="https://x.com/onevcat/status/2111629741581332856">全局 AGENTS.md 两条</a></td>
+<td>85169 曝 / 586 赞 / 46 回复 / 690 藏，BIR≈0.810%</td>
+</tr>
+<tr>
+<td>长文 / 审核方法论</td>
+<td>低条数、高收藏</td>
+<td><a href="https://x.com/onevcat/status/2106779052946382874">《一些关于开发的杂谈话题 - 代码审核》</a></td>
+<td>18250 曝 / 146 赞 / 11 回复 / 139 藏，BIR≈0.762%</td>
+</tr>
+<tr>
+<td>产品更新写成新习惯</td>
+<td>中</td>
+<td><a href="https://x.com/onevcat/status/2096794748359258414">Prowl Agent Island + Cmd+Shift+P</a></td>
+<td>7372 曝 / 41 赞 / 4 回复 / 27 藏，BIR≈0.366%</td>
+</tr>
+<tr>
+<td>模型当场评价（对照）</td>
+<td>中</td>
+<td><a href="https://x.com/onevcat/status/2115468266009502180">gpt-6.1-sol 灾难 vs Opus 5.5 领先三个月</a></td>
+<td>49574 曝 / 222 赞 / 59 回复 / 17 藏，BIR≈0.034%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖+引用中按<strong>阅读量（曝光）</strong>取 Top5。书签密度另见第 6 节。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/onevcat/status/2111629741581332856">给全局 AGENTS.md 加两条：指出用户错误；连锁 PR 用 gh stack</a>（2026-10-18 09:25 Asia/Shanghai）</td>
+<td>85169</td>
+<td>586</td>
+<td>46</td>
+<td>可学：规则本身就是钩子。「你是同事，不是奴仆」一句就能被抄走。BIR≈0.810%，近窗书签冠军。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/onevcat/status/2115468266009502180">gpt-6.1-sol 废话又蠢又慢，Opus 5.5 领先三个月</a>（2026-10-28 23:38）</td>
+<td>49574</td>
+<td>222</td>
+<td>59</td>
+<td>慎学对照：怒气能换曝光和回复，BIR 仅 0.034%。怒点会过期，条文不会。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/onevcat/status/2106779052946382874">新博客《代码审核》，时隔三年续写杂谈</a>（2026-10-05 00:10）→ <a href="https://onevcat.com/2026/10/agent-review/">onevcat.com/2026/10/agent-review/</a></td>
+<td>18250</td>
+<td>146</td>
+<td>11</td>
+<td>可学：权威资产在站点，X 只负责把「续写三年前的系列」这件事说清楚。BIR≈0.762%。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/onevcat/status/2122494224155410736">转述公司文章，称还在雏形</a>（2026-11-17 08:57）</td>
+<td>9474</td>
+<td>86</td>
+<td>8</td>
+<td>可学：引用内部成果时先降调（雏形、以后再讲细节），把数字留给原文。BIR≈0.327%。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/onevcat/status/2112764523665064413">sim-use v0.16.0：agent 可折叠 iPhone Duo、点对屏幕</a>（2026-10-21 12:34）→ <a href="https://github.com/lycorp-jp/sim-use">github.com/lycorp-jp/sim-use</a></td>
+<td>9274</td>
+<td>116</td>
+<td>11</td>
+<td>可学：版本号 + 一条新能力 + 仓库链接，发布帖也能有 BIR≈0.776%。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天约 6 条（主帖 1 / 引用 1 / 回复 3 / 转帖 1）；50 条窗口跨约两个半月，产能低而稳定。</li>
+<li>主帖+引用 : 回复 ≈ 21 : 28，回复是在维护圈子，不是互关刷屏。</li>
+<li>高峰不明显，多落在东亚白天到晚间。</li>
+<li>「看起来活跃」靠的是高质量主帖和适度串门，不是日更模板。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li>互关 / 粉关比：约 29.6:1，健康，未见互关痕迹。</li>
+<li>回复工时：有，但密度正常，不是增长引擎。</li>
+<li>钩子话术：最强的是<strong>可抄条文</strong>和<strong>具体手势</strong>（Cmd+Shift+P、折叠内屏），不是「扣 1」。</li>
+<li>平台激励：有蓝标；长文放在自己的站点，不完全依赖 X 长帖。</li>
+<li>擦边 / 猎奇：无。模型发火帖有情绪，但不是擦边。</li>
+<li>跨平台导流：产品站 prowl.cat、博客 onev.cat、GitHub 仓库，漏斗清楚。</li>
+<li>其他：偶发转述东家技术博文，用「雏形」控制预期，避免变成公司号。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款</th>
+<th>平帖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/onevcat/status/2111629741581332856">AGENTS.md 两条规矩</a></td>
+<td><a href="https://x.com/onevcat/status/2115468266009502180">gpt-6.1-sol 灾难</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>条文列表 + 一句为什么（模型比我聪明，失败多半是我犯蠢）</td>
+<td>情绪判断 + 两家模型对打</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>冷静、可执行；690 藏，BIR≈0.810%</td>
+<td>怒气足、回复 59；17 藏，BIR≈0.034%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>同一账号里，<strong>能被贴进别人配置文件的句子</strong>远比评测怒点值得收藏。高赞高评不必等于品牌资产——这条怒帖曝光接近第二，书签几乎没留下。</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>另：发布类里 <a href="https://x.com/onevcat/status/2112764523665064413">sim-use v0.16.0</a> 只有 9.3 千曝，BIR 却有 0.776%，和审核长文同一档——说明「可拿走的能力」比「更大的脾气」更能沉淀。</p>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>把对 AI 助手的要求写成全局规则，而不是一次对话里的叮嘱</strong> → 微李玩AI / 院内助手：在 AGENTS.md 或系统提示里加一条「发现业务口径或检验值互相冲突时，必须指出来，不要顺着说」。</li>
+<li><strong>产品更新写成「新肌肉记忆」</strong> → LIS / 小程序：别只发「支持某某功能」，写清入口路径和默认快捷方式，让人半天就能养成习惯。</li>
+<li><strong>长文放自己的站，X 只发续写钩子</strong> → 微李玩AI：专题或机制卡更新时，帖里只讲「时隔多久为什么又写」，正文回站点。</li>
+<li><strong>转述公司成果先降调</strong> → AI 入企：对外讲内部试点，用「还在雏形」+ 把数字留给可核对应文章，避免通稿感。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：低。</li>
+<li>信任与品牌损耗：连续模型骂战会把账号从「工具建造者」拉成「评测嘴炮」；他偶尔为之，不要当成主菜。</li>
+<li>与我们定位冲突点：东家案例可以学降调，不要把别人的 31.6 倍任务数直接写成自己的战报。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周给常用 agent 加一条「同事条款」：发现明显错误或口径冲突时必须指出，并在一条微李玩AI里公开这两条规则。</li>
+<li>下一则产品/功能更新，只写「入口在哪、快捷键是什么、用了半天发生了什么」，不写形容词。</li>
+<li>模型对比如果要发，附一条可执行建议（换模型 / 改提示 / 加约束）；只发火的帖当作反面。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据：2026-11-22 ~09:15 Asia/Shanghai；get_users_by_username + get_users_posts 2 页（单页上限 25，仍有 next_token）+ 关键帖 get_posts_by_ids。数字取公开 public_metrics，时间已换算 Asia/Shanghai。BIR = 书签 / 曝光。</li>
+<li>关键站点：<a href="https://onev.cat">onev.cat</a> · <a href="https://prowl.cat">prowl.cat</a> · <a href="https://github.com/lycorp-jp/sim-use">sim-use</a></li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
