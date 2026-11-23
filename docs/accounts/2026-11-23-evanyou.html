@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@evanyou（Evan You） · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-a.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 开源叙事与性能现场</span>
+    <h1>@evanyou（Evan You）</h1>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/evanyou</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-11-23 ~09:20 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Evan You / @evanyou</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2010-08-25（约 16 年 3 个月）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>317364 / 1961 / 13567</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>verified=true；verified_type=blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>media=474；listed=3165</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 <strong>161.8:1</strong>，健康。Bio：Husband / Father of two / Founder @voidzerodev (acq. @cloudflare) / Creator @vuejs &amp; @vite_js. Chinese-only alt: @yuxiyou。站点 <a href="https://evanyou.me">evanyou.me</a>。用户 id：182821975。所在地 Singapore。中文小号 <a href="https://x.com/yuxiyou">@yuxiyou</a>（尤雨溪，约 13.1 万粉）Bio 写明「只聊技术无关的闲话」，近窗确实是游戏与生活，不作增长教材。近采 get_users_posts 2 页共 50 条（原创 1、引用 3、回复 5、转帖 41），覆盖 2026-10-29 14:34 至 2026-11-21 07:38 Asia/Shanghai，仍有 next_token。近 7 天约 10 条（主帖 0 / 引用 1 / 回复 0 / 转帖 9）。因近窗几乎不发主帖，另用 search_posts_all：<code>from:evanyou -is:retweet -is:reply</code>、start_time=2026-08-01，取到 24 条（原创 13 / 引用 11）补主帖资产。50 条时间线里主帖+引用曝光中位数约 45728，书签中位数 50——日常靠转帖维持可见，真正被收藏的是开源与性能现场。判定：<strong>可学</strong>（学收购后开源的一句交代，和把性能数字留给可点开的发布）；近窗转帖海洋与游戏闲帖当对照，不学「靠转发显得活跃」。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>Vue / Vite 作者把 VoidZero 卖给 Cloudflare 之后，X 上最值钱的不是日常转帖，而是把「本来要商业化的东西，现在不必了，所以开源」讲清楚。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 丈夫与两个孩子的父亲；VoidZero 创始人（已被 Cloudflare 收购）；Vue 与 Vite 作者。主动指向中文小号。</li>
+<li><strong>时间线实际：</strong> 2026 年 10 月底以来的 50 条里，41 条是转帖。能进收藏夹的，几乎都是 Void 开源、X 网页改用 Vite、Oxlint 提速这类「作品现场」。英文主号负责行业位置，中文小号按他所说只聊闲话，近窗是《影之刃》与夜市，不是教程号。</li>
+<li><strong>目标受众：</strong> 前端工具链与开源基础设施的开发者、以及跟 Vite/OXC/Void 有利害关系的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 他很少亲自写长教程，一句「Let's go!!!」后面却能补上商业模式为什么变了。权威来自作品，不来自发帖频率。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 是创始人与作者，近窗时间线看起来像兴趣转帖号。错位是真的，但不要用错位否定资产帖——资产在 8–10 月的主帖/引用里，不在最近两周的转帖流里。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开源/收购叙事（低条数、最高资产）</td>
+<td>搜索窗内少数引用</td>
+<td><a href="https://x.com/evanyou/status/2110747206584267234">Void 开源：本来要做成商业产品</a></td>
+<td>52489 曝 / 1105 赞 / 19 回复 / 266 藏，BIR≈0.507%，B/L≈0.24</td>
+</tr>
+<tr>
+<td>性能现场与工具预告</td>
+<td>中</td>
+<td><a href="https://x.com/evanyou/status/2118566402911281623">X web 跑在 Vite 上</a></td>
+<td>62551 曝 / 1079 赞 / 13 回复 / 75 藏，BIR≈0.120%</td>
+</tr>
+<tr>
+<td>金句观察（高赞、低藏）</td>
+<td>中</td>
+<td><a href="https://x.com/evanyou/status/2111386137541697762">模型估两周，实际两小时</a></td>
+<td>199123 曝 / 7845 赞 / 376 回复 / 224 藏，BIR≈0.112%，B/L≈0.03</td>
+</tr>
+<tr>
+<td>游戏闲帖（对照）</td>
+<td>近窗可见</td>
+<td><a href="https://x.com/evanyou/status/2116082540415197575">谁在 WoW Forever 打 PVE 联盟</a></td>
+<td>45728 曝 / 318 赞 / 91 回复 / 7 藏，BIR≈0.015%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>搜索窗主帖+引用按<strong>阅读量</strong>排序后，游戏闲帖（「飞行汽车比 GTA6 先来」64807 曝等）按规则可入围，但无迁移价值，表中换成同窗可学资产，并在钩子里标明。书签密度另见第 6 节。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/evanyou/status/2111386137541697762">前沿模型还在估两周，任务两小时就做完了</a>（2026-10-17 17:17 Asia/Shanghai）</td>
+<td>199123</td>
+<td>7845</td>
+<td>376</td>
+<td>对照：观察金句能换赞和回复，B/L 仅 0.03。读者点了「说得对」，却没有可拿走的东西。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/evanyou/status/2110722301536915553">Anthropic 在防蒸馏，Meanwhile Bun</a>（2026-10-15 21:19）</td>
+<td>115058</td>
+<td>1160</td>
+<td>32</td>
+<td>慎学对照：两行对打有钩子，59 藏、BIR≈0.051%。立场帖会过期。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/evanyou/status/2112303772513017960">TS 编译到 native 很酷，但如果纯 TS 也能一样快</a>（2026-10-20 06:03）</td>
+<td>97178</td>
+<td>1453</td>
+<td>75</td>
+<td>可学：把路线写成一句反问，比「我们很快」具体。仍缺可点证据，所以 BIR 只有 0.073%。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/evanyou/status/2118566402911281623">X web now running on Vite，引用 22 秒→2.7 秒的重写</a>（2026-11-06 12:49）→ <a href="https://blog.x.com/en/engineering/rebuilding-the-global-town-square-from-scratch">blog.x.com 工程文</a></td>
+<td>62551</td>
+<td>1079</td>
+<td>13</td>
+<td>可学：自己只喊现场，把前后数字和 rollout 细节留给原作者。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/evanyou/status/2110747206584267234">Void 开源：收购前本打算商业化，现在不必了</a>（2026-10-15 22:58）</td>
+<td>52489</td>
+<td>1105</td>
+<td>19</td>
+<td>可学：近窗书签冠军（266 藏，BIR≈0.507%，B/L≈0.24）。一句商业模式变化 + 一句「可部署到自己的 Cloudflare 账户」。</td>
+</tr>
+</tbody>
+</table>
+<p>另：<a href="https://x.com/evanyou/status/2122875820402422064">Oxlint + tsrs，最高 7 倍、内存少 75%</a> 只有 32715 曝，但指向 <a href="https://oxc.rs/blog/2026-11-17-faster-type-aware-linting-with-tsrs">oxc.rs 博文</a>，50 藏、BIR≈0.153%——近 7 天唯一一条非转帖，靠的是引用里的数字，不是「Let's gooooo」三个词。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天约 10 条，几乎全是转帖；50 条窗口约 23 天，原创几乎停摆。</li>
+<li>主帖+引用 : 回复 : 转帖 ≈ 4 : 5 : 41。可见度靠转发，不是互关刷屏，也不是内容产能。</li>
+<li>高峰不明显，新加坡时区与北美工程发布交错。</li>
+<li>「看起来还在场」靠的是转帖；「值得学」靠的是偶尔出现的开源叙事。两者不要当成同一件事。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li>互关 / 粉关比：约 161.8:1，健康，未见互关痕迹。关注 1961，对这个量级的作者并不夸张。</li>
+<li>回复工时：近窗很少，不是增长引擎。</li>
+<li>钩子话术：最强的是<strong>模式变化的一句交代</strong>和<strong>可部署/可点开的证据</strong>；金句观察能换虚荣赞。</li>
+<li>平台激励：有蓝标。长证据放在 Void / oxc.rs / X 工程博客，不完全依赖 X 长帖。</li>
+<li>擦边 / 猎奇：无。游戏闲帖是个人生活，不是擦边流量。</li>
+<li>跨平台导流：evanyou.me、Vue/Vite/Void 生态；中文小号分流闲话，主号保持行业位置。</li>
+<li>其他：被收购后把原本的商业产品开源，是一次性、不可复制的权威事件。可学的是写法，不是去「等一次收购」。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（高藏）</th>
+<th>平帖（高赞或同窗高曝）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/evanyou/status/2110747206584267234">Void 开源</a></td>
+<td><a href="https://x.com/evanyou/status/2111386137541697762">模型估两周</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>一句「本来要卖」+ 一句「现在你可以自己部署」</td>
+<td>一句聪明的观察，没有下一步</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>高兴、可执行；266 藏，B/L≈0.24</td>
+<td>共鸣强：7845 赞、376 回复；224 藏，B/L≈0.03</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>同一账号里，<strong>能让别人明天就去部署的句子</strong>远比「模型估时不准」值得收藏。曝光第一的帖，书签密度只有开源叙事的五分之一左右。</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>WoW 闲帖 4.6 万曝只有 7 藏（BIR≈0.015%），说明粉丝也知道什么该划走。不要把个人游戏日常当成「亲近感增长策略」来临摹。</p>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>商业模式一变，就用两句话写清楚「以前怎样、现在你能拿走什么」</strong> → 微李玩AI：工具或技能开源、免费试用结束时，先讲「以前为什么收费/关闭」，再给可跟的一步（仓库、部署、提示词），不要只发「喜大普奔」。</li>
+<li><strong>自己只喊现场，把前后数字留给原报告</strong> → LIS / 输血信息化：引用医院或厂商材料时，帖里保留「22 秒→2.7 秒」这种对比，细节回可核对的原文，避免把别人的实验写成自己的战报。</li>
+<li><strong>预告写成一句可检验的反问，而不是「即将发布」</strong> → 小程序 / 产品更新：「如果查询可以不离开当前页完成，还要不要做一个新首页？」比「性能优化中」容易被记住。</li>
+<li><strong>不要把转帖当更新</strong> → 内容节奏：主号连续两周只转发，主页会看起来活跃、案卷里却没有新资产。微李玩AI 宁肯一周一条可部署的东西，也不要日更转发。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：低。</li>
+<li>信任与品牌损耗：金句观察和工具对打（Meanwhile Bun）能涨赞，也会把作者从「建造者」拉成「评测嘴炮」。他偶发，不要当主菜。</li>
+<li>与我们定位冲突点：收购后开源是他的履历事件，不能虚构在自己产品上；中文小号的游戏长评也不要学成「人设生活流」。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周若有工具、提示词或技能要公开，用 Void 那两句结构写一条：以前打算怎么用它赚钱或内部用 → 现在别人怎么立刻用上。</li>
+<li>下一则 LIS/输血功能更新，只保留一组前后数字，并把完整说明放到自己的站点或文档，X/视频里不堆形容词。</li>
+<li>检查近两周是否在用转发填充日历；如果是，删掉「保持活跃」这个目标，改成「本周留下一条可收藏的」。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据：2026-11-23 ~09:20 Asia/Shanghai；get_users_by_username + get_users_posts 2 页（单页上限 25，仍有 next_token）+ search_posts_all（from:evanyou -is:retweet -is:reply，2026-08-01 起）+ 关键帖 get_posts_by_ids。数字取公开 public_metrics，时间已换算 Asia/Shanghai。BIR = 书签 / 曝光；B/L = 书签 / 赞（接近 1 更像参考资料，远小于 1 更像情绪反应）。</li>
+<li>关键站点：<a href="https://evanyou.me">evanyou.me</a> · 中文小号 <a href="https://x.com/yuxiyou">@yuxiyou</a></li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

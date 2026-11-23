@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@mntruell（Michael Truell） · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-e.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · Bot企业GTM</span>
+    <h1>@mntruell（Michael Truell）</h1>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/mntruell</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-11-23 ~09:20 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Michael Truell / @mntruell</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2014-08-22（约 12 年 3 个月）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>234957 / 962 / 297</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>verified=true；verified_type=blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>media=21；listed=1451</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 <strong>244.2:1</strong>，健康。Bio：AI Products @SpaceXSI。站点 <a href="http://mntruell.com/">mntruell.com</a>。用户 id：2755860644。Cursor 创始人/CEO；2026-08-14 称 Cursor 已并入 SpaceX，加入 SpaceXAI，参与 Grok、Grok Bot、Cursor 等。近采 get_users_posts 2 页共 49 条（原创 5、引用 19、回复 18、转帖 7），覆盖 2026-05-19 00:57 至 2026-11-14 03:16 Asia/Shanghai，仍有 next_token。近 7 天 0 条，最新主帖/引用停在 11-14。主帖+引用 24 条，曝光中位数约 845021，书签中位数 222——头条动辄百万曝，但多数 BIR 极低。另用 search_posts_all 补 8 月以来原文。判定：<strong>可学</strong>（学把 Bot 写成具体岗位、把开通写成上门；危机声明当对照）；5 月「邀请翻倍额度」那种千万级曝光、BIR≈0 的促销，不学。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>他把 Cursor 带进 SpaceXAI 之后，X 上的主业是给 Grok Bot 做企业 GTM：少发长教程，多用「这周 Bot 能干什么」的现场，偶尔自己上阵处理平台危机。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 在 SpaceXSI 做 AI Products。外链个人站，不写 Cursor 头衔——头衔已经写进并购叙事里。</li>
+<li><strong>时间线实际：</strong> 5 月还在推 Composer / CursorBench，6 月起转向「与 SpaceX 共建有用的 AI」，8 月宣布并入并集中讲 Grok Bot：企业试用、订阅开通、进会议、进销售岗。发帖极少（总共 297 条），单条曝光很大。自己的原帖少，常用引用补一句判断。</li>
+<li><strong>目标受众：</strong> 已经在用 Cursor / Grok 的团队，以及观望「AI 同事」的企业买家。</li>
+<li><strong>差异点 / 人设钩子：</strong> 他不讲抽象 AGI，而讲「Account Intel Bot 会在电话后更新 CRM」。产品官号出功能，他出一句人话和边界（「早期 beta，很快会变好」）。</li>
+<li><strong>与 Bio 的错位：</strong> 几乎没有。简介是 AI 产品，时间线就是 Grok Bot 与 Cursor 的产品现场。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台危机/并购（超高曝、低藏）</td>
+<td>低条数</td>
+<td><a href="https://x.com/mntruell/status/2093532254006063557">OpenAI 拟三个月后对 Cursor 断供</a></td>
+<td>6143529 曝 / 23921 赞 / 1410 回复 / 1997 藏，BIR≈0.033%，B/L≈0.08</td>
+</tr>
+<tr>
+<td>开通与上门 GTM</td>
+<td>中</td>
+<td><a href="https://x.com/mntruell/status/2091255294521459015">企业试用：回复即可上门</a></td>
+<td>1324174 曝 / 3013 赞 / 188 回复 / 206 藏，BIR≈0.016%</td>
+</tr>
+<tr>
+<td>Bot 岗位现场（更高书签密度）</td>
+<td>中</td>
+<td><a href="https://x.com/mntruell/status/2115163331569033368">开始招 Bot 进团队</a></td>
+<td>455165 曝 / 2703 赞 / 127 回复 / 633 藏，BIR≈0.139%，B/L≈0.23</td>
+</tr>
+<tr>
+<td>能力预告 + 降调</td>
+<td>中</td>
+<td><a href="https://x.com/mntruell/status/2121321225620459994">再过几个季度，开会会有 Bot</a></td>
+<td>478624 曝 / 3185 赞 / 202 回复 / 408 藏，BIR≈0.085%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>8 月并购之后的主帖+引用按<strong>阅读量</strong>取 Top5（5 月促销帖曝光明明更高，见第 6 节，不进入临摹表）。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/mntruell/status/2093532254006063557">遗憾看到 OpenAI 计划三个月后切断 Cursor 访问；OpenAI 约占 Cursor 流量 5%，正在沟通；「我们把他们的平台当成中立基础设施」</a>（2026-08-29 10:52 Asia/Shanghai）</td>
+<td>6143529</td>
+<td>23921</td>
+<td>1410</td>
+<td>可学结构、慎学预期：先承认、再给比例、再给正在做的事。危机帖能换百万曝和千条回复，BIR 只有 0.033%——读者围观，不收藏。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/mntruell/status/2088277505933488137">Cursor 正式加入 SpaceX，加入 SpaceXAI</a>（2026-08-14 22:52）</td>
+<td>1678326</td>
+<td>12948</td>
+<td>429</td>
+<td>对照：并购声明是历史事件，325 藏，BIR≈0.019%。可学的只有克制（grateful / lots ahead），不是「我们也要写一篇加入谁」。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/mntruell/status/2091255294521459015">本周末向一小批企业开放 Grok Bot；想让我们周一到旧金山办公室上门，就回复</a>（2026-08-23 04:04）</td>
+<td>1324174</td>
+<td>3013</td>
+<td>188</td>
+<td>可学：把开通写成<strong>有时间、有地点、有动作的邀请</strong>，漏斗直接落在回复。BIR 不高（0.016%），但这条的目标是名单，不是收藏。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/mntruell/status/2092672784774394350">标准 Grok 或 Cursor 订阅均可使用；人们把 Bot 用于电商客服/广告/库存/财务、协调活动、测生产软件</a>（2026-08-27 01:57）</td>
+<td>1256217</td>
+<td>5333</td>
+<td>291</td>
+<td>可学：开通公告后面必须跟<strong>工种清单</strong>，否则只是权限说明。784 藏，BIR≈0.062%，同窗危机帖更曝、它更留得住。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/mntruell/status/2087565040677454327">Grok 4.6：更像数字同事，难任务与知识工作更好，Opus 级能力、低成本高速度</a>（2026-08-12 23:41）</td>
+<td>845021</td>
+<td>5905</td>
+<td>244</td>
+<td>对照：型号发布的标准话术，244 藏，BIR≈0.029%。形容词堆叠，不如岗位现场。</td>
+</tr>
+</tbody>
+</table>
+<p>更值得临摹、但曝光低于前五的：<a href="https://x.com/mntruell/status/2115163331569033368">招 Bot 进团队，引用销售运营的 Account Intel / Quote / Deal Bot</a> 455165 曝 / 633 藏，BIR≈0.139%，B/L≈0.23；<a href="https://x.com/mntruell/status/2095625771541008756">企业版上线，对 Grok 与 Cursor 企业客户免费两周</a> 153972 曝 / 180 藏，BIR≈0.117%。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天 0 条；49 条窗口从 5 月跨到 11 月中，产能低、单条权重高。</li>
+<li>主帖+引用 : 回复 ≈ 24 : 18，回复是在维护企业与开发者关系，不是刷屏。</li>
+<li>高峰跟着产品发布与危机，没有日常栏目。</li>
+<li>「高频」不存在。账户总共 297 帖、listed 1451，是稀缺信号，不是日更机器。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li>互关 / 粉关比：约 244.2:1，健康。关注 962，很克制。</li>
+<li>回复工时：中等，企业开通帖在主动要回复，这是获客，不是互关。</li>
+<li>钩子话术：工种名字、流量占比（5%）、时限（两周免费）、地点（旧金山办公室）。少用「扣 1」。</li>
+<li>平台激励：有蓝标。功能演示多在 @bot / @cursor_ai / x.ai 新闻稿，他负责背书一句。</li>
+<li>擦边 / 猎奇：无。危机帖有冲突流量，但内容是商务声明，不是带节奏。</li>
+<li>跨平台导流：mntruell.com、x.ai/news、Cursor / Grok Bot。</li>
+<li>其他：5 月「邀请新用户即双倍额度」一条冲到约 5897 万曝，只有 195 藏，BIR≈0.000%。这是平台级促销的虚荣曝光，不能当作内容能力。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>相对更可藏的「爆款」</th>
+<th>更虚荣的高曝</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/mntruell/status/2115163331569033368">开始招 Bot 进团队</a></td>
+<td><a href="https://x.com/mntruell/status/2093532254006063557">OpenAI 断供声明</a>（或 5 月邀请促销）</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>一句「early days」+ 引用三个已命名的内部 Bot 岗位</td>
+<td>道歉 + 5% + 「中立基础设施」；促销帖则是福利口号</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>克制、可想象自己的团队；633 藏，B/L≈0.23</td>
+<td>冲突或占便宜的情绪；614 万曝，B/L≈0.08；促销近 5900 万曝，BIR≈0</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td><strong>读者能把岗位名字抄进自己的组织图</strong>，才会收藏。危机和打折都能把曝光拉到离谱，却几乎不增加可复用资产。</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>「Big day for humanity」一条 37.2 万曝、222 藏、B/L≈0.04，是空口号的典型：没有对象、没有证据。</p>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>把 AI 助手写成岗位，而不是「赋能」</strong> → AI 入企 / LIS：像 Account Intel / Quote / Deal 那样，给院内助手起能上墙的名字（例如「危急值复核 Bot」「标本异常分流 Bot」），并写清何时更新哪一张表。</li>
+<li><strong>开通要有时间、地点和动作，不要只放表单</strong> → 企业试点：小范围试用可以写成「这周哪两天、谁来现场、回复即可排队」，用回复当名单。</li>
+<li><strong>危机沟通先给范围和正在做的事</strong> → 微李玩AI / 产品故障：先说影响面（「约占 5% 流量」），再说正在沟通，不要先站队。</li>
+<li><strong>宣布能力时先降调</strong> → 产品更新：「还是很粗糙的 beta，很快会变好」比「改变人类工作方式」更像建造者；「Big day for humanity」不要学。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：低。注意：官号曾宣传 Bot 可保存登录与卡片信息，院内系统<strong>不要</strong>把这当成可迁移的产品设计，涉及凭证与支付数据。</li>
+<li>信任与品牌损耗：空口号和千万级促销会透支「数字同事」的严肃感；他多数时候还算克制。</li>
+<li>与我们定位冲突点：并购、断供、免费两周，都是他的平台级事件。可学句式，不要假装自己有同等新闻。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周为一条 AI 入企或 LIS 助手内容，只写三个岗位名和各自触发条件，不写「全面赋能」。</li>
+<li>若有小范围试用，发一条带时间窗口的邀请，让对方用回复报名，而不是丢一个很长的介绍页。</li>
+<li>复盘最近一条高曝内容的 BIR；如果接近 0，下次改成「可抄进工作流程的一句」。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据：2026-11-23 ~09:20 Asia/Shanghai；get_users_by_username + get_users_posts 2 页（仍有 next_token）+ search_posts_all（from:mntruell -is:retweet -is:reply，2026-08-01 起）+ 关键帖 get_posts_by_ids。数字取公开 public_metrics，时间已换算 Asia/Shanghai。BIR = 书签 / 曝光；B/L = 书签 / 赞。5 月邀请促销帖 id：2057490314143932846。</li>
+<li>关键站点：<a href="http://mntruell.com/">mntruell.com</a> · <a href="https://x.ai/news/grok-bot-for-enterprise">Grok Bot for Enterprise</a></li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
