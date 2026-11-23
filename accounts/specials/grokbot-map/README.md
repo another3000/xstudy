@@ -99,6 +99,7 @@
 - **Cookie 同步、野中转、把客户数据丢进免费模型**：省钱但合规翻车。  
 - **只炫截图无步骤**：无 Skill 名、无 Routine 触发、无失败分支。  
 - **互关/喊单型**：与 LIS/输血信任售卖相反。
+- **高收藏的「稳定注册 / 防封」教程**（接码、跨区环境、虚假账单地址、用量伪装）：不当跟做样本，只学判断钩子为何爆。
 
 ---
 
@@ -106,20 +107,20 @@
 
 > **节奏：** 每周只抽 **1 篇目录文** → 产出 **1 张机制卡** → **1 条实验帖**（人审后发）。不新开 40 篇案卷。
 
-**本周已抽读：** Kin [一个月系列目录](https://x.com/KinGao476942/status/2110689770892648953) 第 **4** 篇 — [《我如何用 Grok bot 做时间管理？》](https://x.com/KinGao476942/status/2103079265353052265)（2026-11-16 live：162 书签 / 26516 曝光 / 65 赞）。
+**本周已抽读：** Kin [一个月系列目录](https://x.com/KinGao476942/status/2110689770892648953) 第 **5** 篇 — [《如何用 Grok Bot 稳定注册并订阅 Claude Code》](https://x.com/KinGao476942/status/2106985933966832090)（2026-11-23 live：2422 书签 / 495534 曝光 / 1104 赞）。判定：**慎学**。
 
 | 产出 | 内容 |
 | --- | --- |
-| 机制 id | `kin-steward-loop`（超级总管一条龙 · 输入→调度→存档→对账） |
-| 机制全文 | [2610top40 MECHANISMS.md](../2610top40/MECHANISMS.md#kin-steward-loop｜超级总管一条龙输入调度存档对账) |
+| 机制 id | `kin-antibans-lure`（高收藏防封教程 · 慎学） |
+| 机制全文 | [2610top40 MECHANISMS.md](../2610top40/MECHANISMS.md#kin-antibans-lure｜高收藏防封教程) |
 | 本周学习面板 | [2610top40 WEEKLY.md](../2610top40/WEEKLY.md) |
-| 实验帖 | 标题意向「计划十件做成三件才是常态，晚上得有人跟你对账」——**人审后发** |
+| 实验帖 | 标题意向「高收藏，不等于能跟做」——**人审后发**（不附步骤、不附邀请码） |
 
 | 步骤 | 动作 |
 | --- | --- |
-| 1 | 精读目录第 4 篇：董事长/超级总管分工 + 知识库一条龙 + 晚间对账（十件做成三件是常态） |
-| 2 | 机制卡已入库：`kin-steward-loop`（勿重复 `kin-human-gate` / `kin-reader-subject` / `kin-tutorial-funnel` / `kin-proof-loop`） |
-| 3 | 实验帖草稿：① 抄董事长/总管句 ② 院内/小老板一天对照 ③ 早交代→昼调度→晚对账三步 SOP → **人审后** Routine 或手动发 |
+| 1 | 精读目录第 5 篇：只学判断（高收藏 ≠ 可学），不抄绕规 |
+| 2 | 机制卡已入库：`kin-antibans-lure`（勿重复已有 `kin-*` 卡） |
+| 3 | 实验帖草稿为人审慎学帖 → **人审后**发 |
 
 **对照专题：** [2610top40 本周必抄](https://another3000.github.io/xstudy/specials/2610top40/index.html#learning-h) · [#7 Kin 案卷](https://another3000.github.io/xstudy/specials/2610top40/07-KinGao476942.html)。
 
