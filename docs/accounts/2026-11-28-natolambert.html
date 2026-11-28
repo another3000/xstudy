@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@natolambert（Nathan Lambert） · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-b.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 研究议程即收藏</span>
+    <h1>@natolambert（Nathan Lambert）</h1>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/natolambert</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-11-28 ~09:15 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Nathan Lambert / @natolambert</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2014-12-24（约 11 年 11 个月）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>112092 / 966 / 12671</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>verified=true；verified_type=blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>media=1492；listed=2406</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 <strong>116.0:1</strong>，健康。Bio：Open model research, founder, director @trillium_labs；先前在 Ai2 共领 Olmo；写 @interconnectsai，著有 <a href="http://posttrainingbook.com">posttrainingbook.com</a>。站点 <a href="https://natolambert.com/">natolambert.com</a>。用户 id：2939913921。剑桥，马萨诸塞。近采 get_users_posts 2 页共 49 条（原创 8、引用 8、回复 31、转帖 2），覆盖 2026-11-20 19:15 至 2026-11-28 05:01 Asia/Shanghai——几乎就是近 8 天。近 7 天约 44 条（主帖 7 / 引用 6 / 回复 29 / 转帖 2）。判定：<strong>可学</strong>（把研究议程做成可保存的幻灯片和编号问题；同周的态度帖能赚赞，几乎不被收藏）。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>开源后训练研究者里少见的「先把问题清单铺在桌上」：201543 次曝光的幻灯片里，书签比赞还多。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 开源模型研究，Trillium Labs 创始人兼负责人；有新闻通讯和一本后训练的书。外链个人站。</li>
+<li><strong>时间线实际：</strong> 这一周密度很高，回复占 49 条里的 31 条，多是在讨论开源模型生态、推理轨迹和别人的判断。真正拉开差距的是 11-21 那组研究幻灯片：六条待解决问题 + 来自 Cornell 的访问 + 预告会重录视频。置顶是给「AI 书呆子」的节日礼物清单，带一点内部笑话，也给自家 Interconnects 订阅留了位置。</li>
+<li><strong>目标受众：</strong> 做开源后训练、RL、评测和方法论的人，以及要判断开源生态往哪走的从业者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 他不靠「我告诉你答案」涨，而靠「这些是我认为还没做完的问题」。问题本身就是资产。</li>
+<li><strong>与 Bio 的错位：</strong> 很小。Bio 写研究与写作，时间线也是议程、评论和书。礼物清单是节日例外，不是主线。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可保存的研究议程</td>
+<td>低条数、近窗核心</td>
+<td><a href="https://x.com/natolambert/status/2124152733145923892">后训练最大的未解决问题幻灯片，附六条研究问题</a></td>
+<td>201543 曝 / 1972 赞 / 24 回复 / 2477 藏，BIR≈1.229%，B/L≈1.26</td>
+</tr>
+<tr>
+<td>生态表态（高赞低藏）</td>
+<td>中</td>
+<td><a href="https://x.com/natolambert/status/2124118443368575026">Thinking Machines 扛着美国开源模型生态的压力</a></td>
+<td>61601 曝 / 1852 赞 / 12 回复 / 98 藏，BIR≈0.159%，B/L≈0.05</td>
+</tr>
+<tr>
+<td>可争论的技术判断</td>
+<td>中</td>
+<td><a href="https://x.com/natolambert/status/2124855489846485045">可解释的思维链注定会被优化掉</a></td>
+<td>36040 曝 / 633 赞 / 95 回复 / 190 藏，BIR≈0.527%，B/L≈0.30</td>
+</tr>
+<tr>
+<td>态度和金句</td>
+<td>中，虚荣赞</td>
+<td><a href="https://x.com/natolambert/status/2124875292552364167">He really didn’t wake up a loser today.</a></td>
+<td>34256 曝 / 1141 赞 / 8 回复 / 19 藏，BIR≈0.055%，B/L≈0.02</td>
+</tr>
+<tr>
+<td>节日清单 / 置顶</td>
+<td>低</td>
+<td><a href="https://x.com/natolambert/status/2126355708299952435">给 AI 书呆子的节日礼物清单</a></td>
+<td>19434 曝 / 183 赞 / 7 回复 / 33 藏，BIR≈0.170%，B/L≈0.18</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>近采窗口主帖+引用按<strong>阅读量</strong>取 Top5。第 1 条是近窗教科书，第 5 条是对照。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/natolambert/status/2124152733145923892">后训练最大的未解问题幻灯片：从演化讲到 RSI，并列出 6 个研究方向</a>（2026-11-21 22:47 Asia/Shanghai）</td>
+<td>201543</td>
+<td>1972</td>
+<td>24</td>
+<td>可学：资产就在帖子里（编号问题 + 幻灯片图），不是「欢迎来看我下周的分享」。BIR≈1.229%，B/L≈1.26，收藏超过点赞。结尾「Re-recording video soon」是附加，不是兑换条件。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/natolambert/status/2126000323407806954">引用：LLM outputs in 2022 vs 2026</a>（2026-11-27 01:09）</td>
+<td>97497</td>
+<td>2324</td>
+<td>3</td>
+<td>对照：对比图很好玩，2324 赞只有 110 藏，BIR≈0.113%，B/L≈0.05。围观进步，存不下方法。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/natolambert/status/2124118443368575026">Thinking Machines 扛着美国开源模型生态太大的压力，我很感激</a>（2026-11-21 20:31）</td>
+<td>61601</td>
+<td>1852</td>
+<td>12</td>
+<td>对照：表态帖。1852 赞，98 藏，B/L≈0.05。这是立场，不是议程。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/natolambert/status/2124855489846485045">可解释的思维链是一种无效率，被优化掉是必然；循环架构是第一步</a>（2026-11-23 21:20）</td>
+<td>36040</td>
+<td>633</td>
+<td>95</td>
+<td>可学：一句可争论的压缩判断，引来 95 条回复，同时还有 190 藏，BIR≈0.527%。比金句更像「值得拿去开会的命题」。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/natolambert/status/2124875292552364167">He really didn’t wake up a loser today.</a>（2026-11-23 22:38）</td>
+<td>34256</td>
+<td>1141</td>
+<td>8</td>
+<td>慎学当增长模板：近 3.4 万曝、1141 赞，只有 19 藏，B/L≈0.02。态度能被转发，带不走内容。</td>
+</tr>
+</tbody>
+</table>
+<p>另：<a href="https://x.com/natolambert/status/2124603025499009164">开源模型社区里另一群更接近当年加密货币气味的人</a> 20472 曝 / 94 藏，BIR≈0.459%，观察帖也比金句经存；节日礼物清单 19434 曝 / 33 藏，结构是清单，所以 BIR 高于态度帖，但仍远低于研究议程。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天约 44 条，密度很高；49 条几乎都落在 8 天内。</li>
+<li>主帖+引用 : 回复 ≈ 16 : 31，他明显在场讨论。增长的尖峰却不是这些回复，而是那一组幻灯片。</li>
+<li>产能来自正在做的研究和已经写过的书 / 通讯，不是模板。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li>互关 / 粉关比：约 116.0:1，关注 966，正常。不是互关盘。</li>
+<li>回复工时：很重，是生态在场，不是涨粉话术。不要把「他回很多」误读成增长秘籍——真正被收藏的不是楼中楼。</li>
+<li>钩子话术：编号问题、幻灯片、可争论的压缩判断。礼物清单是节日变体。</li>
+<li>平台激励：有蓝标；深度资产还在 Interconnects 和 posttrainingbook.com，但近窗最强的一条把幻灯片直接放在了帖子里。</li>
+<li>擦边 / 猎奇：无。礼物清单里有一句「honeypot girlfriend」的内部笑话，是圈内梗，不是流量擦边。</li>
+<li>跨平台导流：个人站、通讯、书、Trillium Labs。</li>
+<li>其他：这是今天最干净的「书签型 vs 虚荣赞」对照。同一周、同一账号：议程幻灯片 B/L≈1.26，态度金句 B/L≈0.02。书签率携带点赞率解释不了的信息。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款</th>
+<th>平帖（高赞低藏）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/natolambert/status/2124152733145923892">后训练未解问题幻灯片</a></td>
+<td><a href="https://x.com/natolambert/status/2124875292552364167">didn’t wake up a loser</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>开场说明这是 Trillium 的目标陈述 + 6 个可引用问题 + 图</td>
+<td>一句态度</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>冷静、可带走；2477 藏，B/L≈1.26</td>
+<td>俏皮、可站队；19 藏，B/L≈0.02</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>曝光都很大，<strong>有没有一份读者关掉标签页后还想打开的清单</strong>，差出两个数量级的收藏比。Thinking Machines 表态 6.2 万曝、B/L 也只有 0.05，说明「我站哪边」同样留不住。</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>把「我们在做的事」写成一份未解问题清单，先给清单再给愿景</strong> → AI 入企 / 微李玩AI：不要发「我们要做医院智能体」，发 5 个还没做完的问题（数据口径、权限、复现、失败重试、责任人）。图或幻灯片直接放在帖里。</li>
+<li><strong>判断句要压缩到能拿去开会</strong> → LIS：像思维链那条，一句话给出机制和下一步（「可解释轨迹是无效率，循环架构是第一步」），让同行能反对、也能收藏。</li>
+<li><strong>表态和议程分开发</strong> → 内容：感谢、站队、节日笑话可以有，但不要指望它们成为收藏资产，也不要用它们淹没真正的清单。</li>
+<li><strong>资产放在帖子里，不要只预告</strong> → 长文或培训：他写「视频即将重录」，但幻灯片已经可看。先给可带走的，再提后续。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：低。</li>
+<li>信任与品牌损耗：高密度回复加上圈内笑话，会把外部读者挡在门外；议程帖本身是开放的，评论区不一定。另外「美国开源生态」这类地缘表态，搬到中文业务语境容易变味，不要学。</li>
+<li>与我们定位冲突点：没有同等研究资产，却去模仿 20 万曝的幻灯片规模，会空。该学的是「编号问题 + 当场给图」，不是他的议题本身。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周为微李玩AI 或一次 AI 入企项目列 5 个未解问题，做成一张图或一段编号帖，不在结尾要关注。</li>
+<li>另发一条可以争论的压缩判断（例如「演示通过不是验收」），看回复和收藏是否比对口号高。</li>
+<li>节日清单或礼物清单可以试一次，当作低成本的清单练习，不要当成主菜。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据：2026-11-28 ~09:15 Asia/Shanghai；get_users_by_usernames + get_users_posts 2 页（单页最高 25 条，本号第 2 页 24 条）。数字取公开 public_metrics，时间已换算 Asia/Shanghai。BIR = 书签 / 曝光；B/L = 书签 / 赞。置顶礼物清单在首次用户查询时约 19385 曝 / 182 赞 / 33 藏，完整拉取时为 19434 曝 / 183 赞 / 33 藏，以拉取帖文时为准。</li>
+<li>关键链接：<a href="https://natolambert.com/">natolambert.com</a> · <a href="http://posttrainingbook.com">posttrainingbook.com</a> · 通讯 @interconnectsai · 实验室 @trillium_labs</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

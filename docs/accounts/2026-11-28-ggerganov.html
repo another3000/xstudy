@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@ggerganov（Georgi Gerganov） · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-e.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 可粘贴的发布说明</span>
+    <h1>@ggerganov（Georgi Gerganov）</h1>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/ggerganov</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-11-28 ~09:15 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Georgi Gerganov / @ggerganov</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2015-05-27（约 11 年 6 个月）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>75440 / 299 / 1835</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>verified=true；verified_type=blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>media=319；listed=1470</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 <strong>252.3:1</strong>，极健康。Bio：24th at the Electrica puzzle challenge；building <a href="https://github.com/ggml-org">ggml-org</a>；engineer @huggingface。站点 <a href="https://github.com/ggerganov">github.com/ggerganov</a>。用户 id：3300401027。近采 get_users_posts 2 页共 50 条（原创 6、引用 4、回复 13、转帖 27），覆盖 2026-10-05 18:23 至 2026-11-24 22:49 Asia/Shanghai。近 7 天几乎静默（仅 2 条转帖，无主帖）。主帖+引用只有 10 条，但曝光中位数约 27264，书签中位数 135——发得少，单条是资产。判定：<strong>可学</strong>（发布说明写成可粘贴命令和 Day-0 支持，而不是庆典转发）。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>llama.cpp 的发布账号：把版本、硬件和改进写成读者马上能跑的一行命令；里程碑很能赚赞，真正被收藏的是那行命令。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 在做 ggml-org，身份是 Hugging Face 工程师，外链 GitHub。没有增长话术。</li>
+<li><strong>时间线实际：</strong> 近七周时间线以转帖和回复为主（50 条里 27 条转帖）。自己开口的时候，几乎都是版本发布、Day-0 模型支持、一行 <code>llama serve</code>、基础设施博客。置顶即 2026-11-13 的 v1.0.0。近 7 天没有新主帖，节奏跟着发布走，不跟日历走。</li>
+<li><strong>目标受众：</strong> 在本地跑模型的工程师，以及把 llama.cpp 嵌进产品的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 他不解释「什么是本地推理」，直接给参数。读者是来复制命令的。</li>
+<li><strong>与 Bio 的错位：</strong> 没有。Bio 很短，时间线也把话留给仓库和命令。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>版本发布（高曝光）</td>
+<td>高</td>
+<td><a href="https://x.com/ggerganov/status/2121246103312212124">llama.cpp v1.0.0</a> → <a href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">HF 博文</a></td>
+<td>398618 曝 / 4668 赞 / 235 回复 / 1148 藏，BIR≈0.288%，B/L≈0.25</td>
+</tr>
+<tr>
+<td>可粘贴命令（高 BIR）</td>
+<td>中，近窗最值得学</td>
+<td><a href="https://x.com/ggerganov/status/2107462737211056421">Qwen3.8-27B + DFlash 的 llama serve 命令</a></td>
+<td>44426 曝 / 833 赞 / 39 回复 / 738 藏，BIR≈1.661%，B/L≈0.89</td>
+</tr>
+<tr>
+<td>Day-0 模型支持</td>
+<td>中</td>
+<td><a href="https://x.com/ggerganov/status/2107513582925853030">Day-0 support for EmbeddingGemma 2</a></td>
+<td>27264 曝 / 679 赞 / 24 回复 / 174 藏，BIR≈0.638%，B/L≈0.26</td>
+</tr>
+<tr>
+<td>舞台与奖状（虚荣赞）</td>
+<td>低条数</td>
+<td><a href="https://x.com/ggerganov/status/2107908265032229261">llama.cpp 出现在 Windows 活动台上</a></td>
+<td>36350 曝 / 730 赞 / 47 回复 / 66 藏，BIR≈0.182%，B/L≈0.09</td>
+</tr>
+<tr>
+<td>工程账本</td>
+<td>低条数</td>
+<td><a href="https://x.com/ggerganov/status/2122331536150114728">用 HF Buckets / Jobs 撑住 CI</a></td>
+<td>21708 曝 / 245 赞 / 31 回复 / 60 藏，BIR≈0.276%，B/L≈0.24</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>近采窗口主帖+引用按<strong>阅读量</strong>取 Top5。第 3 条曝光不是最高，却是近窗最该临摹的。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/ggerganov/status/2121246103312212124">llama.cpp v1.0.0 is now available</a>（2026-11-13 22:17 Asia/Shanghai）→ <a href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">博文</a></td>
+<td>398618</td>
+<td>4668</td>
+<td>235</td>
+<td>可学：版本号当标题，正文只留「可去的地方」。1148 藏已经很多，但 BIR 只有 0.288%，B/L≈0.25，是里程碑，不是教程。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/ggerganov/status/2107190267887632462">v0.6.0：Clef、Qwen3.8-Flash-Next、Metal 性能、新 API，站点也刷新了</a>（2026-10-06 03:24）→ <a href="https://llama.app">llama.app</a></td>
+<td>112338</td>
+<td>902</td>
+<td>30</td>
+<td>可学：用四条具体能力代替「很大的更新」。BIR≈0.258%，和 v1.0.0 同一量级。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/ggerganov/status/2107462737211056421">若在用 Qwen3.8-27B + MTP，请升级到 DFlash，并给出完整 llama serve 命令</a>（2026-10-06 21:27）</td>
+<td>44426</td>
+<td>833</td>
+<td>39</td>
+<td>可学：对象（谁该升级）+ 一行可复制命令 + 依赖的版本。近窗最高 BIR≈1.661%，B/L≈0.89，接近「收藏=认可」。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/ggerganov/status/2107908265032229261">llama.cpp 登上当天的 Windows 活动舞台，软硬件终于走在一起</a>（2026-10-08 02:57）</td>
+<td>36350</td>
+<td>730</td>
+<td>47</td>
+<td>对照：舞台和社区致谢，730 赞只有 66 藏，B/L≈0.09。这是虚荣赞，不是资产。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/ggerganov/status/2111146995003924576">v0.7.0，给 128GB Mac/Spark 的一行 llama serve</a>（2026-10-17 01:27）</td>
+<td>36087</td>
+<td>366</td>
+<td>42</td>
+<td>可学：版本 + 目标机器 + 命令，结构与第 3 条同族。BIR≈0.374%，低于 DFlash 那条，但仍明显高于舞台帖。</td>
+</tr>
+</tbody>
+</table>
+<p>另：<a href="https://x.com/ggerganov/status/2107513582925853030">Day-0 EmbeddingGemma 2</a> 27264 曝 / 174 藏，BIR≈0.638%；<a href="https://x.com/ggerganov/status/2107891912640487514">异构设备上的 ggml RPC</a> 26626 曝 / 191 藏，BIR≈0.717%——技术能力贴比庆典贴更留得住。<a href="https://x.com/ggerganov/status/2118019102757589069">GitHub Octoverse 上榜</a> 9129 曝只有 8 藏，B/L≈0.04，和 Windows 舞台是同一类。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天无主帖，仅 2 条转帖；50 条跨约 50 天。</li>
+<li>主帖+引用 : 回复 : 转帖 ≈ 10 : 13 : 27。看起来「勤奋」，其实大多数是转社区；可学部分集中在少数发布日。</li>
+<li>高峰多在 21:00–03:00 Asia/Shanghai（与欧洲/美国工程时段更贴）。</li>
+<li>产能来自版本和模型接入，不是每日选题。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li>互关 / 粉关比：约 252.3:1，关注仅 299，是典型的权威资产号。</li>
+<li>回复工时：有一些技术回复，不是涨粉手段。</li>
+<li>钩子话术：版本号、Day-0、目标硬件、可复制命令。没有提问式钓鱼。</li>
+<li>平台激励：有蓝标；深度说明放在 Hugging Face 博文和 llama.app，X 负责把人带过去。</li>
+<li>擦边 / 猎奇：无。</li>
+<li>跨平台导流：GitHub、Hugging Face、llama.app。</li>
+<li>其他：同一周的数据把「书签 ≠ 点赞」写得很清楚。Windows 舞台 730 赞 / 66 藏；DFlash 命令 833 赞 / 738 藏。赞看热闹，藏是要把命令留下。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（该学的）</th>
+<th>平帖（更虚荣的高曝光）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/ggerganov/status/2107462737211056421">DFlash 的 llama serve 命令</a></td>
+<td><a href="https://x.com/ggerganov/status/2107908265032229261">Windows 活动舞台</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>谁该看 + 完整命令 + 依赖版本</td>
+<td>祝贺 + 社区致谢 + 「软硬件走到一起」</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>冷静、可执行；738 藏，B/L≈0.89</td>
+<td>自豪、可围观；66 藏，B/L≈0.09</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>曝光可以同量级（4.4 万 vs 3.6 万），<strong>读者能不能把这一行贴进终端</strong>，决定书签。v1.0.0 近 40 万曝是发行事件，学它的标题法，不要学它当日常节奏。</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>发布写成「给谁 + 一行可复制的用法」</strong> → 微李玩AI / LIS：不要只发「新版本上线」，写「如果你在用某某流程，这样打开 / 这样查」。命令或点击路径要完整。</li>
+<li><strong>Day-0 支持用「今天就能下到」代替形容词</strong> → AI 入企：模型或接口一到位，就给可访问的地址或仓库，少写「我们很兴奋」。</li>
+<li><strong>里程碑和教程分开算账</strong> → 内容：登上大会、上榜、被点名，那是信誉，不是收藏资产。教程用 BIR 看，庆典用曝光看，不要混成一条「爆了」。</li>
+<li><strong>把工程压力写成可复查的博客</strong> → 小程序 / 定制：像 CI 那条，说明用了什么（HF Buckets / Jobs）并链到博文，而不是说「我们优化了基建」。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：低。</li>
+<li>信任与品牌损耗：低。需要小心的是：没有同样体量的开源项目，却去模仿 v1.0.0 的庆典句式，会显得空。</li>
+<li>与我们定位冲突点：近 7 天静默说明这号可以靠资产吃饭；微李玩AI 若也「有发布才说话」，需要先真的有可运行的东西。不要学转帖占比，学那 10 条主帖里的写法。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周一条产品更新只保留：适用对象 + 完整操作路径 + 去哪里验证（文档锚点或演示）。</li>
+<li>把最近一次「我们上线了某某能力」改写成命令或点击步骤，对照改前改后的收藏，而不是只看赞。</li>
+<li>庆典帖（签约、上台、媒体点名）单独发，不要和教程混在一条里冲淡书签。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据：2026-11-28 ~09:15 Asia/Shanghai；get_users_by_usernames + get_users_posts 2 页（单页最高 25 条）+ 关键帖 get_posts_by_ids。数字取公开 public_metrics，时间已换算 Asia/Shanghai。BIR = 书签 / 曝光；B/L = 书签 / 赞。Windows 活动名称以原文 “todays Windows event” 为准，不臆造会议名。</li>
+<li>关键链接：<a href="https://github.com/ggerganov">github.com/ggerganov</a> · <a href="https://github.com/ggml-org">ggml-org</a> · <a href="https://llama.app">llama.app</a> · <a href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">v1.0.0 博文</a> · <a href="https://huggingface.co/blog/ggml-org/llama-cpp-ci-buckets">CI 博文</a></li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
