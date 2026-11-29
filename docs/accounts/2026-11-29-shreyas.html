@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@shreyas（Shreyas Doshi） · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-e.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 命名框架即收藏</span>
+    <h1>@shreyas（Shreyas Doshi）</h1>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/shreyas</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-11-29 ~09:10 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Shreyas Doshi / @shreyas</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2007-03-23（约 19 年 8 个月）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>405493 / 1318 / 25260</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>verified=true；verified_type=blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>media=1611；listed=4824</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 <strong>307.7:1</strong>，健康。Bio：Stripe 早期成功产品负责人，前 Twitter / Google / Yahoo；现在做创始人顾问、高管教练和教学。站点 <a href="https://shreyasdoshi.com">shreyasdoshi.com</a>。用户 id：2048741，Oakland, CA。近采 get_users_posts 2 页共 33 条（原创 3、引用 4、回复 13、转帖 13），覆盖 2026-11-21 12:19 至 2026-11-29 08:53 Asia/Shanghai。近 7 天约 28 条（原创 2 / 引用 4 / 回复 10 / 转帖 12）。判定：<strong>可学</strong>（把产品工作里的含混感觉命名成可保存的框架）；招生和教练名额是底部转化，不当主模板。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>产品教练里少见的「先把一个词劈成两半」：8 万曝的 Playing vs Doing，书签比赞还多。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 教产品、顾问、教练；履历是权威资产。</li>
+<li><strong>时间线实际：</strong> 近一周原创很少，转帖和回复不少。真正拉开差距的是 11-28 的「Playing Product vs. Doing Product」，以及两三张周期性提醒图。置顶是 2027 年教练名额的招生帖。</li>
+<li><strong>目标受众：</strong> 创始人、产品负责人和「现在也要对产品结果负责」的工程师、设计、研究、市场。</li>
+<li><strong>差异点 / 人设钩子：</strong> 他不靠高频干货日历，而靠给一个已经普遍存在、但还没被命名的毛病起名字，再配上图。</li>
+<li><strong>与 Bio 的错位：</strong> 很小。Bio 写教学和教练，时间线也是框架、点评和招生。错位只在权重：读者收藏的是框架，不是名额。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命名框架（中部权威资产）</td>
+<td>低条数、近窗核心</td>
+<td><a href="https://x.com/shreyas/status/2126489377648070951">Playing Product vs. Doing Product</a></td>
+<td>79870 曝 / 933 赞 / 52 回复 / 1292 藏，BIR≈1.618%，B/L≈1.38</td>
+</tr>
+<tr>
+<td>周期提醒图</td>
+<td>中</td>
+<td><a href="https://x.com/shreyas/status/2125645539232608614">给管理者的「being strategic」提醒</a></td>
+<td>20296 曝 / 200 赞 / 22 回复 / 307 藏，BIR≈1.513%，B/L≈1.53</td>
+</tr>
+<tr>
+<td>点评他人的产品判断</td>
+<td>中</td>
+<td><a href="https://x.com/shreyas/status/2124676216603164823">引用 Brian Chesky：产品能力几乎无法委托</a></td>
+<td>79931 曝 / 679 赞 / 46 回复 / 376 藏，BIR≈0.470%，B/L≈0.55</td>
+</tr>
+<tr>
+<td>短判断</td>
+<td>低</td>
+<td><a href="https://x.com/shreyas/status/2126733688599970303">定价永远是进行中的工作</a></td>
+<td>9480 曝 / 119 赞 / 23 回复 / 17 藏，BIR≈0.179%，B/L≈0.14</td>
+</tr>
+<tr>
+<td>招生 / 教练名额（底部转化）</td>
+<td>低</td>
+<td><a href="https://x.com/shreyas/status/2126399124111294796">2027 年再收 4–5 位创始人 / 高管</a></td>
+<td>11532 曝 / 30 赞 / 0 回复 / 13 藏，BIR≈0.113%，B/L≈0.43</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>近采窗口主帖+引用按<strong>阅读量</strong>取 Top5。第 1、3 条是近窗教科书，第 5 条附近的招生帖是对照。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/shreyas/status/2126489377648070951">Playing Product vs. Doing Product：技能强也可能只是在「演产品」</a>（2026-11-28 09:32 Asia/Shanghai）</td>
+<td>79870</td>
+<td>933</td>
+<td>52</td>
+<td>可学：对仗命名 + 一句反直觉限定（「技能强也可能在演」）+ 图在帖里。BIR≈1.618%，B/L≈1.38，收藏超过点赞。框架细节在配图中，正文只负责起名字，不把兑换条件设成「来上课」。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/shreyas/status/2124676216603164823">引用 Chesky：不是产品专家的人，理解不了他在说什么；这种能力几乎雇不到</a>（2026-11-23 09:27）</td>
+<td>79931</td>
+<td>679</td>
+<td>46</td>
+<td>对照：曝光几乎并列，但 BIR≈0.470%，B/L≈0.55。这是有洞察的评论，不是一份可保存的框架。借权威发言能拿到顶部流量，收藏仍低于自己的命名帖。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/shreyas/status/2124202493416796424">一张「✅」配图框架</a>（2026-11-22 02:05）</td>
+<td>54763</td>
+<td>284</td>
+<td>11</td>
+<td>可学：正文可以极短，资产在图里。342 藏，BIR≈0.625%，B/L≈1.20。不要把「只发一个勾」学成空帖——没有那张图，这条不成立。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/shreyas/status/2125645539232608614">周期提醒：给管理者更具体的「strategic」反馈，也给非 PM 的产品相关角色</a>（2026-11-26 01:39，引用）</td>
+<td>20296</td>
+<td>200</td>
+<td>22</td>
+<td>可学：把旧框架再次指向一个明确的使用场景（反馈用语、角色变化）。BIR≈1.513%，B/L≈1.53，是近窗最像参考资料的一条之一。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/shreyas/status/2126733688599970303">定价永远是进行中的工作，连你崇拜的千亿美元公司也还没觉得定价对了</a>（2026-11-29 01:43）</td>
+<td>9480</td>
+<td>119</td>
+<td>23</td>
+<td>可争论的压缩判断，23 条回复，但只有 17 藏，B/L≈0.14。适合打开讨论，不适合作主资产。同日招生帖 11532 曝 / 13 藏，BIR≈0.113%，转化归转化，别和框架帖抢位置。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天约 28 条，看起来忙碌，但原创只有 2 条；转帖和回复占了大多数。</li>
+<li>主帖+引用 : 回复+转帖 ≈ 7 : 26。他明显在场，增长尖峰却不是这些转帖。</li>
+<li>产能来自已经打磨过的框架和教学库存，不是每天新造一个模型。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li>互关 / 粉关比：约 307.7:1，关注 1318，正常。不是互关盘。</li>
+<li>回复工时：有，属于圈内在场；不要把「他转很多」误读成增长秘籍。</li>
+<li>钩子话术：对仗命名、反直觉限定、周期提醒、极短正文配图。Chesky 引用说明「站在名人判断旁边」能拿曝光，不一定能拿收藏。</li>
+<li>平台激励：有蓝标；站点与教练服务是站外转化。近窗把框架直接放在帖里，招生另发。</li>
+<li>擦边 / 猎奇：无。</li>
+<li>跨平台导流：shreyasdoshi.com，DM 招生。</li>
+<li>其他：漏斗很清楚。Playing vs Doing 是中部权威资产（书签率 &gt;0.5%，可当参考资料）；Chesky 评论偏顶部传播；教练名额是底部转化。用书签率而不是点赞，才能把这三层分开。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款</th>
+<th>平帖（转化帖）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/shreyas/status/2126489377648070951">Playing Product vs. Doing Product</a></td>
+<td><a href="https://x.com/shreyas/status/2126399124111294796">2027 教练名额</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>命名 + 反直觉 + 图</td>
+<td>名额、时间、DM</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>读者能用这个词去讨论自己的工作；1292 藏，B/L≈1.38</td>
+<td>需要的人会行动；13 藏，B/L≈0.43</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>同一天先后发出。<strong>框架是用来被保存的，招生是用来被需要的人看到的。</strong> 定价短判断 9480 曝、B/L 只有 0.14，也说明金句不等于资产。</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>先给一个对仗的名字，再给图</strong> → 微李玩AI / AI 入企：不要发「我们要认真做智能体」，发「演示通过 vs 验收通过」，把差别画在一张图里，直接放进帖中。</li>
+<li><strong>旧框架要重新指向一个使用场景</strong> → LIS：把已有的质控清单再发一次时，标明这次是给谁用的（检验科主任、信息科、实施同事），而不是重复贴原文。</li>
+<li><strong>评论名家观点可以拿曝光，但别当成主资产</strong> → 内容：可以引用行业判断，随后仍要有自己那张可保存的图或命名。</li>
+<li><strong>转化帖单独发，不要绑在框架的结尾</strong> → 业务：课程、咨询、演示预约另开一条。他的招生帖收藏很低是正常的，因为它的工作不是被收藏。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：低。</li>
+<li>信任与品牌损耗：履历极强，框架才有立即的信任。没有同等产品经历却连续发「xx vs yy」图，会空。</li>
+<li>与我们定位冲突点：不要把山中学堂或微李玩AI 写成教练招生号。学命名和场景回炉，不学把名额当主帖。也无法从接口还原配图里的全部条目，临摹时不要假装已经读过图中每一条。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周只造一个对仗命名（建议「演示通过 vs 验收通过」或「在演产品 vs 在做产品」的院内版），做成一张图发出去，结尾不要导流。</li>
+<li>把旧的一份 LIS / AI 入企检查表再发一次，只改导语：写明这次是给谁做反馈用的。</li>
+<li>观察这两条的收藏比，以及一条单纯态度判断的对照。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据：2026-11-29 ~09:10 Asia/Shanghai；get_users_by_usernames + get_users_posts 2 页（本号第 2 页不足 25 条，共 33 条）。数字取公开 public_metrics，时间已换算 Asia/Shanghai。BIR = 书签 / 曝光；B/L = 书签 / 赞。「Playing Product」与「being strategic」等框架细节在配图中，正文未逐条展开，案卷不补写未见过的图内条目。</li>
+<li>关键链接：<a href="https://shreyasdoshi.com">shreyasdoshi.com</a></li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
