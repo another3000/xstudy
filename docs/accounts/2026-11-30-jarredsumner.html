@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@jarredsumner（Jarred Sumner）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-e.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 可复述的工作提示</span>
+    <h1>@jarredsumner（Jarred Sumner）拆解</h1>
+<blockquote>
+<p>采集：2026-11-30 09:13 Asia/Shanghai｜指标来自 X 公开读取现场拉取｜判定：<strong>可学</strong>（可复述的工作提示与公开账本；预测帖和粉丝数庆祝作对照）｜映射：微李玩AI / AI入企 / 开源工程沟通</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/jarredsumner">https://x.com/jarredsumner</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-11-30 09:13 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Jarred Sumner / @jarredsumner</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2014-05-11（约 12 年 6 个月）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>203,260 / 650 / 26,937</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>4,011 / 1,265</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 312.7:1。旧金山。Bio：在 <a href="https://x.com/anthropicai">@anthropicai</a> 做 <a href="https://x.com/bunjavascript">@bunjavascript</a>；从前在 Stripe（两段）、Thiel Fellowship；high school dropout。站点：<a href="https://bun.com">bun.com</a>。置顶是 2025-12-03 的「Bun 如何可持续」（1,419,322 曝 / 4,796 赞 / 266 回复 / 324 藏，BIR≈0.023%）——高曝光权威公告，不是书签型资产。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>Bun 的公开工程账本：把正在对 Claude 说的优化提示写成可抄清单，收藏远高于「开源会怎样」的预测和「yay 200k」的里程碑。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 正在做 Bun，履历锚点清楚（Anthropic、Stripe、辍学），产品安装命令写在 Bio 里（<code>npm i -g bun</code>）。</li>
+<li><strong>时间线实际：</strong> 近窗是 Bun AOT、编译性能、对 Agent 的工作方式和早期融资材料。发版、提示词、预测、回复混在一起，但收藏尖峰几乎都落在「可原样拿走的句子」。</li>
+<li><strong>目标受众：</strong> JS/TS 运行时用户、系统程序员、正在用 Agent 做性能工作的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 不是「我们发布了 X」，而是「我就是这么跟 Claude 说话的」。清单像从终端里拷出来的。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> 错位不大。置顶在回答「Bun 会不会还在」，近窗在展示「我们现在怎么做才更快」——一个补信任，一个补方法。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可复制的 Agent 工作提示</td>
+<td>中，收藏最高</td>
+<td><a href="https://x.com/jarredsumner/status/2117037940031496252">对 Claude 做性能优化时常说的几句话</a></td>
+<td>669,176 曝 / 5,397 赞 / 194 回复 / 7,607 藏，BIR≈1.137%，B/L≈1.41</td>
+</tr>
+<tr>
+<td>公开早期材料</td>
+<td>低，但很耐放</td>
+<td><a href="https://x.com/jarredsumner/status/2119531364722913609">2022 年 7 月 seed 轮 pitch deck</a></td>
+<td>337,337 曝 / 2,471 赞 / 69 回复 / 2,503 藏，BIR≈0.742%，B/L≈1.01</td>
+</tr>
+<tr>
+<td>工程现场 / 发版</td>
+<td>中</td>
+<td><a href="https://x.com/jarredsumner/status/2115677436574826641">Bun AOT merged，发布前还要修</a></td>
+<td>95,883 曝 / 1,225 赞 / 63 回复 / 57 藏，BIR≈0.059%</td>
+</tr>
+<tr>
+<td>行业预测 / 立场</td>
+<td>中</td>
+<td><a href="https://x.com/jarredsumner/status/2118089731481477243">Dependencies are over</a></td>
+<td>462,369 曝 / 2,364 赞 / 385 回复 / 550 藏，BIR≈0.119%</td>
+</tr>
+<tr>
+<td>里程碑庆祝</td>
+<td>低</td>
+<td><a href="https://x.com/jarredsumner/status/2120275732408762386">yay 200k</a></td>
+<td>25,461 曝 / 360 赞 / 2 藏，BIR≈0.008%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖+引用中按<strong>阅读量（曝光）</strong>取 Top5。置顶的可持续性公告在窗口外，另附。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/jarredsumner/status/2117037940031496252">对 Claude 做性能优化时常说的几句话</a>（2026-11-02 07:35 Asia/Shanghai）</td>
+<td>669176</td>
+<td>5397</td>
+<td>194</td>
+<td>可学：把正在对 Agent 说的原话做成清单（data-oriented design、用下标替代指针、删掉 cache、结构体数组）。7,607 藏，BIR≈1.137%，B/L≈1.41。这是可抄的工作提示，不是感想。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/jarredsumner/status/2118089731481477243">开源会怎样？Dependencies are over</a>（2026-11-05 05:15）</td>
+<td>462369</td>
+<td>2364</td>
+<td>385</td>
+<td>判断帖：46 万曝、385 条回复，只有 550 藏，BIR≈0.119%。能引发争论，带不走步骤。同一条线的补充回复 69,341 曝只有 10 藏。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/jarredsumner/status/2119531364722913609">Bun 2022 年 7 月 seed 轮 pitch deck</a>（2026-11-09 04:43）</td>
+<td>337337</td>
+<td>2471</td>
+<td>69</td>
+<td>可学：把早期真实材料公开。2,503 藏，BIR≈0.742%，B/L≈1.01。权威来自「当时的甲板还在」，不是事后包装。Deck：<a href="https://docs.google.com/presentation/d/1QX8GisBdDq-JeGVItYgE329FFhYhVz_4OzckzZfOwuI/edit?usp=sharing">Google 文档</a>。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/jarredsumner/status/2119963635367997471">TS/JS 若要接近 Rust/C 的性能，可能需要新语法</a>（2026-11-10 09:21）</td>
+<td>141244</td>
+<td>1469</td>
+<td>101</td>
+<td>路线判断，156 藏，BIR≈0.110%。有信息，但读者存不下可执行的下一步。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/jarredsumner/status/2117088787025346666">还是觉得太慢？JS/TS 开发者会拿「几乎没有编译时间」来比</a>（2026-11-02 10:57，配图）</td>
+<td>116102</td>
+<td>881</td>
+<td>43</td>
+<td>现场数字图能做 11.6 万曝，只有 96 藏，BIR≈0.083%。有图不等于有可带走的方法。</td>
+</tr>
+</tbody>
+</table>
+<p>另：11-29 的 <a href="https://x.com/jarredsumner/status/2126745370910982561">/loop 2h /go-faster</a> 42,587 曝 / 357 藏，BIR≈0.838%——告诉 Claude 删掉它自己给当前会话加的规矩。这比「AOT merged」95,883 曝 / 57 藏（BIR≈0.059%）更耐放。置顶「Bun 如何可持续」141.9 万曝只有 324 藏，BIR≈0.023%：信任公告能把曝光做大，不能替代方法帖。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>排除转帖后取 48 条主帖+引用，窗口 2026-10-28 17:42 至 2026-11-29 02:29。近 7 天主帖+引用 6 条（11-25、11-26、11-29 各两条），另有不少技术回复。不是日更账号。</li>
+<li>主帖 : 引用 ≈ 28 : 10，主帖是主体；关键补充有时写在回复里（例如解释 /go-faster 不是内置 skill）。</li>
+<li>高峰大致落在 7–8 点和 13、17 点（Asia/Shanghai），对应旧金山下午到晚上。</li>
+<li>产能来自正在做的 Bun AOT 和真实工作提示，不是模板。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li>互关 / 粉关比：约 312.7:1，关注只有 650，非常干净。listed 1,265，和粉丝量匹配的信息源账号。</li>
+<li>回复工时：有高质量回复（把 /go-faster 说清楚），但不是靠串门涨粉。</li>
+<li>钩子话术：引用块里的原话、可执行命令（<code>/loop 2h /go-faster</code>）、早期 deck、未完成声明（「还要修才发布」）。预测帖用大判断做钩子，回复很多，收藏少。</li>
+<li>平台激励：蓝标；资产在 bun.com 和公开 deck，不靠分成。</li>
+<li>擦边 / 猎奇：无。争议来自对 VC 开源和依赖的立场，不是擦边。</li>
+<li>跨平台导流：bun.com、Google 文档、GitHub（发版图）。</li>
+<li>其他：置顶公告是漏斗顶部的信任资产（「还在、有资金、还是 MIT」），中部真正沉淀权威的是提示清单和 deck。同一账号里「yay 200k」BIR≈0.008%，等于告诉你：粉丝数本身几乎不被收藏。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款</th>
+<th>平帖（高曝低藏）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/jarredsumner/status/2117037940031496252">对 Claude 常说的性能提示</a></td>
+<td><a href="https://x.com/jarredsumner/status/2118089731481477243">Dependencies are over</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>可复制的工作原话</td>
+<td>行业预测</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>7,607 藏，BIR≈1.137%，B/L≈1.41</td>
+<td>46 万曝、550 藏，BIR≈0.119%；回复反而更多</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>预测帖更能引战，提示帖更能被保存。发版「merged」本身也偏平，因为读者存不住下一步；等到他写出 <code>/go-faster</code> 这种可执行规矩，收藏率才上来。</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>把对 Agent 说的原话公开成清单</strong> → 微李玩AI / AI入企：不要写「我们会提示模型注意质量」，写四句正在用的话，比如「先对照上次的误报样例再改规则」「不要为了速度删校验」。</li>
+<li><strong>给 Agent 一条能删掉自作主张的命令</strong> → 企业落地：长会话里模型会给自己加规矩。学他的 /go-faster：明确允许「删掉只适用于当前会话、会拖慢工作的规则」。</li>
+<li><strong>公开一份早期真实材料，而不是事后成功学</strong> → 内容品牌：一页早期方案、一次失败的口径、一版没上线的检查表，比「我们一直很稳健」耐放。</li>
+<li><strong>发版可以报进度，但要另写可执行的下一步</strong> → LIS：「规则 v3 已合并，发布前还要抽 20 条复核」可以发；真正被收藏的，是那 20 条怎么抽、失败怎么办。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：低。行业预测会引来争吵，不必追着打。</li>
+<li>信任与品牌损耗：过早把「依赖该被重写」说成定律，容易被一条反例打脸。他有资格谈 Bun 的性能，我们谈院内系统时要把边界写死。</li>
+<li>与我们定位冲突点：不要学「yay 200k」式自庆，也不要把融资/被收购故事当日常主菜。置顶那种信任公告可以用在关键节点，用不了每周。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周整理 4 句正在对 Agent 说的质控或写作提示，原样发一条清单帖。</li>
+<li>另写一条「允许模型删掉当前会话里自加的无效规矩」，看收藏是否高于预测/态度帖。</li>
+<li>不要发粉丝数或「开源将如何」的空判断。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据：2026-11-30 09:13 Asia/Shanghai；get_users_by_usernames + get_users_posts（排除回复和转帖，2 页共 48 条）+ get_posts_by_ids 复核。数字取公开 public_metrics，时间已换算 Asia/Shanghai。BIR = 书签 / 曝光；B/L = 书签 / 赞。</li>
+<li>关键链接：<a href="https://bun.com">bun.com</a> · <a href="https://docs.google.com/presentation/d/1QX8GisBdDq-JeGVItYgE329FFhYhVz_4OzckzZfOwuI/edit?usp=sharing">2022 seed deck</a></li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
