@@ -107,20 +107,20 @@
 
 > **节奏：** 每周只抽 **1 篇目录文** → 产出 **1 张机制卡** → **1 条实验帖**（人审后发）。不新开 40 篇案卷。
 
-**本周已抽读：** Kin [一个月系列目录](https://x.com/KinGao476942/status/2110689770892648953) 第 **5** 篇 — [《如何用 Grok Bot 稳定注册并订阅 Claude Code》](https://x.com/KinGao476942/status/2106985933966832090)（2026-11-23 live：2422 书签 / 495534 曝光 / 1104 赞）。判定：**慎学**。
+**本周已抽读：** Kin [一个月系列目录](https://x.com/KinGao476942/status/2110689770892648953) 第 **6** 篇 — [《如何把 Grok Bot 接入你的微信？保姆级新手指南来了（附详细提示词）》](https://x.com/KinGao476942/status/2108132811635032316)（2026-11-30 live：9470 书签 / 1640933 曝光 / 5025 赞）。判定：**可学**。
 
 | 产出 | 内容 |
 | --- | --- |
-| 机制 id | `kin-antibans-lure`（高收藏防封教程 · 慎学） |
-| 机制全文 | [2610top40 MECHANISMS.md](../2610top40/MECHANISMS.md#kin-antibans-lure｜高收藏防封教程) |
+| 机制 id | `kin-habit-entry`（接到已有习惯入口） |
+| 机制全文 | [2610top40 MECHANISMS.md](../2610top40/MECHANISMS.md#kin-habit-entry｜接到已有习惯入口) |
 | 本周学习面板 | [2610top40 WEEKLY.md](../2610top40/WEEKLY.md) |
-| 实验帖 | 标题意向「高收藏，不等于能跟做」——**人审后发**（不附步骤、不附邀请码） |
+| 实验帖 | 标题意向「工具要迁就人的习惯，别让人迁就工具」——**人审后发**（不附提示词、不附接入步骤） |
 
 | 步骤 | 动作 |
 | --- | --- |
-| 1 | 精读目录第 5 篇：只学判断（高收藏 ≠ 可学），不抄绕规 |
-| 2 | 机制卡已入库：`kin-antibans-lure`（勿重复已有 `kin-*` 卡） |
-| 3 | 实验帖草稿为人审慎学帖 → **人审后**发 |
+| 1 | 精读目录第 6 篇：学「接到已有习惯入口」+「把复杂留给自己，把简单送给用户」，不转载完整提示词或接入步骤 |
+| 2 | 机制卡已入库：`kin-habit-entry`（勿重复已有 `kin-human-gate` / `kin-reader-subject` / `kin-tutorial-funnel` / `kin-proof-loop` / `kin-steward-loop` / `kin-antibans-lure`） |
+| 3 | 实验帖草稿：① 钩子是降低打开成本 ② 对照院内已有企业微信/工作群 ③ 红线：病人数据与发血指令不走个人微信 → **人审后**发 |
 
 **对照专题：** [2610top40 本周必抄](https://another3000.github.io/xstudy/specials/2610top40/index.html#learning-h) · [#7 Kin 案卷](https://another3000.github.io/xstudy/specials/2610top40/07-KinGao476942.html)。
 
