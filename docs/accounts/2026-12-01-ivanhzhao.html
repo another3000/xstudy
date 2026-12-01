@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@ivanhzhao（Ivan Zhao）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-b.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 长文资产与发版仪式</span>
+    <h1>@ivanhzhao（Ivan Zhao）拆解</h1>
+<blockquote>
+<p>采集：2026-12-01 09:15 Asia/Shanghai｜指标来自 X 公开读取现场拉取｜判定：<strong>可学</strong>（长文资产与发版仪式；缩写好奇心钩子要兑付，不能停在猎奇）｜映射：微李玩AI / LIS科普 / AI入企</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/ivanhzhao">https://x.com/ivanhzhao</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-01 09:15 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Ivan Zhao / @ivanhzhao</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2008-11-19（约 18 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>88,203 / 2,093 / 2,869</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>236 / 1,135</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 42.1:1。纽约。Bio：CEO <a href="https://x.com/NotionHQ">@NotionHQ</a>. Tools for thought。站点：<a href="https://ivanhzhao.notion.site">ivanhzhao.notion.site</a>。历史产能低（18 年约 2,869 帖），近窗更是以发版和长文为主。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>Notion CEO 用极低频、高密度的发版仪式说话：一条「NSFW」把 164 万曝光送到《A new shape for work》指南，一篇《The Next Era of Notion》把公司史写成可收藏的章节；要学的是钩子兑现和工艺价值观，不是靠缩写骗点击。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> Notion 的 CEO，Tools for thought。</li>
+<li><strong>时间线实际：</strong> 近窗主帖从 9 月底到 11 月底一共 16 条（已是全部，无下一页）。内容几乎都是 Notion 发版（Calendar 重写、Agent harness、数据库、桌面端加速）、一篇公司史长文、一条价值观（AI 可以用，但人还是要写作来思考），以及 11-20 那条只有「NSFW」两个词的链接。近 7 天仅 2 条：MKBHD 喜欢新日历、一张纽约老照片。</li>
+<li><strong>目标受众：</strong> 知识工作者、正在给团队找共享上下文的管理者、关心产品工艺的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 他几乎不日常陪聊。出现就是发版、长文或一句价值判断。和同日的 Karri Saarinen（把公司产品天天开成工厂直播）形成对照：Ivan 是「章节式」权威，Karri 是「车间式」权威。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> 几乎没有。NSFW 一词与「Tools for thought」看似冲突，点进去是正经的工作方法指南，钩子和兑现之间有落差，但是有意的。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>好奇心钩子 → 指南</td>
+<td>单条爆发</td>
+<td><a href="https://x.com/ivanhzhao/status/2123891103929881057">NSFW（链到 Notion《A new shape for work》）</a></td>
+<td>1,647,808 曝 / 1,621 赞 / 60 回复 / 3,244 藏，BIR≈0.197%，B/L≈2.00，V/F≈18.7</td>
+</tr>
+<tr>
+<td>公司史 / 世界观长文</td>
+<td>低频、高收藏</td>
+<td><a href="https://x.com/ivanhzhao/status/2118030537101361168">The Next Era of Notion（X Article）</a></td>
+<td>389,973 曝 / 1,442 赞 / 104 回复 / 1,365 藏，BIR≈0.350%，V/F≈4.42</td>
+</tr>
+<tr>
+<td>发版仪式</td>
+<td>高</td>
+<td><a href="https://x.com/ivanhzhao/status/2118434195336732770">从零重写 Notion Calendar</a></td>
+<td>47,564 曝 / 452 赞 / 38 回复 / 99 藏，BIR≈0.208%</td>
+</tr>
+<tr>
+<td>工程博客 / 成本数字</td>
+<td>中、收藏更好</td>
+<td><a href="https://x.com/ivanhzhao/status/2112925876497105360">我们如何做出高效率的知识工作 agent（博文）</a></td>
+<td>18,679 曝 / 156 赞 / 13 回复 / 125 藏，BIR≈0.669%，B/L≈0.80</td>
+</tr>
+<tr>
+<td>工艺价值观</td>
+<td>中低</td>
+<td><a href="https://x.com/ivanhzhao/status/2113661478683234791">AI 很好，但人仍应写作来思考</a></td>
+<td>13,282 曝 / 168 赞 / 7 回复 / 21 藏，BIR≈0.158%</td>
+</tr>
+</tbody>
+</table>
+<p>16 条里几乎没有日常碎碎念。社交证明（MKBHD 喜欢新日历）有 24,960 曝，但只有 19 藏，BIR≈0.076%。</p>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口全部 16 条主帖中按<strong>阅读量（曝光）</strong>取 Top5。数字截至 2026-12-01 09:15 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/ivanhzhao/status/2123891103929881057">NSFW</a>（2026-11-21 05:27 Asia/Shanghai，链接经 notion.com/nsfw 落到 <a href="https://www.notion.com/a-new-shape-for-work">A new shape for work</a>）</td>
+<td>1,647,808</td>
+<td>1,621</td>
+<td>60</td>
+<td>可学：两个字母的好奇心钩子，落地是「共享上下文 + AI 工厂」指南，3,244 藏、B/L≈2。慎学：若点进去只是空标题，会伤品牌。V/F≈18.7，是典型 For You 破圈。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/ivanhzhao/status/2118030537101361168">The Next Era of Notion</a>（2026-11-05 01:20，<a href="https://x.com/i/article/2117670583718547456">X Article</a>）</td>
+<td>389,973</td>
+<td>1,442</td>
+<td>104</td>
+<td>可学：用 Bowie / 毕加索的「人生分章节」来写公司史，把早期失败（扔掉的可视化编程、扔掉的效率应用）写进第一章。权威资产。BIR≈0.350%。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/ivanhzhao/status/2113385496860831880">Sometimes things just click.</a>（2026-10-23 05:42）</td>
+<td>65,882</td>
+<td>511</td>
+<td>38</td>
+<td>可学配料：短句 + 产品 GIF。BIR≈0.074%，演示愉悦，但不是手册。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/ivanhzhao/status/2118434195336732770">我们从零重写了 Notion Calendar。在 vibe coding 的时代，团队把工艺放进去了</a>（2026-11-06 04:04）</td>
+<td>47,564</td>
+<td>452</td>
+<td>38</td>
+<td>可学：发版词先讲工艺立场，再讲功能。「hourly delight」是体验承诺，不是参数表。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/ivanhzhao/status/2112946746225766716">Notion Auto：约 90% 前沿模型表现，成本约 10%</a>（2026-10-22 00:38）</td>
+<td>39,730</td>
+<td>98</td>
+<td>11</td>
+<td>可学：把定价故事收成一组可引用的对比数字。收藏一般（32），数字钩子主要服务曝光和销售漏斗。</td>
+</tr>
+</tbody>
+</table>
+<p>另注书签型：<a href="https://x.com/ivanhzhao/status/2112925876497105360">知识工作 agent 博文</a>（2026-10-21 23:15）18,679 曝 / 125 藏，BIR≈0.669%，是近窗少数越过 0.5% 参考线的帖，说明「怎么做的」比「我们发布了」更可收藏。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天主帖仅 2 条；9-29 至 11-26 共 16 条主帖，约两三周一条发版或长文。</li>
+<li>没有日更压力，峰值出现在发版日和长文日。</li>
+<li>主帖 : 回复：以主帖为主，不是串门号。</li>
+<li>高峰时段（Asia/Shanghai）：多在美东晚上对应的上午（约 05:00–06:00）或夜间发版。</li>
+<li>产能来自公司和写作，不是回复工时。粉关比 42.1:1。listed 1,135，说明被大量列表收藏，符合「权威账号」画像。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li>互关 / 粉关比：42.1:1，健康。关注 2,093 不算极少，但完全不像互关刷屏。</li>
+<li>回复工时：不是引擎。</li>
+<li>钩子话术：缩写猎奇（NSFW）、章节隐喻、对比数字（90%/10%、10× credits）、社会证明（MKBHD）、短诗句（Sometimes things just click）。</li>
+<li>平台激励：有蓝标。真正吃到的是 X Article 和官网指南，不是分成教程。</li>
+<li>擦边 / 猎奇流量：NSFW 借用了擦边期待，兑现却是工作指南。可学其「期待差」，不要学只借缩写不兑付。</li>
+<li>跨平台导流：几乎每条都回到 Notion 产品、博客或指南，漏斗清晰。</li>
+<li>其他：TOFU 用两个字母冲开 For You（V/F 18.7），MOFU 用长文和工程博文承接。绝对收藏数很高（3,244 / 1,365），但 NSFW 的 BIR 只有 0.197%——破圈后大部分人是看热闹，真收藏仍取决于落地页质量。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款</th>
+<th>平一些但更可学 / 更冷的帖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/ivanhzhao/status/2123891103929881057">NSFW</a></td>
+<td><a href="https://x.com/ivanhzhao/status/2112925876497105360">知识工作 agent 博文</a> / <a href="https://x.com/ivanhzhao/status/2126072920439160969">MKBHD 喜欢新日历</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>两字母 + 深链到指南</td>
+<td>邀请「如果你想知道我们怎么做的」+ 博文；或名人背书</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>164.8 万曝，3,244 藏，BIR≈0.197%</td>
+<td>博文 BIR≈0.669%；MKBHD 帖 24,960 曝只有 19 藏，BIR≈0.076%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>缩写负责开门，指南负责留下书签。名人喜欢是社会证明，收藏很弱——别把 KOL 转发当成资产。纽约 1900s 照片 8,384 曝 / 17 藏，是呼吸。</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>好奇心钩子必须兑付成一份真正能用的指南。</strong> → 微李玩AI可以用非常短的标题把人带到一篇「共享上下文怎么建」的清单；LIS 不要用夸张缩写把人骗进功能页却看不到流程。</li>
+<li><strong>把公司或产品写成章节，允许写失败。</strong> → 「第一章我们扔掉过两个方向」比「一路领先」更像权威。院内 AI 落地也可以写阶段：试探、第一个稳定流程、第一个可交接的工厂。</li>
+<li><strong>发版词先讲工艺和价值观，再讲功能列表。</strong> → 「在谁都能 vibe coding 的时候，我们把工艺留在日历里」可迁到「模型会写报告，但危急值规则仍由人审」。</li>
+<li><strong>「怎么做的」博文比「我们发布了」更可收藏。</strong> → 每发一个 Agent 能力，补一篇成本、取舍和适用边界。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：NSFW 作为钩子在部分场景会被过滤或被误读；品牌号要慎用。</li>
+<li>信任与品牌损耗：钩子与落地落差过大，会被看成诱饵。他这次落差成立，是因为指南本身完整。</li>
+<li>与我们定位冲突点：不要学这种量级的低频——你没有 Notion 的品牌惯性。学的是发版质量和兑现，不是一周只说两句话。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>写一份一页纸的「共享上下文」说明（资料放哪、agent 读哪、人还负责哪一步），再用一句不超过十字的标题把它发出去，看有没有人进页。</li>
+<li>下次产品更新，先用三句话写「我们扔掉过什么 / 这一章要解决什么」，再列功能。</li>
+<li>给最近一次 AI 入企或小程序发版补一篇「怎么做的」：成本、失败、边界，对照「功能发布」帖的收藏差。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据：2026-12-01 09:15 Asia/Shanghai；get_users_by_usernames + get_users_posts（排除回复和转帖，16 条已是全部）+ get_posts_by_ids 读取《The Next Era of Notion》并核对 NSFW 链接落地为 <a href="https://www.notion.com/a-new-shape-for-work">A new shape for work</a>。BIR / B/L / V/F 定义同当日其他案卷。</li>
+<li>关键链接：<a href="https://x.com/i/article/2117670583718547456">The Next Era of Notion</a> · <a href="https://www.notion.com/a-new-shape-for-work">A new shape for work</a> · <a href="https://ivanhzhao.notion.site">ivanhzhao.notion.site</a></li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
