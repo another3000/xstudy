@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@colinhacks（colinhacks）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-d.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 发版清单与一句话宣战</span>
+    <h1>@colinhacks（colinhacks）拆解</h1>
+<blockquote>
+<p>采集：2026-12-02 09:20 Asia/Shanghai｜指标来自 X 公开读取现场拉取｜判定：<strong>可学</strong>（一句话宣战 + 演示 + 功能清单；空链和纯文档跟帖作对照）｜映射：微李玩AI / 产品发版 / 小程序与工具 GTM</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/colinhacks">https://x.com/colinhacks</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-02 09:20 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>colinhacks / @colinhacks</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2012-10-18（约 14.1 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>29,047 / 1,675 / 5,437</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>1,145 / 241</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 17.3:1。Bio：creator of Zod, Reylo, Nub, Standard Schema, <a href="https://colinhacks.com">colinhacks.com</a>，zshy；在做 @pullfrogai；前 bun / EdgeDB / MIT。置顶即近窗最大爆款：<a href="https://x.com/colinhacks/status/2113145042454134986">type inference from .sql files… ORMs are toast</a>（397,229 曝 / 5,396 赞 / 209 回复 / 1,491 藏，BIR≈0.375%，V/F≈13.7）。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>把发版做成可复制的仪式：先甩一句宣战和一段演示视频，再补「Introducing …」加四到八条可扫描的能力；近窗里真正高收藏的是后半段清单，而不是那句「ORMs are toast」本身。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 连续造 TypeScript 基础设施的人，产品名直接写在简介里。</li>
+<li><strong>时间线实际：</strong> 近窗 81 条原创，呈明显的发版脉冲——9 月 Zod / Nub，10 月中下旬 Motherload（一周 23 条），11 月 Reylo Migrate 与 Pullfrog。平时穿插 TypeScript 新特性和对 ORM / agent 写 schema 的判断。</li>
+<li><strong>目标受众：</strong> TS / 全栈工程师、做 AI 编程工具的人、关心 schema 与类型安全的团队。</li>
+<li><strong>差异点 / 人设钩子：</strong> 不讲愿景故事，讲「两步就能用」和「我们不跟你比烧钱」。Pullfrog 对 CodeRabbit 的对照只有三行：OSS、BYOK/BYOS、BYO-CI。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> 几乎没有。时间线就是 Bio 里那串产品的发版日志。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一句话宣战 + 视频</td>
+<td>低条数，最大曝光</td>
+<td><a href="https://x.com/colinhacks/status/2113145042454134986">.sql 已能做类型推断，ORMs are toast</a></td>
+<td>397,229 曝 / 5,396 赞 / 209 回复 / 1,491 藏，BIR≈0.375%，V/F≈13.7</td>
+</tr>
+<tr>
+<td>Introducing + 能力清单</td>
+<td>发版周主力，更高 BIR</td>
+<td><a href="https://x.com/colinhacks/status/2112954197373259850">Introducing Motherload</a></td>
+<td>43,788 曝 / 1,522 赞 / 43 回复 / 512 藏，BIR≈1.169%，B/L≈0.34</td>
+</tr>
+<tr>
+<td>旧问题的两步解法</td>
+<td>中</td>
+<td><a href="https://x.com/colinhacks/status/2115330975794135310">Motherload 解决 typesafe .env：1. 导入 2. 没了</a></td>
+<td>46,569 曝 / 814 赞 / 45 回复 / 197 藏，BIR≈0.423%</td>
+</tr>
+<tr>
+<td>对位竞品的三行定位</td>
+<td>中</td>
+<td><a href="https://x.com/colinhacks/status/2116219073751330824">Pullfrog is like CodeRabbit but OSS / BYOK / BYO-CI</a></td>
+<td>18,517 曝 / 297 赞 / 25 回复 / 188 藏，BIR≈1.015%，B/L≈0.63</td>
+</tr>
+<tr>
+<td>版本更新短讯</td>
+<td>中</td>
+<td><a href="https://x.com/colinhacks/status/2099097838579773823">New in Zod 4.6 — .validate()，比 safeParse 快 13–39 倍</a></td>
+<td>59,260 曝 / 964 赞 / 24 回复 / 209 藏，BIR≈0.353%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖+引用中按<strong>阅读量（曝光）</strong>取 Top5。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/colinhacks/status/2113145042454134986">type inference from .sql files has been achieved internally / ORMs are toast</a>（2026-10-22 13:46，视频，已置顶）</td>
+<td>397,229</td>
+<td>5,396</td>
+<td>209</td>
+<td>破圈钩子：完成态 + 宣判。39.7 万曝 / 1,491 藏，BIR≈0.375%，B/L 只有 0.28——赞远多于藏。可学「先看一眼演示」，不要把「某某已死」当成可以周周用的句式。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/colinhacks/status/2094718907496255593">new in Zod 4.5</a>（2026-09-01 17:28）</td>
+<td>96,475</td>
+<td>2,231</td>
+<td>29</td>
+<td>版本短讯 9.65 万曝 / 220 藏，BIR≈0.228%。有新东西就能发，但收藏一般，说明「新版本」本身不是资产，资产是里面那一个可感知的能力。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/colinhacks/status/2099097838579773823">New in Zod 4.6 — .validate()，遇错即停，比 safeParse().success 快 13–39 倍</a>（2026-09-13 19:28）</td>
+<td>59,260</td>
+<td>964</td>
+<td>24</td>
+<td>比上一条可学：一个方法名 + 三个行为差异 + 一个速度区间。209 藏，BIR≈0.353%。数字是区间，不是「飞快」。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/colinhacks/status/2112649295858118927">TS 7.1 的 content mappers 是插件式类型：给 .vue / .md 动态算静态类型</a>（2026-10-21 04:56，引用+图）</td>
+<td>47,096</td>
+<td>1,092</td>
+<td>22</td>
+<td>先翻译新特性，再为自己次日的 Motherload 铺路。47,096 曝 / 261 藏，BIR≈0.554%。可学：发版前一天，先让时间线听懂那个新能力。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/colinhacks/status/2115330975794135310">Motherload 解决 typesafe .env，不必写 schema。1. 导入 .env 2. That's it</a>（2026-10-28 14:33，视频）</td>
+<td>46,569</td>
+<td>814</td>
+<td>45</td>
+<td>把产品收成两步。46,569 曝 / 197 藏，BIR≈0.423%。同系列里，<a href="https://x.com/colinhacks/status/2112954197373259850">Introducing Motherload 的格式清单</a>（43,788 曝 / 512 藏，BIR≈1.169%）收藏更高——清单比「两步」更可带走。</td>
+</tr>
+</tbody>
+</table>
+<p>另：Reylo Migrate 发布（33,603 曝 / 282 藏，BIR≈0.839%）把 SQL-first、影子库 dry-run、reylo.lock 写在四颗子弹里，是比「ORMs are toast」更可跟做的发版模板。空链或纯「Docs 👇」跟帖曝光明明很低（3,951 曝也有 40 藏、BIR≈1.012%），说明文档有人要，但不要把它当成主帖。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天：全部 34 条，原创主帖仅 6 条，回复约 28 条。发版过后进入高强度答疑。</li>
+<li>近窗 81 条原创，脉冲明显：10 月 19 日那一周 23 条（Motherload），有的周只有 1 条。</li>
+<li>主帖 : 回复 近 7 天约为 1:4.7。发版靠主帖，维持靠回复。</li>
+<li>近 7 天主帖多见 16 时和凌晨 1 时（Asia/Shanghai）。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 17.3:1，健康。</li>
+<li><strong>回复工时：</strong> 发版周极重，是在把演示里没写清的细节补完，不是互关。</li>
+<li><strong>钩子话术：</strong> 「ORMs are toast」；「1. Import 2. That's it」；「like CodeRabbit but…」；速度用区间（13–39x）。宣战换阅读，清单换收藏。</li>
+<li><strong>平台激励：</strong> 蓝标；视频演示是近窗爆款的标配。</li>
+<li><strong>擦边 / 猎奇：</strong> 无。</li>
+<li><strong>跨平台导流：</strong> 文档、GitHub、产品站。跟帖「Docs 👇」是给已经想收藏的人，不跟主钩子抢戏。</li>
+<li><strong>其他：</strong> 会提前一天教时间线一个平台新特性（content mappers），第二天再发布建立在它上面的产品。这是少见的「先教书，再卖锤」。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款宣战</th>
+<th>高收藏发版</th>
+<th>平帖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/colinhacks/status/2113145042454134986">ORMs are toast</a></td>
+<td><a href="https://x.com/colinhacks/status/2112954197373259850">Introducing Motherload</a> / <a href="https://x.com/colinhacks/status/2124920303650529704">Reylo Migrate</a></td>
+<td><a href="https://x.com/colinhacks/status/2124910145226563587">无说明的短链</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>一句完成态 + 一句宣判 + 视频</td>
+<td>Introducing + 项目名 + 4–8 条可扫的能力 + 演示</td>
+<td>只有 URL</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>397,229 曝 / 1,491 藏，BIR≈0.375%，B/L≈0.28</td>
+<td>Motherload BIR≈1.169%；Reylo BIR≈0.839%</td>
+<td>492 曝 / 0 藏</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>宣战能把阅读做到粉丝的 13.7 倍，但收藏密度不如功能清单。空链等于没发。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>发版分两条：一条宣战演示，一条可扫描清单。</strong> → 微李玩AI 或小程序更新，不要把「终于上线了」和功能列表挤在同一段。先 15 秒看清变化，再给 4 条「现在可以做什么」。</li>
+<li><strong>对位竞品只用三行可核对的差异。</strong> → Pullfrog：OSS、自带密钥、自带 CI。AI入企不要写「我们更懂医疗」，改成三件对方做不到、我们当场能演示的事（例如数据不出院、提示词可审计、用客户自己的模型额度）。</li>
+<li><strong>性能数字写成区间，并写清比较对象。</strong> → 「比 safeParse().success 在脏数据上快 13–39 倍」。LIS 或接口宣传里，避免「全面提升」，改成「在哪类数据上、相对谁、大约几倍」。</li>
+<li><strong>发版前先让受众听懂那个新能力。</strong> → 他先讲 TS 7.1 content mappers，再发 Motherload。院内上线如果依赖一个新概念（例如某份新标准、一种新接口），前一天先用一段话说清楚概念，第二天再发布。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：低。「某某已死」在中文互联网容易变成开战，用一次可以，当口头禅会伤品牌。</li>
+<li>信任与品牌损耗：连续发版若没有「两步就能用」的兑现，清单会变成功能噪音。跟帖只丢 Docs，对路人无效。</li>
+<li>与我们定位冲突点：不要把「toast / 已死」用在同行或开源项目上；我们更适合「对照三行差异」。也不要学空链。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周若有更新（视频、小程序、LIS 小功能），拆成两条发：一条 15 秒演示 + 一句人话变化；一条四行能力清单。对照 Motherload，不对照「ORMs are toast」的语气。</li>
+<li>选一个常被拿来比较的对象，写三行可演示的差异，发前删掉所有形容词。</li>
+<li>若要用性能数字，必须带比较对象和区间；没有实测就不要写。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据：同批 X 公开读取；原创窗口 2026-09-01 至 2026-11-30（81 条）；近 7 日全部 34 条 / 主帖 6 条。</li>
+<li>置顶即 Top1 视频帖。站点：<a href="https://colinhacks.com">colinhacks.com</a>。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

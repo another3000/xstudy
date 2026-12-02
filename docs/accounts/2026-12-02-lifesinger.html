@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@lifesinger（玉伯 / Frank Wang）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-a.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 行动差与国内需求</span>
+    <h1>@lifesinger（玉伯 / Frank Wang）拆解</h1>
+<blockquote>
+<p>采集：2026-12-02 09:20 Asia/Shanghai｜指标来自 X 公开读取现场拉取｜判定：<strong>可学</strong>（可运行 skill 与「行动差」判断；日历吐槽和倒计时作对照）｜映射：微李玩AI / AI入企 / 小产品</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/lifesinger">https://x.com/lifesinger</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-02 09:20 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Frank Wang 玉伯 / @lifesinger</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2008-10-10（约 18.1 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>50,741 / 1,418 / 5,906</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>345 / 667</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 35.8:1。Bio 只写 “I am curious and honest”，站点 <a href="http://youmind.com">youmind.com</a>。位置写 FUTURE。无置顶。近窗大量帖在讨论 Muse / personal agent，并把 YouMind 的 skill 和 X Article 当作可点开的资产。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>把判断写成短结构、把内容做成可运行 skill：近窗里真正被收藏的，不是 18 万曝的「伪需求」吐槽，而是「YouTube 转文章」skill 和「与其追热点不如看经典」这类能带走的东西。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 好奇、诚实。几乎不写头衔。</li>
+<li><strong>时间线实际：</strong> 近窗（2026-09-21 至 2026-12-01）131 条原创，明显围着 personal agent 和 YouMind：点评 Muse、讲国内创业机会、拜访用户后写「行动差」、发可安装 skill、偶尔杭州风光和网文剧评。</li>
+<li><strong>目标受众：</strong> 想做个人 AI 产品的国内创业者、超级个体、YouMind 用户，以及还在看大厂 agent 热闹的产品人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 前阿里前端（玉伯这个名字本身就是权威），但不靠履历压人。常用「原因有三」把判断钉死；把产品能力直接做成 skill 链接，让人立刻能跑。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> Bio 极简，时间线其实是 YouMind 创始人的现场日志。诚实有，但「好奇」后面跟着很明确的产品立场。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可运行资产（skill / X Article）</td>
+<td>中，收藏核心</td>
+<td><a href="https://x.com/lifesinger/status/2110710318527582430">YouTube 视频转带插画文章的 skill</a></td>
+<td>40,416 曝 / 344 赞 / 16 回复 / 651 藏，BIR≈1.611%，B/L≈1.89</td>
+</tr>
+<tr>
+<td>产品判断（Muse / personal agent）</td>
+<td>高，曝光主力</td>
+<td><a href="https://x.com/lifesinger/status/2125227198080749700">国内团队做 personal agent，最有机会的市场是国内</a></td>
+<td>61,642 曝 / 317 赞 / 110 回复 / 221 藏，BIR≈0.359%</td>
+</tr>
+<tr>
+<td>用户现场 / 行动差</td>
+<td>中</td>
+<td><a href="https://x.com/lifesinger/status/2126256294453555293">认知差不重要，真正重要的是行动差</a></td>
+<td>55,568 曝 / 441 赞 / 83 回复 / 307 藏，BIR≈0.552%，B/L≈0.70</td>
+</tr>
+<tr>
+<td>立场金句 / 倒计时</td>
+<td>中低，虚荣曝光</td>
+<td><a href="https://x.com/lifesinger/status/2125818666709123258">再过 70 天，AI 创业的春天就来了</a></td>
+<td>54,345 曝 / 130 赞 / 87 回复 / 20 藏，BIR≈0.037%</td>
+</tr>
+<tr>
+<td>生活风光</td>
+<td>低，几乎不存</td>
+<td><a href="https://x.com/lifesinger/status/2117236627177345095">西湖秋色</a></td>
+<td>3,461 曝 / 23 赞 / 1 藏，BIR≈0.029%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖中按<strong>阅读量（曝光）</strong>取 Top5。收藏率更高的 skill / Article 不在这五条里，但必须当作操作系统来看。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/lifesinger/status/2102742244176576538">Muse 这一届 personal agent 大概率还是伪需求</a>（2026-09-23 20:49，配图）</td>
+<td>185,867</td>
+<td>152</td>
+<td>111</td>
+<td>钩子狠（「伪需求」「精英都是纸老虎」），18.6 万曝只有 41 藏，BIR≈0.022%，V/F≈3.66。能破圈，存不住。可学的是「用普通人日历拆掉精英场景」，不要把吐槽当主菜。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/lifesinger/status/2120909068118503455">老黄的精彩一生</a>（2026-11-12 23:58）</td>
+<td>164,994</td>
+<td>235</td>
+<td>23</td>
+<td>人物故事 16.5 万曝 / 91 藏，BIR≈0.055%。借名人一生能拉阅读，对 YouMind 或方法几乎没有迁移。当对照。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/lifesinger/status/2103080881552282090">细思，Muse 确实有做成新时代微信的机会</a>（2026-09-24 19:15）</td>
+<td>95,584</td>
+<td>204</td>
+<td>59</td>
+<td>可学：先承认前一条「伪需求」，再补一张网络效应地图（有用 + 连接 + 运气）。比单句否定更像能讨论的框架。147 藏，BIR≈0.154%。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/lifesinger/status/2110326307502633396">X Article（仅链到文章卡）</a>（2026-10-14 19:06）→ <a href="https://x.com/i/article/2110324301786431488">文章 2110324301786431488</a></td>
+<td>79,071</td>
+<td>290</td>
+<td>10</td>
+<td><strong>书签型资产。</strong> 79,071 曝 / 622 藏，BIR≈0.787%，B/L≈2.14。次日他又把生成这篇文章的 skill 单独发出去（见下）。长文本身就是漏斗。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/lifesinger/status/2103866782457217450">小扎谈 Muse 的三个差异化</a>（2026-09-26 23:18）</td>
+<td>75,135</td>
+<td>84</td>
+<td>18</td>
+<td>可学：把访谈收成「一、二、三」（底层模型 / 社交舰队 / 隐私）。106 藏，BIR≈0.141%。结构清楚，但还是在评大厂，收藏密度远低于自己的 skill。</td>
+</tr>
+</tbody>
+</table>
+<p>另：近窗收藏密度最高的两条不在曝光 Top5，却更值得精读——<a href="https://x.com/lifesinger/status/2110710318527582430">生成这篇文章的 skill</a>（40,416 曝 / 651 藏，BIR≈1.611%，链到 <a href="https://youmind.com/skills/youtube-video-to-article-OF5kFZQCgxwGWK">youmind.com/skills/youtube-video-to-article-…</a>）；<a href="https://x.com/lifesinger/status/2110720419473019185">与其追热点不如看经典</a>（X Article，54,622 曝 / 845 藏，BIR≈1.547%，B/L≈1.75）。同一天「先发成果，再发可复现技能」，是一套完整漏斗。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-11-25 09:00 起，Asia/Shanghai）：全部 14 条，其中原创主帖 8 条，回复约 6 条。</li>
+<li>近窗 131 条原创，约 10–17 条/周，9 月最后一周曾到 25 条；近一周回落到每天 1–3 条主帖。</li>
+<li>主帖明显多于回复，不是靠串门涨的号。</li>
+<li>近 7 天主帖高峰大致在 13 时、18 时（Asia/Shanghai）。</li>
+<li>「高频」靠的是判断短帖和产品日志，不是模板互关；风光帖量不大，互动也低。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 35.8:1，健康。不靠互关。</li>
+<li><strong>回复工时：</strong> 近 7 天有少量回复，不是主力。</li>
+<li><strong>钩子话术：</strong> 「伪需求」「原因有三」「认知差不重要，真正重要的是行动差」「再过 70 天」。数字和对立句能拉曝光；能收藏的是后面那套可执行结构。</li>
+<li><strong>平台激励：</strong> 蓝标；X Article 两条都是高收藏资产，明显比纯短句划算。</li>
+<li><strong>擦边 / 猎奇：</strong> 无。争议来自对大厂和「精英场景」的否定，不是猎奇。</li>
+<li><strong>跨平台导流：</strong> 几乎每条高收藏都指回 YouMind（skill 页、模型选择、用户故事）。漏斗清楚：判断帖 → 文章 → 可安装 skill。</li>
+<li><strong>其他：</strong> 用用户拜访当证据（短剧年入百万、番茄连载、prompts 写在文档里），比「我们相信 AI」有说服力。也因此带上自己产品，需标明立场。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（曝光）</th>
+<th>高收藏（更可学）</th>
+<th>平帖 / 虚荣曝光</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/lifesinger/status/2102742244176576538">Muse 伪需求</a></td>
+<td><a href="https://x.com/lifesinger/status/2110710318527582430">YouTube→文章 skill</a></td>
+<td><a href="https://x.com/lifesinger/status/2125818666709123258">再过 70 天</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>否定句 + 拆场景 + 配图打脸</td>
+<td>先给成果，再给可安装 skill、适用条件和推荐模型</td>
+<td>两行预言，没有步骤</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>刺激、精英 vs 人民；18.6 万曝 / 41 藏</td>
+<td>40,416 曝 / 651 藏，BIR≈1.611%</td>
+<td>54,345 曝 / 20 藏，BIR≈0.037%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>狠判断能换阅读，换不来带走。同一作者，skill 和 Article 的收藏率高出一个数量级。倒计时金句则是典型虚荣赞。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>先发成果，再发可复现技能。</strong> → 微李玩AI：不要只发「我用 AI 做了科普」，把同一条拆成「成片/成稿 + 可复制的提示词或 skill + 推荐模型」。LIS 科普也可以是「一份检验单的前后对照 + 生成步骤」。</li>
+<li><strong>「行动差」比「认知差」好讲。</strong> → 他举短剧朋友「别人还在分析，他一年前就开做，视频号已入账一百多万」。AI入企不要再写「领导要重视」，改成「同科室谁已经用周报 Agent 跑完一个月，省了哪几小时」。</li>
+<li><strong>把大道理收成三步操作。</strong> → 荐《夹缝生长》时，他把「做不可扩展的事」写成：创始人亲手拉最初付费用户、手写感谢卡、一对一教操作。LIS / 输血信息化的冷启动，正好是这种不可规模化的上门和跟台。</li>
+<li><strong>先否定精英场景，再画网络效应。</strong> → 同一周先说 Muse 是伪需求，再补「有用 + 连接 + 运气」。评院内 AI 也可以先拆「谁其实不用日历」，再问「数据在谁和谁之间流动才会变值钱」。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：低。注意「伪需求」「精英纸老虎」这类句子在国内渠道可能被截成标题党。</li>
+<li>信任与品牌损耗：大量判断最终导流 YouMind，案卷要当「创始人现场」读，不是中立评测。用户故事里的收入数字来自他转述，不要当已核实财报。</li>
+<li>与我们定位冲突点：不要学「再过 N 天春天就来了」。54,345 曝只有 20 藏，预言不构成资产。杭州风光帖也可不做。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周选一条已有的微李玩AI或 LIS 成稿，补发「生成它的步骤 / 提示词 / 检查单」，并写清适用模型和注意点。对照 skill 帖的结构，不对照「伪需求」帖的情绪。</li>
+<li>写一条「行动差」：点名一件已经在跑的小事（例如用 AI 整理一份输血流程说明，用了几天、谁在用），不要再写趋势判断。</li>
+<li>若要评大厂 agent，用「三个差异化」或「有用 / 网络效应 / 运气」收束，结尾落到我们能做的一截，而不是停在吐槽。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据：<code>get_users_by_usernames</code> + <code>get_users_posts</code>（<code>exclude=replies,retweets</code>，<code>start_time=2026-09-01T00:00:00.000Z</code>）；近 7 日节奏另取 <code>start_time=2026-11-25T01:00:00.000Z</code>（含回复）。分页直至无 <code>next_token</code>。</li>
+<li>查询条件：原创主帖窗口 2026-09-21 至 2026-12-01；指标含曝光 / 赞 / 回复 / 转 / 引用 / 收藏。BIR=收藏/曝光，B/L=收藏/赞，V/F=曝光/粉丝。</li>
+<li>关键链接：站点 <a href="http://youmind.com">youmind.com</a>；skill <a href="https://youmind.com/skills/youtube-video-to-article-OF5kFZQCgxwGWK">YouTube video to article</a>。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
