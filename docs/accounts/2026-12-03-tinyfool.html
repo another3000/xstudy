@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@tinyfool（Tinyfool）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-a.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 可打开的获客指南</span>
+    <h1>@tinyfool（Tinyfool）拆解</h1>
+<blockquote>
+<p>采集：2026-12-03 09:20 Asia/Shanghai｜指标来自 X 公开读取现场拉取｜判定：<strong>可学</strong>（可打开的 ASO / CPP 指南与案例；讣告、产品提问和擦边观察作对照）｜映射：微李玩AI / 小程序获客 / 内容品牌</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/tinyfool">https://x.com/tinyfool</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-03 09:20 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Tinyfool / @tinyfool</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2007-05-11（约 19.6 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>197,585 / 1,013 / 113,318</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>5,340 / 1,521</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 195:1。天津。Bio：Youtuber，20 年老程序员，业已退休，不以写代码为主业；开发了「英语轻松读」，做英语学习视频；心在日本、人在天津。站点 <a href="https://codechina.org/">codechina.org</a>，YouTube <a href="http://youtube.com/c/tinyfoolgmail">youtube.com/c/tinyfoolgmail</a>。置顶仍是 2022-05-26 的自我介绍（接口未返回曝光；474 赞 / 186 藏，B/L≈0.39）——窗口外的人设锚，把频道和 App 一次钉死。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>高产的华语独立开发 + 内容号：近窗真正被收藏的，不是 16 万曝的讣告，而是一篇写清步骤的 ASO 指南（9.22 万曝 / 912 藏，BIR≈0.990%，B/L≈2.39）。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 退休程序员、YouTuber、英语学习产品作者，不是英语老师。</li>
+<li><strong>时间线实际：</strong> 近窗（2026-09-20 至 2026-12-02）主帖 285 条，混着三股线：自己的 App 获客实验（ASO、自定义产品页、视频引流）、时事与历史闲谈、生活照片。近 7 天约 39 条主帖、97 条回复，回复工时很重，像在自己的评论区开茶馆。</li>
+<li><strong>目标受众：</strong> 华语独立开发者、想做 App 出海或 ASO 的人，以及跟着他看世界的老观众。</li>
+<li><strong>差异点 / 人设钩子：</strong> 不靠「我教你英语」压人，而靠「我给自己的 App 做了一轮、关键词升了 200 位，方法写成指南，欢迎批评」。现场数字 + 可打开的页，比态度更硬。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> Bio 强调退休和英语视频；近窗更像一份独立开发获客实验日志，英语内容是品牌底盘，不是每天的主菜。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可打开的获客指南 / 案例</td>
+<td>中低条数，收藏核心</td>
+<td><a href="https://x.com/tinyfool/status/2115653028346765706">给自己的 App 做了一轮 ASO</a></td>
+<td>92,163 曝 / 382 赞 / 44 回复 / 912 藏，BIR≈0.990%，B/L≈2.39，指南在 <a href="https://ourcoders.com/guide/show/app-store-aso/">ourcoders.com</a></td>
+</tr>
+<tr>
+<td>时事讣告 / 情绪闲谈</td>
+<td>高曝光，几乎不存</td>
+<td><a href="https://x.com/tinyfool/status/2102961177395597542">93 岁，已经算是喜丧了</a></td>
+<td>160,650 曝 / 224 赞 / 33 回复 / 18 藏，BIR≈0.011%，V/F≈0.81</td>
+</tr>
+<tr>
+<td>生活照片 / 提问</td>
+<td>中，虚荣互动</td>
+<td><a href="https://x.com/tinyfool/status/2124839125119566281">快 50 的老大爷的独居蜗居</a></td>
+<td>50,734 曝 / 187 赞 / 75 回复 / 21 藏，BIR≈0.041%</td>
+</tr>
+<tr>
+<td>行业观察（含擦边）</td>
+<td>低条数，能爆</td>
+<td><a href="https://x.com/tinyfool/status/2102391218613489672">看看 civitai red</a></td>
+<td>139,789 曝 / 154 赞 / 24 回复 / 215 藏，BIR≈0.154%，B/L≈1.40</td>
+</tr>
+<tr>
+<td>视频引流复盘</td>
+<td>低，几乎没曝光</td>
+<td><a href="https://x.com/tinyfool/status/2125469462661108149">英语轻松读曾一天下载 1.4 万</a></td>
+<td>131 曝 / 0 赞 / 0 藏。故事本身有用，写成「以后要国际化」就没人存。</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖中按<strong>阅读量（曝光）</strong>取 Top5。收藏冠军不在前三，必须并着看。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/tinyfool/status/2102961177395597542">93 岁，已经算是喜丧了</a>（2026-09-24 11:19）</td>
+<td>160,650</td>
+<td>224</td>
+<td>33</td>
+<td>公共人物去世，16.1 万曝只有 18 藏，BIR≈0.011%。能刷屏，存不住。慎学把讣告知当作日常主菜。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/tinyfool/status/2103692039695339725">游本昌和刘欢，多活 30 年还是很合算</a>（2026-09-26 11:44）</td>
+<td>159,726</td>
+<td>401</td>
+<td>204</td>
+<td>同一事件加对比（93 岁 vs 63 岁），回复冲到 204，收藏仍只有 39，BIR≈0.024%。可学「用数字把感慨钉死」，不要把高回复当成高价值。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/tinyfool/status/2102391218613489672">看看 civitai red，人类没多少机会了</a>（2026-09-22 21:35）</td>
+<td>139,789</td>
+<td>154</td>
+<td>24</td>
+<td>215 藏、B/L≈1.40，说明「判断句 + 现场网站」会被存。题材是 AI 成人内容，品牌号不要学这个钩子。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/tinyfool/status/2115653028346765706">给自己的 App 做了一轮 ASO</a>（2026-10-29 11:52，配图 + 指南）</td>
+<td>92,163</td>
+<td>382</td>
+<td>44</td>
+<td>核心可学：前后数字（「几乎没有词排在前列」→「多个词排到第一，核心词上升超过 200 位」）+ 工具清单（Astro、Google Trends、ChatGPT）+ 可打开指南。BIR≈0.990%，B/L≈2.39，收藏远高于讣告。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/tinyfool/status/2102950144790745392">工具是一样的工具</a>（2026-09-24 10:36）</td>
+<td>60,859</td>
+<td>24</td>
+<td>12</td>
+<td>把「能送卫星的计算机」和「普通人手里的同一件工具」对上，6.1 万曝只有 9 藏，BIR≈0.015%。金句能看，带不走。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-11-26 至 12-02，Asia/Shanghai）：约 39 条主帖、97 条回复。日峰值在 11-27（主帖 11 / 回复 24），12-01 几乎只回不发（主帖 0 / 回复 3）。</li>
+<li>高峰时段集中在 9:00–18:00（Asia/Shanghai），是白天持续在线，不是偶尔爆发。</li>
+<li>近窗主帖 285 条（约 10 周），平均每天约 4 条主帖；「高频」同时靠内容产能和大量回复工时。</li>
+<li>10 月下旬之前的分页仍可能有少量主帖未计入，但窗口起点的最高曝光帖已经覆盖到。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<p>逐条写「是否在用 + 证据」：</p>
+<ol>
+<li>互关 / 粉关比：粉关比约 195:1，很健康，不是互关号。</li>
+<li>回复工时（串门）：在用。近 7 天回复约为主帖的 2.5 倍，评论区是第二现场。</li>
+<li>钩子话术：强。前后数字、具体工具、反问（「多少兄弟买 iPhone duo 了？」）、生活照片。有效的是「步骤 + 链接」，不是反问本身——iPhone 提问 49,301 曝只有 2 藏，BIR≈0.004%。</li>
+<li>平台激励（分成、蓝标）：有蓝标。增长更靠长寿命账号和跨平台内容，而不是分成话术。</li>
+<li>擦边 / 猎奇流量：偶尔用（civitai red 一条就 14.0 万曝）。能爆，和英语学习 / 独立开发人设冲突，不该当主粮。</li>
+<li>跨平台导流：明确在用。YouTube / B 站视频曾「一天下载 1.4 万，几天 4.5 万」；站点 ourcoders.com 承接 ASO 长文；置顶介绍三个频道。</li>
+<li>其他：把案例写成第二篇可打开的文章。公交 App「月入 3 万美元」<a href="https://ourcoders.com/article/show/momego-aso-cpp/">案例</a> 43,216 曝 / 300 藏（BIR≈0.694%，B/L≈2.80）；他补的 CPP（自定义产品页）解读只有 15,901 曝，但 BIR≈1.226%、B/L≈2.07，比讣告值钱得多。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（可学）</th>
+<th>平帖 / 虚荣爆款</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/tinyfool/status/2115653028346765706">ASO 指南</a></td>
+<td><a href="https://x.com/tinyfool/status/2102961177395597542">喜丧</a> / <a href="https://x.com/tinyfool/status/2115293013849358683">iPhone duo 提问</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>我做了什么 → 前后数字 → 工具与步骤 → 可打开的指南，欢迎批评</td>
+<td>公共情绪或是非题，没有可带走的步骤</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>配图 + 200 位、前十、第一；BIR≈0.990%</td>
+<td>喜丧 16.1 万曝 / 18 藏；提问 49,301 曝 / 2 藏</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>读者存的是「我能照着做」；热点和提问只负责把浏览量做高</td>
+<td>同一账号里，指南的收藏是讣告的 50 倍以上</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>前后数字 + 可打开指南 →</strong> 微李玩AI 不要只说「我用了 AI 做获客」，写成「关键词从几乎没有排名到核心词上升超过 200 位，步骤在这一页」。LIS / 小程序同样：改前转化、改后转化、工具清单、一篇可转发的说明。</li>
+<li><strong>给方法起一个能被搜到的名字（CPP / ASO）→</strong> 他补的自定义产品页解读曝光只有 1.6 万，BIR 却到 1.226%。AI 入企可以把「检验规则包」「报告模板」写成有名字的资产，而不是埋在一条感想里。</li>
+<li><strong>跨平台故事要带结果，不要只宣布战略 →</strong> 「英语轻松读一个视频几天 4.5 万下载」是好素材，但这条「以后要国际化」只有 131 曝。视频引流的复盘，应把当时的标题、平台、下载曲线写完，再谈下一步。</li>
+<li><strong>评论区当第二现场，但主菜仍是可带走的页 →</strong> 近 7 天大量回复养着老观众；真正拉新收藏的，还是 ourcoders.com 上的指南。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：civitai 一类擦边观察能爆，也容易把账号从「英语 / 开发」拖进敏感区。</li>
+<li>信任与品牌损耗：讣告和高回复提问会稀释「独立开发实验」的时间线；读者来得快，记得少。</li>
+<li>与我们定位冲突点：微李玩AI / LIS 不要靠猎奇或公共哀伤涨曝光；也不要把「我将做国际化」当成已经完成的成绩。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条「小程序 / LIS 演示页」获客实验：改前关键词或入口、改后数字、三步做法，链到一篇可打开的说明，结尾加「欢迎批评指正」。</li>
+<li>把「自定义产品页 / 投放素材按关键词分发」翻译成微信里的场景：同一功能，针对检验科、输血科、信息科各做一版落地页标题，发一条对照帖。</li>
+<li>回看一条旧的视频或演示：补上当时的下载 / 咨询数字，不要只宣布「下一步要做英语区」。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：<code>from:tinyfool -is:retweet -is:reply</code>，start_time=2026-09-20T00:00:00Z；近 7 天另查 <code>from:tinyfool -is:retweet</code>，start_time=2026-11-25T16:00:00Z（Asia/Shanghai 11-26 00:00 起）。用户资料为 getUsersByUsernames 当场读取。</li>
+<li>关键资产：<a href="https://ourcoders.com/guide/show/app-store-aso/">ASO 指南</a>、<a href="https://ourcoders.com/article/show/momego-aso-cpp/">公交 App ASO + CPP 案例</a>。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
