@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@thdxr（dax）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-d.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 公开数字比热梗值钱</span>
+    <h1>@thdxr（dax）拆解</h1>
+<blockquote>
+<p>采集：2026-12-04 09:20 Asia/Shanghai｜指标来自 X 公开读取现场拉取｜判定：<strong>可学</strong>（公开数字、可演示的 agent 现场；热梗和脏话配图作对照）｜映射：微李玩AI / AI入企 / 产品增长</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/thdxr">https://x.com/thdxr</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-04 09:20 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>dax / @thdxr</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2014-11-10（约 12.1 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>197,008 / 536 / 46,744</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>2,999 / 1,862</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 367.6:1。Miami, FL。Bio：在 @anomalyco 做 @opencode，「not the ceo」。站点 <a href="https://thdxr.com">thdxr.com</a>。近窗是高强度的公开建造：GPU、推理定价、团队工作方式和演示视频，夹杂大量热梗。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>把公司开在时间线上的 AI 工程号：109 万曝的 OpenRouter 需求估算只有 1,611 藏（BIR≈0.147%），真正被存的是「有人用原装 OpenCode 做出了让我害怕的东西」（145,749 曝 / 2,003 藏，BIR≈1.374%）。热梗负责刷屏，现场负责被收藏。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 在做 OpenCode，并且特意写「不是 CEO」——降低官腔，保留现场工人的口吻。</li>
+<li><strong>时间线实际：</strong> 近窗抽样主帖 428 条（因发帖极密，分页覆盖 2026-10-21 至 2026-12-03，未取满 10 周）。几乎每天多条主帖，再配上大量回复。内容是推理价格、GPU 短约、团队用模型的方式、演示视频，以及随手一条「wtf man」。</li>
+<li><strong>目标受众：</strong> 做 coding agent、推理和 infra 的工程师，以及盯着 OpenCode 生态的开发者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 不发「我们很高兴宣布」，而发「一个月前我说过，现在手上已经有 1000 张 GPU，而且是短约」。数字是当场的，不是 PR 稿。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> Bio 极短；时间线比 Bio 更凶、更密、也更碎。人设一致的是「我在场」，不一致的是大量热梗会把「在场」冲淡成「在玩」。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公开数字（GPU / 定价 / 需求）</td>
+<td>中，权威</td>
+<td><a href="https://x.com/thdxr/status/2115165365630026178">OpenRouter 的 DeepSeek 流量，单机柜几乎能扛满</a></td>
+<td>1,097,131 曝 / 4,500 赞 / 151 回复 / 1,611 藏，BIR≈0.147%，V/F≈5.57</td>
+</tr>
+<tr>
+<td>热梗 / 配图吐槽</td>
+<td>高曝光，收藏薄</td>
+<td><a href="https://x.com/thdxr/status/2128028372823335104">wtf man</a></td>
+<td>517,731 曝 / 2,712 赞 / 158 回复 / 198 藏，BIR≈0.038%</td>
+</tr>
+<tr>
+<td>可演示的 AI 成品</td>
+<td>低条数，收藏核心</td>
+<td><a href="https://x.com/thdxr/status/2124990860664226118">这是我见过最强的 AI 现场之一</a></td>
+<td>145,749 曝 / 2,756 赞 / 44 回复 / 2,003 藏，BIR≈1.374%</td>
+</tr>
+<tr>
+<td>团队工作方式 / 工具</td>
+<td>中</td>
+<td><a href="https://x.com/thdxr/status/2116556087600025967">这是我用得最多的应用，比 OpenCode 还多</a></td>
+<td>233,203 曝 / 2,430 赞 / 138 回复 / 1,455 藏，BIR≈0.624%</td>
+</tr>
+<tr>
+<td>进攻性行业判断</td>
+<td>中，赞高藏一般</td>
+<td><a href="https://x.com/thdxr/status/2122764850418057229">推理公司为什么不行，你现在懂了吧</a></td>
+<td>304,777 曝 / 5,506 赞 / 188 回复 / 707 藏，BIR≈0.232%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖中按<strong>阅读量（曝光）</strong>取 Top5。百万爆款不是收藏冠军，必须并着看。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/thdxr/status/2115165365630026178">把需求放回尺度里：OpenRouter 昨天的 DeepSeek 流量，单台 GB300 机柜几乎能扛 100%</a>（2026-10-28 03:34）</td>
+<td>1,097,131</td>
+<td>4,500</td>
+<td>151</td>
+<td>现场数字 + 量级换算（「就算再有 10 倍隐秘需求，也还不到 1 亿美元算力」）。1,611 藏，BIR≈0.147%。可学「用一把尺把传闻按住」，不要只喊「需求很大」。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/thdxr/status/2117812824470679583">推理团队刚过来说，他们能把 300 美元的 DeepSeek 做到 10 美元</a>（2026-11-04 10:54）</td>
+<td>540,844</td>
+<td>6,917</td>
+<td>441</td>
+<td>643 藏，BIR≈0.119%，B/L≈0.09。前后价格极硬，但没有步骤，赞远高于藏。可学报数字，不要停在「我们做到了」。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/thdxr/status/2118604739428426223">所有卖给你 software factory 的公司，自己生产的软件少得惊人</a>（2026-11-06 15:21）</td>
+<td>537,535</td>
+<td>2,439</td>
+<td>174</td>
+<td>228 藏，BIR≈0.042%。进攻性金句，几乎不存。慎学把骂同行当主菜。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/thdxr/status/2128028372823335104">wtf man</a>（2026-12-02 15:27，配图）</td>
+<td>517,731</td>
+<td>2,712</td>
+<td>158</td>
+<td>198 藏，BIR≈0.038%。典型虚荣爆款。热图能看，带不走。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/thdxr/status/2124873644077953516">不敢相信 Jensen 把 GTA6 都比下去了</a>（2026-11-23 22:32）</td>
+<td>436,950</td>
+<td>21,544</td>
+<td>176</td>
+<td>370 藏，BIR≈0.085%，B/L≈0.02。2.2 万赞几乎是虚荣指标的教科书。慎学追热点梗。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-11-27 至 12-04 上午，Asia/Shanghai）：约 161 条（主帖约 50、回复约 111）。几乎天天高产，12-01 主帖约 12 / 回复约 23 为峰值。</li>
+<li>高峰约在上海 1:00–3:00（对应迈阿密下午到傍晚），是工作时段连续在线，不是偶发。</li>
+<li>抽样近 6 周主帖 428 条，平均每天约 10 条主帖，再加两倍左右的回复。「高频」同时靠内容产能和大量回复工时。</li>
+<li>因单次接口最多 25 条，10 周全部主帖未取完；Top5 已覆盖百万级曝光帖，更早的低曝光帖不改变判断。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<p>逐条写「是否在用 + 证据」：</p>
+<ol>
+<li>互关 / 粉关比：粉关比约 367.6:1，极健康。</li>
+<li>回复工时（串门）：在用。近 7 天回复约为主帖的 2 倍，时间线像一套公开的内部 Slack。</li>
+<li>钩子话术：数字（1000 GPU、短约、60% 低于对手、$300→$10）、现场演示、进攻性判断、极短梗。能存下来的，几乎都带可看的成品或可核对的量级。</li>
+<li>平台激励（分成、蓝标）：有蓝标。百万浏览更多来自争议和梗，不一定来自分成设计。</li>
+<li>擦边 / 猎奇流量：热梗和配图吐槽承担了类似功能——高曝光、低收藏。另有招聘玩笑帖也拿到 43 万级曝光，这种钩子品牌号不要学。</li>
+<li>跨平台导流：指向 OpenCode 和自己的站点，演示视频常是引用别人的成品或团队内部工具（如 hex）。时间线本身就是产品展示窗。</li>
+<li>其他：他会把「诀窍」写成可迁移的句子。有人问视频怎么做，他说全是原装 OpenCode，关键是「要有词去形容那些细节；agent 几乎什么都能做，我们必须先发现能触发它们的词」。这比「看我们好强」更接近方法。另一条「一个月前说过，现在 1000 张 GPU 已经在手，而且是短约」则是公开建造的标准句式：旧预言 + 新证据。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（可学）</th>
+<th>虚荣爆款</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/thdxr/status/2124990860664226118">最强 AI 现场</a> / <a href="https://x.com/thdxr/status/2116556087600025967">比 OpenCode 还常用的应用</a> / <a href="https://x.com/thdxr/status/2122493644129054781">1000 GPU 短约</a></td>
+<td><a href="https://x.com/thdxr/status/2128028372823335104">wtf man</a> / <a href="https://x.com/thdxr/status/2124873644077953516">Jensen vs GTA6</a> / <a href="https://x.com/thdxr/status/2118604739428426223">software factory</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>可看的成品或可核对的数字 + 一句自己的判断</td>
+<td>热梗、脏话配图、骂同行的金句</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>成品演示 BIR≈1.374%；常用应用 BIR≈0.624%；吓人视频 290,356 曝 / 1,501 藏，BIR≈0.517%</td>
+<td>wtf BIR≈0.038%；GTA6 梗 21,544 赞 / 370 藏；software factory BIR≈0.042%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>读者存的是「原来可以只靠原装 OpenCode 做到这种程度」；热梗只负责把 V/F 做高</td>
+<td>同一账号里，14.6 万曝的演示收藏，是 52 万曝配图吐槽的 10 倍</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>旧预言 + 新证据 →</strong> 微李玩AI 不要只说「我们一直觉得 agent 能进院内」。写成「三个月前我们说过规则包能先上，今天已经在 XX 场景跑通」。AI 入企同样：先引用自己的旧判断，再给现在的数字。</li>
+<li><strong>把演示当成主菜，把热梗当调料 →</strong> 他最高收藏是别人用原装工具做出来的成品。LIS / 小程序应发「可看的一分钟流程」，而不是发行业吐槽。</li>
+<li><strong>数字要带尺子 →</strong> 「需求很大」是空的；「把 OpenRouter 昨天的流量换算成一架机柜」才是尺子。报院内效果时，给出对照基数（每天多少单、覆盖多少规则），不要只给百分比。</li>
+<li><strong>讲诀窍时落到「用什么词触发」 →</strong> 做视频、做设计、做报告，都可以写成「模型什么都能做，难的是我们有没有词去形容那些细节」。这比「提示词很重要」更能搬。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：进攻性行业判断和玩笑式招聘能爆，也容易被截图成把柄。</li>
+<li>信任与品牌损耗：热梗占比过高时，新访客会把 OpenCode 现场看成娱乐帐号；百万曝光并不能自动转化成信任。</li>
+<li>与我们定位冲突点：微李玩AI / LIS 不要学脏话配图和嘲讽同行；公开数字可以学，语气要收。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周发一条「旧预言 + 新证据」：引用自己或客户以前的一句判断，补上现在可以核对的数字或屏幕。</li>
+<li>发一条可看的成品，而不是感想：15–30 秒院内流程或小程序改前改后，说明用的是哪套现成工具。</li>
+<li>热梗和吐槽本周额度设为零。若要评论行业，只保留带尺子的那一句。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据摘录 / 查询条件：<code>get_users_by_username</code> + <code>get_users_posts</code>（排除回复/转帖；因频率高，主帖抽样 428 条，覆盖 2026-10-21 至 2026-12-03，未取满至 9-20）+ <code>get_posts_by_ids</code> 复核 Top 帖。近 7 天另取含回复时间线。</li>
+<li>关键指标口径：BIR = 收藏 / 曝光；B/L = 收藏 / 赞；V/F = 曝光 / 粉丝。数字均为 2026-12-04 现场读取。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

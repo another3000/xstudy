@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@skywind3000（LIN WEI / 韦易笑）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-c.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 技术判断比段子值钱</span>
+    <h1>@skywind3000（LIN WEI / 韦易笑）拆解</h1>
+<blockquote>
+<p>采集：2026-12-04 09:20 Asia/Shanghai｜指标来自 X 公开读取现场拉取｜判定：<strong>可学</strong>（技术判断能钉住；段子、时事和闲逛链作对照）｜映射：微李玩AI / AI入企 / 内容品牌</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/skywind3000">https://x.com/skywind3000</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-04 09:20 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>LIN WEI / @skywind3000</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2016-10-13（约 10.1 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>29,088 / 411 / 10,891</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>1,417 / 237</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 70.8:1。广东。Bio：老程序员，小学（1992）开始写代码；KCP 协议作者；知乎约 25 万关注（韦易笑），游戏开发 / 编程答主；娱乐化编程，Vim 用户与插件作者。站点 <a href="https://skywind.me/blog">skywind.me/blog</a>。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>有硬资产的华语老程序员号：近窗真正值得学的，不是 47.4 万曝的黄仁勋 RAII 段子（442 藏，BIR≈0.093%），而是他把 LLM「赛博圆梦」钉死的那条技术判断（8.79 万曝 / 212 藏，BIR≈0.241%）。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> KCP 作者、知乎技术答主、娱乐化编程、怀旧游戏玩家。</li>
+<li><strong>时间线实际：</strong> 近窗（2026-09-21 至 2026-12-03）主帖 138 条，段子、时事观察、修仙闲谈和技术点评搅在一起。权威来自长期工程资产，但近窗的流量主菜是笑话和街访式观察。</li>
+<li><strong>目标受众：</strong> 华语程序员、游戏 / 系统方向的老读者，以及喜欢看他「抬杠式」技术评论的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 不像教学号那样铺步骤，而像茶馆里的老师傅——一句「你这样还不如 sed 把作者名字改成你的」就能把假成果戳破。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> Bio 强调协议、专栏和娱乐化编程；近窗最高曝光往往是段子和公共议题，技术判断条数不多，但一旦出现，收藏密度明显高于段子。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>技术段子 / 名人梗</td>
+<td>中高曝光，收藏薄</td>
+<td><a href="https://x.com/skywind3000/status/2123115194494955553">黄仁勋不爱用 RAII</a></td>
+<td>473,527 曝 / 3,628 赞 / 207 回复 / 442 藏，BIR≈0.093%，V/F≈16.3</td>
+</tr>
+<tr>
+<td>外链闲逛 / 奇观</td>
+<td>低条数，能爆</td>
+<td><a href="https://x.com/skywind3000/status/2113623191088496758">在 vk.ru 逛了两天，大开眼界</a></td>
+<td>424,956 曝 / 279 赞 / 182 回复 / 365 藏，BIR≈0.086%</td>
+</tr>
+<tr>
+<td>时事提问 / 街访观察</td>
+<td>中，几乎不存</td>
+<td><a href="https://x.com/skywind3000/status/2111101721485459693">美团骑手要交社保吗</a></td>
+<td>175,507 曝 / 36 赞 / 12 回复 / 4 藏，BIR≈0.002%</td>
+</tr>
+<tr>
+<td>技术判断（LLM / 工具）</td>
+<td>中低条数，更值钱</td>
+<td><a href="https://x.com/skywind3000/status/2121625292200686036">LLM 就是赛博圆梦</a></td>
+<td>87,869 曝 / 602 赞 / 12 回复 / 212 藏，BIR≈0.241%</td>
+</tr>
+<tr>
+<td>长闲谈（修仙、社会）</td>
+<td>中，能换回复</td>
+<td><a href="https://x.com/skywind3000/status/2127463814392426656">修仙小说飞升后为什么写崩</a></td>
+<td>83,260 曝 / 379 赞 / 110 回复 / 104 藏，BIR≈0.125%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖中按<strong>阅读量（曝光）</strong>取 Top5。收藏最好的技术判断不在前五，必须并着看。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/skywind3000/status/2123115194494955553">黄仁勋有个怪癖，写 C++ 不爱用 RAII</a>（2026-11-19 02:04）</td>
+<td>473,527</td>
+<td>3,628</td>
+<td>207</td>
+<td>V/F≈16.3，只有 442 藏，BIR≈0.093%，B/L≈0.12。段子能把阅读量做高，存不住方法。慎学把名人梗当主粮。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/skywind3000/status/2113623191088496758">在 vk.ru 上逛了两天，大开眼界</a>（2026-10-23 21:26）</td>
+<td>424,956</td>
+<td>279</td>
+<td>182</td>
+<td>42.5 万曝、182 条回复，收藏只有 365，BIR≈0.086%。好奇和讨论都有，可带走的步骤没有。慎学「链出去逛一圈」当内容。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/skywind3000/status/2111101721485459693">美团那么多骑手要交社保吗？</a>（2026-10-16 22:27）</td>
+<td>175,507</td>
+<td>36</td>
+<td>12</td>
+<td>17.6 万曝只有 4 藏，BIR≈0.002%。公共政策提问几乎不产生书签。慎学把时事问句当成专业号的日常。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/skywind3000/status/2109322687319601551">据了就据了呗，还把这过程挂在网上，挺 low 的</a>（2026-10-12 00:38，引用）</td>
+<td>121,559</td>
+<td>634</td>
+<td>60</td>
+<td>29 藏，BIR≈0.024%。态度鲜明，传播靠情绪，不贡献可迁移的做法。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/skywind3000/status/2109255764242284611">这种店一开，周围五百米内各种便利店全部死绝</a>（2026-10-11 20:12，配图）</td>
+<td>101,254</td>
+<td>194</td>
+<td>176</td>
+<td>47 藏，BIR≈0.046%，回复 176——现场观察能换讨论，存不住。可学「用自己走过的路把观察钉死」，不要把高回复当成高价值。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-11-27 至 12-03，Asia/Shanghai）：约 7 条主帖、14 条回复。11-29 几乎只回不发（主帖 0 / 回复 1），12-01 回复 4 / 主帖 2。本周偏淡。</li>
+<li>高峰时段里，凌晨 1:00 附近出现过一簇（与他常见的深夜长帖一致），白天并不连续在线。</li>
+<li>近窗主帖 138 条（约 10 周，起始已落到 2026-09-21），平均每天约 1.9 条主帖；「存在感」更多靠偶尔一条高传播段子，而不是稳定产能。</li>
+<li>近 7 天回复约为主帖的 2 倍，评论区有一定串门，但不是主引擎。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<p>逐条写「是否在用 + 证据」：</p>
+<ol>
+<li>互关 / 粉关比：粉关比约 70.8:1，健康，不是互关号。</li>
+<li>回复工时（串门）：近 7 天回复多于主帖。主增长仍靠偶尔爆出的段子和观察，不是日常串门。</li>
+<li>钩子话术：段子靠具体细节（手工 new/delete、野指针、董事会）；观察靠自己走过的距离（沿赵一鸣东西走出三四百米）；技术判断靠对比（「还不如下载 piccolo，sed 改名字」）。后一种才有收藏。</li>
+<li>平台激励（分成、蓝标）：有蓝标。近窗看不出分成导向的标题术。</li>
+<li>擦边 / 猎奇流量：vk.ru「大开眼界」一条就 42.5 万曝，属于好奇型外链，不是方法帖。品牌号不要学这种开口方式。</li>
+<li>跨平台导流：Bio 指向博客，近窗高曝光帖很少把人带进自己的长文；流量停在时间线上。</li>
+<li>其他：同一判断在低曝光帖里更「纯」。他劝人用维护了近 20 年的 GoldenDict，而不是烧 token 自造词典，15,825 曝 / 61 藏，BIR≈0.385%，是近窗技术帖里收藏密度较高的一条——曝光不大，句子可搬。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（可学）</th>
+<th>虚荣爆款 / 平帖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/skywind3000/status/2121625292200686036">赛博圆梦</a> / <a href="https://x.com/skywind3000/status/2107503574347640874">GoldenDict</a></td>
+<td><a href="https://x.com/skywind3000/status/2123115194494955553">RAII 段子</a> / <a href="https://x.com/skywind3000/status/2111101721485459693">美团社保</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>现场故事 → 一句扎人的对比 → 给出更省事的现成方案</td>
+<td>名人梗、时事问句或外链奇观，没有可执行的下一步</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>赛博圆梦 BIR≈0.241%；GoldenDict BIR≈0.385%</td>
+<td>RAII：47.4 万曝 / 442 藏，BIR≈0.093%；社保：17.6 万曝 / 4 藏，BIR≈0.002%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>读者存的是「别用 LLM 圆一个交不出维护的梦」；段子只负责把 V/F 做高</td>
+<td>同一账号里，17 万曝的时事问句几乎零收藏，说明提问本身不是资产</td>
+</tr>
+</tbody>
+</table>
+<p>这和 2026 年那组对照一致：顶部帖的浏览量可以是粉丝数的数倍，但赞和浏览都可能是虚荣指标；书签率才把「能用的判断」和「能传的笑话」分开。</p>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>用一句对比把假成果戳破 →</strong> 微李玩AI 不要只说「不要盲目信模型」。写成「与其让模型从零画一个检验流程，不如先用院里已有的开单模板，再让模型填空」。AI 入企同样：先指出现成系统，再谈生成。</li>
+<li><strong>劝人用长期有人维护的工具，而不是烧 token 自造 →</strong> GoldenDict 那条曝光不大，BIR 却高于段子。LIS / 小程序不要把「我们用 AI 重写一套」写成成绩，先说清已有系统谁在维护、重写的长尾成本是什么。</li>
+<li><strong>现场观察可以学「走了多少米」，不要学「这是好事吗」这种空问 →</strong> 赵一鸣那条 10.1 万曝几乎不存。若要写院内部署或竞品，带上自己看过的界面、改前改后，而不是只抛判断题。</li>
+<li><strong>段子可以偶尔暖场，不能定义时间线 →</strong> 47 万曝的 RAII 笑话会让新访客以为这是个段子号，覆盖掉 KCP 和专栏的权威。专业号一周最多一条，且不要放在置顶。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：时事提问和外链奇观能爆，也容易把账号从「技术答主」拖进公共争议区。</li>
+<li>信任与品牌损耗：最高曝光长期不是硬资产，读者记住的是笑话，不是协议和判断。</li>
+<li>与我们定位冲突点：微李玩AI / LIS 不要靠名人梗和社保议题涨曝光；更不要把「大开眼界」式外链当成科普。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条「赛博圆梦」对照：某个想用 AI 从零重做的检验 / 输血小功能，指出已有模块，说明重写的维护成本，给出「先接再改」的三步。</li>
+<li>把 GoldenDict 逻辑迁到工具清单：公开一份「我们不重复造的轮子」（报告模板、危急值规则、既有 LIS 接口），避免演示里只炫生成。</li>
+<li>若写观察帖，只保留走访细节和改前改后，删掉空的是非题。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据摘录 / 查询条件：<code>get_users_by_username</code> + <code>get_users_posts</code>（排除回复/转帖，start_time=2026-09-20；近窗主帖 138 条，最旧已至 2026-09-21）+ <code>get_posts_by_ids</code> 复核。近 7 天另取含回复时间线。</li>
+<li>关键指标口径：BIR = 收藏 / 曝光；B/L = 收藏 / 赞；V/F = 曝光 / 粉丝。数字均为 2026-12-04 现场读取。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

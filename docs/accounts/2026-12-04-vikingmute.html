@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@vikingmute（Viking）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-a.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 带判断的转荐</span>
+    <h1>@vikingmute（Viking）拆解</h1>
+<blockquote>
+<p>采集：2026-12-04 09:20 Asia/Shanghai｜指标来自 X 公开读取现场拉取｜判定：<strong>可学</strong>（带判断的转荐 + 自己的 agent / 设计方法；外企怀旧和纯提问作对照）｜映射：微李玩AI / 小程序获客 / AI入企 / 内容品牌</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/vikingmute">https://x.com/vikingmute</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-04 09:20 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Viking / @vikingmute</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2011-05-11（约 15.6 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>70,548 / 281 / 4,109</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>1,915 / 791</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 251:1。上海。Bio：独立开发者、自由职业；作品 TinyShip（<a href="http://tinyship.cn">tinyship.cn</a>）与简单简历（<a href="http://easycv.cn">easycv.cn</a>）；站点 <a href="http://vikingz.me">vikingz.me</a>。置顶仍是 2025-12-10 的 TinyShip 上线帖（535,957 曝 / 254 赞 / 93 回复 / 322 藏，BIR≈0.060%，V/F≈7.60）——窗口外的产品锚，把双框架、双市场和 199/299 元定价一次写清。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>华语独立开发号里少见的「转荐质量控」：近窗真正被收藏的，不是 16.0 万曝的外企怀旧，而是他把别人的好文读完、用自己的话讲出可带走步骤的那些帖（像素树文章 19.3 万曝 / 4,002 藏，BIR≈2.075%；Agent Harnesses 指南 3.58 万曝 / 952 藏，BIR≈2.660%）。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 独立开发者，手头有 TinyShip（面向国内 + 出海的 SaaS 模板）和简单简历。</li>
+<li><strong>时间线实际：</strong> 近窗（2026-09-20 至 2026-12-03）主帖 273 条，主菜不是天天推自己的模板，而是带判断的技术转荐、agent 工作流和偶尔一条自己的设计方法。置顶的产品发布在窗口外，近窗更像一份「我读过、我试过、这是我怎么用」的实验日志。</li>
+<li><strong>目标受众：</strong> 华语独立开发者、正在用 coding agent 的工程师，以及想做小程序 / SaaS 落地页的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 不靠「我又发现一个神器」吓人，而靠「大意是……我已经用于自己大部分 agent 的默认提示词了」——转荐里有自己的现场。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> Bio 强调两款产品；近窗被收藏的多数是他对别人长文、开源文件和工具的解读。产品线是品牌底盘，日常主菜是可跟做的方法。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>带判断的长文 / 工具转荐</td>
+<td>高，收藏核心</td>
+<td><a href="https://x.com/vikingmute/status/2121584360247988409">像素树在风中摆动</a></td>
+<td>192,843 曝 / 6,552 赞 / 55 回复 / 4,002 藏，BIR≈2.075%；文在 <a href="https://www.spritecook.ai/blog/pixel-art-trees-wind-animation">spritecook.ai</a></td>
+</tr>
+<tr>
+<td>自己的 agent / 设计方法</td>
+<td>中，可迁移</td>
+<td><a href="https://x.com/vikingmute/status/2120488589750579646">统一 start repo</a></td>
+<td>109,101 曝 / 729 赞 / 73 回复 / 1,136 藏，BIR≈1.041%，B/L≈1.56</td>
+</tr>
+<tr>
+<td>外企 / 行业感慨</td>
+<td>低条数，能爆</td>
+<td><a href="https://x.com/vikingmute/status/2112870724864217217">上海 eBay 被一锅端</a></td>
+<td>160,133 曝 / 675 赞 / 107 回复 / 129 藏，BIR≈0.081%</td>
+</tr>
+<tr>
+<td>向读者提问求方案</td>
+<td>低，虚荣互动</td>
+<td><a href="https://x.com/vikingmute/status/2125916500917965074">Antigravity 没有 computer use</a></td>
+<td>133,323 曝 / 72 赞 / 67 回复 / 114 藏，BIR≈0.086%</td>
+</tr>
+<tr>
+<td>产品发布 / 定价（窗口外）</td>
+<td>置顶锚</td>
+<td><a href="https://x.com/vikingmute/status/1998566358779617506">TinyShip 上线</a></td>
+<td>535,957 曝 / 322 藏，BIR≈0.060%；发布能看，存的人远少于方法帖</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖中按<strong>阅读量（曝光）</strong>取 Top5。收藏冠军不在前两名，必须并着看。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/vikingmute/status/2121584360247988409">还有人写这么认真的游戏技术文章让我感动</a>（2026-11-14 20:41，转荐 + 大意）</td>
+<td>192,843</td>
+<td>6,552</td>
+<td>55</td>
+<td>核心可学：先给判断（「太细了」），再把方法压缩成一句可带走的话（树干不动、树冠分块按整像素移动），最后链到原文。BIR≈2.075%。不是「好文，自取」。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/vikingmute/status/2112870724864217217">听说上海 eBay 被一锅端了</a>（2026-10-21 19:36）</td>
+<td>160,133</td>
+<td>675</td>
+<td>107</td>
+<td>16.0 万曝只有 129 藏，BIR≈0.081%。公共怀旧能刷屏，存不住。慎学把行业哀伤当日常主菜。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/vikingmute/status/2113982577925353743">OpenCode 的 AGENTS.md 值得拥有</a>（2026-10-24 21:14，摘原文 + 翻译）</td>
+<td>160,124</td>
+<td>1,808</td>
+<td>71</td>
+<td>2,670 藏，BIR≈1.667%，B/L≈1.48。可学：点名文件、摘一句硬规定、自己翻译、声明「已用于大部分 agent」。链接在 <a href="https://github.com/anomalyco/opencode/blob/dev/AGENTS.md">AGENTS.md</a>。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/vikingmute/status/2125916500917965074">Antigravity 没有 computer use，大家的解决方案是什么？</a>（2026-11-26 19:36）</td>
+<td>133,323</td>
+<td>72</td>
+<td>67</td>
+<td>13.3 万曝只有 114 藏，BIR≈0.086%。提问能换回复，换不来可存的步骤。慎学把未完成的求助当成内容本身。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/vikingmute/status/2117582357616320751">Addy Osmani《Critical thinking when agents do the work》</a>（2026-11-03 19:39）</td>
+<td>115,996</td>
+<td>597</td>
+<td>44</td>
+<td>929 藏，BIR≈0.801%，B/L≈1.56。可学：转荐时承认自己的病（「认知投降」），再把对方的药名留下来。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-11-27 至 12-03，Asia/Shanghai）：约 27 条主帖、10 条回复。日峰值在 12-03（主帖 6 / 回复 1），几乎每天都有 3–6 条主帖，回复工时不重。</li>
+<li>高峰时段集中在 20:00–22:00（Asia/Shanghai），是晚间连续输出，不是凌晨刷屏。</li>
+<li>近窗主帖 273 条（约 10 周），平均每天约 3.7 条主帖；「高频」主要靠内容产能，不是靠评论区串门。</li>
+<li>置顶发布帖在窗口外，不计入上述主帖数。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<p>逐条写「是否在用 + 证据」：</p>
+<ol>
+<li>互关 / 粉关比：粉关比约 251:1，很健康，不是互关号。</li>
+<li>回复工时（串门）：近 7 天主帖多于回复（约 2.7:1），评论区不是主战场。</li>
+<li>钩子话术：强。判断句（「值得拥有」「太细了」）、自己的现场（start repo、简单简历落地页）、摘一句可执行的原文。有效的是「大意 + 链接 + 我怎么用」，不是反问本身。</li>
+<li>平台激励（分成、蓝标）：有蓝标。增长更靠可打开的文和可复用的方法，而不是分成话术。</li>
+<li>擦边 / 猎奇流量：近窗未见。高曝光里的「杂质」是怀旧和提问，不是擦边。</li>
+<li>跨平台导流：有。转荐经常落到可打开的页（spritecook、GitHub、Pragmatic Engineer、hackerbooks.org、newsletter）；自己的产品在 Bio 和置顶。</li>
+<li>其他：同一机制会写成自己的方法论。给简单简历做 Chrome 插件落地页的设计帖只有 10,636 曝，但 203 藏、BIR≈1.909%、B/L≈1.74，比 16 万曝的 eBay 感慨值钱得多。Lee Robinson 讲 Grok Bot 的课 54,071 曝 / 881 藏（BIR≈1.629%），《You’re Already a Meat Proxy》70,915 曝 / 718 藏（BIR≈1.012%），都是「我读完了，判断留给你」。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（可学）</th>
+<th>平帖 / 虚荣爆款</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/vikingmute/status/2121584360247988409">像素树</a> / <a href="https://x.com/vikingmute/status/2113982577925353743">AGENTS.md</a> / <a href="https://x.com/vikingmute/status/2127652680516645087">Agent Harnesses</a></td>
+<td><a href="https://x.com/vikingmute/status/2112870724864217217">eBay</a> / <a href="https://x.com/vikingmute/status/2125916500917965074">Antigravity 提问</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>判断 → 可带走的大意 / 摘句 → 可打开的原文 → 我已经怎么用</td>
+<td>公共情绪或未完成的求助，没有步骤</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>Harnesses 一篇 3.58 万曝 / 952 藏，BIR≈2.660%；像素树 B/L 虽只有 0.61（赞也极高），BIR 仍有 2.075%</td>
+<td>eBay 16.0 万曝 / 129 藏；提问 13.3 万曝 / 114 藏</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>读者存的是「我能照着改自己的 agent / 设计稿」；热点和提问只负责把浏览量做高</td>
+<td>同一账号里，一篇带图表的 Harnesses 指南，收藏可以接近 16 万曝怀旧帖的 7 倍</td>
+</tr>
+</tbody>
+</table>
+<p>2026 年一轮对病毒帖的对比也提醒：头部帖的收藏/点赞比远高于普通帖，中位收藏率往往只有曝光的约 0.027%。他这类 BIR 到 1–2% 的转荐，已经不是「还不错」，而是典型的书签型内容。</p>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>转荐先写大意，再放链接 →</strong> 微李玩AI 不要只说「这篇文章很好」。写成「大意是：检验科报告先给危急值规则，再让模型填空；我已经用在 XX 演示里」。LIS / 输血信息化同样：一篇院内规范，先压缩成三步，再附原文。</li>
+<li><strong>把别人的规定收成自己的默认提示词 →</strong> 他不是夸 AGENTS.md，而是把「先讲清失败模式再加复杂度」写成自己 agent 的默认句。AI 入企可以把「先出可核对的报告，再谈自动签发」写成团队的 steering 文件，而不是埋在一条感想里。</li>
+<li><strong>低曝光的方法论往往更值钱 →</strong> 简单简历落地页那条只有 1.06 万曝，BIR≈1.909%。小程序 / 产品页不要等爆了再写方法；把 Refero 搜集、DESIGN.md、再交给模型出多稿这一套写成可打开的页。</li>
+<li><strong>提问可以作钓钩，但不能当主菜 →</strong> Antigravity 一条 13.3 万曝几乎没人存。若要征集「computer use 替代方案」，应在帖里先给出自己试过的两条路，再问还有没有更好的。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：近窗干净，主要风险是转荐过密、被看成「搬运号」。他靠「我已经用于……」把自己留在现场，这一步不能省。</li>
+<li>信任与品牌损耗：外企怀旧和纯提问会稀释「独立开发方法」的时间线；来得快，记得少。</li>
+<li>与我们定位冲突点：微李玩AI / LIS 不要靠行业哀伤涨曝光；也不要把「有没有现成方案」当成已经完成的内容。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条带判断的转荐：选一篇 LIS / 检验 AI 或小程序获客长文，用三句话写大意、摘一句可执行的规定、声明自己准备怎么用，再放链接。</li>
+<li>把「统一 start repo」迁到业务：给微李或院内演示建一个 steering 仓库（报告模板、危急值规则、语调），让 agent 从同一入口进不同项目，不要每个仓库再抄一遍。</li>
+<li>补一条自己的落地页方法，不必追曝光：改前「一眼 AI 味」的稿、改后约束（设计 token / 参考页），链到可打开的说明。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据摘录 / 查询条件：<code>get_users_by_username</code> + <code>get_users_posts</code>（排除回复/转帖，start_time=2026-09-20；近 7 天另取含回复时间线）+ <code>get_posts_by_ids</code> 复核 Top 帖全文与展开链接。采集时 X 单次最多 25 条，近窗主帖分页已覆盖至 2026-09-20。</li>
+<li>关键指标口径：BIR = 收藏 / 曝光；B/L = 收藏 / 赞；V/F = 曝光 / 粉丝。数字均为 2026-12-04 现场读取，禁止当作事后估算。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

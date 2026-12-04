@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@hnshah（Hiten Shah）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-b.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 买主在哪你就在哪</span>
+    <h1>@hnshah（Hiten Shah）拆解</h1>
+<blockquote>
+<p>采集：2026-12-04 09:20 Asia/Shanghai｜指标来自 X 公开读取现场拉取｜判定：<strong>可学</strong>（买主在哪就在哪；把方法写成文章和 Bot；近两个月静默后的爆发周尤其清楚）｜映射：微李玩AI / AI入企 / LIS获客 / 内容品牌</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/hnshah">https://x.com/hnshah</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-04 09:20 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Hiten Shah / @hnshah</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2006-07-29（约 20.3 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>367,828 / 6,804 / 129,601</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>12,536 / 8,222</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 54.1:1。San Francisco。Bio：做了 20 多年 SaaS 的创始人兼 CEO；Crazy Egg（2005）、KISSmetrics（2008）、Nira（2020）；写 AI、增长和那些不过时的东西。站点 <a href="https://hiten.com/">hiten.com</a>。置顶是 2026-06-04 的 X Article《Every Company’s First AI Strategy Should Be a Skill Library》（669,225 曝 / 1,316 赞 / 58 回复 / 4,015 藏，BIR≈0.600%，B/L≈3.05）——窗口外的权威锚，把「技能库才是第一战略」一次钉死。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>把 GTM 写成可执行句子的老手：近窗最高收藏不是鸡汤，而是「B2B 创始人在 X 上积累创始人粉丝，真正的买主却在 LinkedIn」（88,691 曝 / 1,336 藏，BIR≈1.506%，B/L≈1.42）。同一周他还给 Grok Bot 写了一封很长的现场信。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 20 年 SaaS 创始人，提供关于 AI、增长和「不过时之事」的实用笔记。</li>
+<li><strong>时间线实际：</strong> 从 2026-09-20 起的主帖，到 11 月下旬才重新变密；近窗可复核的原创主帖主要集中在 11-29 至 12-04。这不是「每天教一课」的时钟，而是一场围绕周五工作坊 / 文章的短爆发：先发 X Article，再反复用不同句子预告「如何判断值不值得做」。</li>
+<li><strong>目标受众：</strong> B2B 创始人、做增长和 GTM 的人，以及正在把 agent / Bot 当成新渠道的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 不靠「我又想到一个框架」吓人，而靠一句能对时间线的诊断（粉丝 ≠ 买主），以及自己先把方法做成 Bot、再送给别人用。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> Bio 说得很大、很稳；近窗并不空泛，反而非常具体——LinkedIn、Grok Bot、Skills 101、付费验证。短爆发之前那两个月的静默，本身也是节奏的一部分。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>渠道诊断（买主在哪）</td>
+<td>低条数，收藏核心</td>
+<td><a href="https://x.com/hnshah/status/2127918456599400536">买主在 LinkedIn，粉丝在 X</a></td>
+<td>88,691 曝 / 939 赞 / 119 回复 / 1,336 藏，BIR≈1.506%，B/L≈1.42</td>
+</tr>
+<tr>
+<td>给工具团队的现场信</td>
+<td>低条数，权威</td>
+<td><a href="https://x.com/hnshah/status/2127569812125790521">To the people building Grok Bot</a></td>
+<td>52,540 曝 / 623 赞 / 92 回复 / 296 藏，BIR≈0.563%</td>
+</tr>
+<tr>
+<td>X Article（可打开的长判断）</td>
+<td>中，收藏密</td>
+<td><a href="https://x.com/hnshah/status/2128191866256719873">The Pattern of Pain</a></td>
+<td>15,855 曝 / 81 赞 / 5 回复 / 222 藏，BIR≈1.400%，B/L≈2.74</td>
+</tr>
+<tr>
+<td>工作坊预告 / 付费验证</td>
+<td>近窗高频</td>
+<td><a href="https://x.com/hnshah/status/2128283070482854052">先搞清楚值不值得做</a></td>
+<td>5,899 曝 / 62 赞 / 99 藏，BIR≈1.678%；链到 <a href="https://www.hiten.com/how-to-know-what-to-build">hiten.com/how-to-know-what-to-build</a></td>
+</tr>
+<tr>
+<td>一句产品哲思</td>
+<td>中，收藏两极</td>
+<td><a href="https://x.com/hnshah/status/2127484558715064575">顾客会越来越擅长解决你的产品没解决的问题</a></td>
+<td>11,415 曝 / 107 赞 / 41 回复 / 11 藏，BIR≈0.096%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖中按<strong>阅读量（曝光）</strong>取 Top5。注意：因 9–11 月中旬原创主帖很少，Top5 几乎都来自这轮爆发周。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/hnshah/status/2127918456599400536">B2B 创始人在 X 上堆创始人粉丝，买主却在 LinkedIn</a>（2026-12-02 08:11，引用）</td>
+<td>88,691</td>
+<td>939</td>
+<td>119</td>
+<td>核心可学：一句把「观众」和「买主」拆开。BIR≈1.506%，B/L≈1.42。不是「你该多发」，而是「你站错了房间」。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/hnshah/status/2127569812125790521">To the people building Grok Bot</a>（2026-12-01 09:05，长帖）</td>
+<td>52,540</td>
+<td>623</td>
+<td>92</td>
+<td>296 藏，BIR≈0.563%。可学：先写自己踩过的坑（买了一堆电脑、给 agent 做记忆和编排），再夸「几下点击就能留下它自己干活」，最后给产品建议（团队 Bot、保持简单）和一句可迁的愿景——帖文最好附上可运行的 Bot。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/hnshah/status/2127105475447820357">消费级社交产品的下一件事，是让人先一起经历</a>（2026-11-30 02:20，引用）</td>
+<td>18,693</td>
+<td>189</td>
+<td>38</td>
+<td>153 藏，BIR≈0.818%。判断完整，但不如「买主在哪」可执行。可学「把趋势写成一句对立」（分享生活 vs 一起经历），不要停在趋势本身。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/hnshah/status/2128191866256719873">X Article《The Pattern of Pain》</a>（2026-12-03 02:17）</td>
+<td>15,855</td>
+<td>81</td>
+<td>5</td>
+<td>222 藏，BIR≈1.400%，B/L≈2.74。曝光不及金句帖，收藏密度更高。可学：把判断做成可打开的文章，而不是只留在 280 字里。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/hnshah/status/2127484558715064575">你的顾客会越来越擅长解决你的产品没解决的问题</a>（2026-11-30 03:27）</td>
+<td>11,415</td>
+<td>107</td>
+<td>41</td>
+<td>只有 11 藏，BIR≈0.096%。金句能看，带不走。对照同一轮里「先验证再做」那条只有 5,899 曝，却有 99 藏（BIR≈1.678%）。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-11-27 至 12-04 上午，Asia/Shanghai）：约 115 条（主帖约三十、回复约八十）。12-01、12-02 回复分别约 19 和 18 条，是峰值；主帖则持续为工作坊预热。</li>
+<li>高峰时段分散，上海深夜到上午都有（对应旧金山工作日白天和晚上）。</li>
+<li>「高频」这一周同时靠文章 / 预告产能和大量回复工时。回复约为主帖的 2–3 倍，评论区是第二现场。</li>
+<li>从 9 月 20 日到 11 月下旬，原创主帖明显偏少。评估这个号，不能拿爆发周当全年节奏。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<p>逐条写「是否在用 + 证据」：</p>
+<ol>
+<li>互关 / 粉关比：粉关比约 54.1:1，健康。关注人数 6,804 不算极低，但仍是典型的单向权威号，不是互关盘。</li>
+<li>回复工时（串门）：爆发周明显在用。回复不是模板短句刷存在，而是把工作坊和文章往评论区再送一遍。</li>
+<li>钩子话术：强。对立结构（X 上的粉丝 vs LinkedIn 上的买主）、第二人称诊断、预告里的具体时间（周五 10 AM PT）和可打开的报名页。有效的是「拆错位」，不是「扣 1」。</li>
+<li>平台激励（分成、蓝标）：有蓝标，也用 X Article。增长更靠把读者送进 hiten.com 和工作坊，而不是纯分成标题。</li>
+<li>擦边 / 猎奇流量：不用。</li>
+<li>跨平台导流：明确在用。Article、hiten.com、Skills 101、How to know what to build，时间线是上层入口。</li>
+<li>其他：他把自己写成案例。Grok Bot 那封信里写到：以前做一个 agent 要先确认值得，现在可以先做一个来发现它值不值得；他开始把 Bot 链接寄给别人，用来评估产品想法或路演材料。对「微李玩AI」这几乎是一份现成的产品演示脚本。置顶那篇技能库文章 66.9 万曝 / 4,015 藏，B/L≈3.05，说明长文仍是他的权威仓库。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（可学）</th>
+<th>平帖 / 虚荣金句</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/hnshah/status/2127918456599400536">买主在 LinkedIn</a> / <a href="https://x.com/hnshah/status/2128191866256719873">Pattern of Pain</a> / <a href="https://x.com/hnshah/status/2128283070482854052">先验证再做</a></td>
+<td><a href="https://x.com/hnshah/status/2127484558715064575">顾客会更会自己解决问题</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>拆开一个错位，或把判断写成可打开的页 / 可报名的课</td>
+<td>一句哲思，没有下一步</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>LinkedIn 诊断 BIR≈1.506%；文章 BIR≈1.400%；验证帖 BIR≈1.678%</td>
+<td>金句 11,415 曝 / 11 藏，BIR≈0.096%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>读者存的是「我站错房间了」或「我可以先验证再做」；纯金句只负责点头</td>
+<td>同一轮爆发里，5.9 千曝的验证帖，收藏是 1.1 万曝金句的 9 倍</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>先问买主在哪，再问怎么涨粉 →</strong> 微李玩AI 若评论区全是同行，而检验科主任在微信和院内会议里，那就不要把 X 上的互看当获客。LIS / 输血信息化同样：一条内容要写清它准备送进哪个房间。</li>
+<li><strong>把方法做成别人能打开的 Bot 或页 →</strong> 他不是只写「我用 Grok Bot 很爽」，而是设想把评估产品想法、拆路演材料的 Bot 寄出去。AI 入企可以先做「危急值规则核对」「演示脚本生成」一个可转发的入口，而不是只发感受。</li>
+<li><strong>长判断写成 Article，短判断写成对立句 →</strong> 《The Pattern of Pain》曝光一般，BIR≈1.400%。该沉淀的进文章，该传播的留一句错位。</li>
+<li><strong>预告要带时间和可做的事 →</strong> 「周五 10 AM PT，我演示如何用 AI 判断值不值得做」比「我有心得」完整。微李的直播或视频，标题里放时间和将要验证的那一件事。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：低。主要风险是工作坊预告连发，读起来像漏斗轰炸。</li>
+<li>信任与品牌损耗：两个月偏静、一周爆发，新访客会误判节奏；老读者则可能在预告重复里感到被推销。</li>
+<li>与我们定位冲突点：不要把「在 X 上教创始人」原样搬到院内销售；房间不同，句子可以同构。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条「房间错位」：同一条院内 AI 能力，写成给同行看的版本和给科室主任看的版本，点明各自应出现的渠道。</li>
+<li>把一条已有方法做成可转发入口（Bot 或一页说明）：例如「三步判断这个检验场景值不值得做自动化」，不要只发金句。</li>
+<li>若做预告，只保留一个时间点、一件将要演示的验证，避免同一周换六种说法重复推销。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据摘录 / 查询条件：<code>get_users_by_username</code> + <code>get_users_posts</code>（排除回复/转帖，start_time=2026-09-20；9 月下旬至 11 月中旬原创主帖很少，近窗 Top 帖主要来自 11-29 之后）+ <code>get_posts_by_ids</code> 复核全文。近 7 天另取含回复时间线。置顶 Article 在窗口外，单独标注。</li>
+<li>关键指标口径：BIR = 收藏 / 曝光；B/L = 收藏 / 赞。数字均为 2026-12-04 现场读取。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
