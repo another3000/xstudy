@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@geniusvczh（vczh）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-b.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 验收纪律比暴论值钱</span>
+    <h1>@geniusvczh（vczh）拆解</h1>
+<blockquote>
+<p>采集：2026-12-05 09:20 Asia/Shanghai｜指标来自 X 公开读取现场拉取｜判定：<strong>可学</strong>（验收纪律和可执行的反例；行业暴论和截图猎奇作对照）｜映射：微李玩AI / AI入企 / LIS 质控 / 内容品牌</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/geniusvczh">https://x.com/geniusvczh</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-05 09:20 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>geniusvczh / @geniusvczh</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2010-11-23（约 16.0 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>25,712 / 266 / 21,826</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>否 / none</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>871 / 168</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 96.7:1。Bio 为空，资料链接指向 <a href="https://github.com/vczh-libraries">github.com/vczh-libraries</a>。置顶是窗口外的 <a href="https://x.com/geniusvczh/status/2105830990333853770">GacUI WASM demo</a>（2026-10-02 09:23 Asia/Shanghai，18,157 曝 / 12 赞 / 1 回复 / 2 藏，BIR≈0.011%），落地页 <a href="https://gaclib.net/wasm-fct/index.html">gaclib.net/wasm-fct</a>——产品锚在，但置顶本身几乎没人存。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>华语独立开发里少见的「验收原教旨」：近窗真正被收藏的，不是 261.6 万曝的 Reddit 截图，而是他把别人的焦灼引用过来、当场写出可带走验收步骤的那些帖（幻觉只能靠非 agentic 验收 7,581 曝 / 93 藏，BIR≈1.227%；测试死穴引用 23,429 曝 / 107 藏，BIR≈0.457%，B/L≈1.08）。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 无。资料栏只留 GitHub 组织。</li>
+<li><strong>时间线实际：</strong> 因产能极高，主帖采样在分页上限 12 页 / 300 条处截止，实际覆盖 2026-11-11 至 2026-12-05（约 3.5 周，平均每天约 12.5 条主帖）。时间线是密集的判断、引用和吐槽，不是每日产品日志。置顶的 WASM demo 在窗口外，近窗被收藏的主菜是 vibe coding 的测试、CI 和「中之人」责任。</li>
+<li><strong>目标受众：</strong> 正在用 coding agent 的华语工程师，以及吃过幻觉、却还没有验收纪律的独立开发者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 空 Bio 不妨碍人设——读者记住的是句式：「过了测试就说明做对了；CI 全绿代码却是错的，说明中之人水平太低。」</li>
+<li><strong>与 Bio 的错位（若有）：</strong> Bio 完全空白，品牌全靠时间线和置顶仓库。这对个人技术号成立，对公司号或院内部署号不成立——对外仍需要一句能核对的身份。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验收 / 测试 / agent 纪律</td>
+<td>中，收藏核心</td>
+<td><a href="https://x.com/geniusvczh/status/2124102016750493922">幻觉只能靠非 agentic 验收</a></td>
+<td>7,581 曝 / 95 赞 / 2 回复 / 93 藏，BIR≈1.227%，B/L≈0.98</td>
+</tr>
+<tr>
+<td>行业 / 时事判断</td>
+<td>中低，能爆</td>
+<td><a href="https://x.com/geniusvczh/status/2122225169347588436">Anthropic 游说禁开源模型</a></td>
+<td>117,239 曝 / 644 赞 / 56 回复 / 72 藏，BIR≈0.061%</td>
+</tr>
+<tr>
+<td>截图 / 猎奇公开信息</td>
+<td>低条数，能爆到顶</td>
+<td><a href="https://x.com/geniusvczh/status/2121263908443078905">Reddit 的，应该算公开信息</a></td>
+<td>2,616,125 曝 / 21,238 赞 / 381 回复 / 5,860 藏，BIR≈0.224%</td>
+</tr>
+<tr>
+<td>自己的开源产品（置顶锚）</td>
+<td>窗口外 / 近窗少</td>
+<td><a href="https://x.com/geniusvczh/status/2105830990333853770">GacUI WASM demo</a></td>
+<td>18,157 曝 / 2 藏，BIR≈0.011%；产品在，存的人极少</td>
+</tr>
+</tbody>
+</table>
+<p>（主题是对 300 条主帖的粗分：日常短判断和吐槽占大多数，方法帖大约五分之一，但几乎包办了高 BIR。）</p>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖中按<strong>阅读量（曝光）</strong>取 Top5。收藏冠军不在前两名，必须并着看。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/geniusvczh/status/2121263908443078905">Reddit的，应该算公开信息</a>（2026-11-13 23:28，附图无 alt，本文不臆测画面）</td>
+<td>2,616,125</td>
+<td>21,238</td>
+<td>381</td>
+<td>261.6 万曝、5,860 藏，BIR 只有 0.224%。好奇截图能把浏览量和绝对收藏做高，却写不出下一步。慎学把「公开信息」截图当日常主菜。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/geniusvczh/status/2122225169347588436">Anthropic 已经在游说联邦政府禁止 nvidia 跑开源模型</a>（2026-11-16 15:08）</td>
+<td>117,239</td>
+<td>644</td>
+<td>56</td>
+<td>11.7 万曝只有 72 藏，BIR≈0.061%。地缘和供应链暴论能传播，存不住。慎学把产业链阴谋当方法。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/geniusvczh/status/2122628526788731151">我 vibe coding 是纯英的，astra 很少有海量 disclaimer</a>（2026-11-17 17:50）</td>
+<td>45,427</td>
+<td>124</td>
+<td>14</td>
+<td>38 藏，BIR≈0.084%。有现场（自己用英文），但结论停在口感，没有步骤。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/geniusvczh/status/2123123793552167029">微软规定 unwilling to experiment with AI 会影响绩效</a>（2026-11-19 02:38）</td>
+<td>35,613</td>
+<td>283</td>
+<td>13</td>
+<td>64 藏，BIR≈0.180%。大厂逸事能看，不是可迁移的操作系统。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/geniusvczh/status/2123378483208565054">这就是一个无效 prompt 的例子</a>（2026-11-19 19:30）</td>
+<td>27,847</td>
+<td>135</td>
+<td>10</td>
+<td>83 藏，BIR≈0.298%，B/L≈0.61。核心可学：先点名「无效」，再给出自己的书面组织（现象 / 理论预期 / 观测偏差 / 先找触发步骤 / 再找条件 / 最后要解释），把别人的发泄变成教案。</td>
+</tr>
+</tbody>
+</table>
+<p>同窗必须并记的书签帖（曝光低于 Top5，BIR 远高于 Top5）：<a href="https://x.com/geniusvczh/status/2122527579735523454">指挥 AI 做测试，不要只靠抽检</a> 23,429 曝 / 107 藏（BIR≈0.457%，B/L≈1.08），指向 <a href="https://github.com/vczh-libraries">vczh-libraries</a>；<a href="https://x.com/geniusvczh/status/2124102016750493922">幻觉只能靠非 agentic 验收</a> 7,581 曝 / 93 藏（BIR≈1.227%）；<a href="https://x.com/geniusvczh/status/2128054608899838321">建立 test automation 的 CI，过了测试才算做对</a> 10,554 曝 / 69 藏（BIR≈0.654%）；<a href="https://x.com/geniusvczh/status/2127247436074848425">file based 的 task 和 execution log</a> 2,882 曝 / 24 藏（BIR≈0.833%，B/L≈1.04）。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-11-28 至 12-05 上午，Asia/Shanghai）：约 101 条主帖、79 条回复（不含转帖）。日峰值在 11-28（主帖 21 / 回复 21），12-01、11-29 也各有约 17 条主帖；几乎每天都在输出。</li>
+<li>高峰时段约 10:00–14:00（Asia/Shanghai），不是凌晨刷屏。</li>
+<li>近窗 3.5 周主帖 300 条（触到分页上限），平均每天约 12.5 条主帖；「高频」主要靠内容产能，回复也密，但主帖仍多于回复（约 1.3:1）。</li>
+<li>置顶发布在窗口外，不计入上述主帖数。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<p>逐条写「是否在用 + 证据」：</p>
+<ol>
+<li>互关 / 粉关比：粉关比约 96.7:1，很健康，不是互关号。</li>
+<li>回复工时（串门）：近 7 天回复 79 条，不可忽略，但主战场仍是自己的主帖判断。</li>
+<li>钩子话术：强。最有效的是「这就是一个无效 prompt 的例子」+ 自己的书面组织；其次是把原则压成可执行的规定（CI 为真理、测试必须中之人 review、指令写成会过期的指针所以要落文件）。行业暴论和截图是虚荣钩子。</li>
+<li>平台激励（分成、蓝标）：无蓝标。增长靠判断密度和引用，不靠分成话术。</li>
+<li>擦边 / 猎奇流量：Reddit 截图是近窗最大的猎奇流量，BIR 远低于方法帖。</li>
+<li>跨平台导流：有，但弱。GitHub 组织和 GacUI 落地页在资料栏和置顶；方法帖更常停在时间线里，不总是给可打开的页。</li>
+<li>其他：引用是他的操作系统。别人焦虑「AI 在胡编」或「还在用 Markdown 写方案」，他不参与情绪，直接补验收步骤。同一机制还写成仓库规范：file-based task 和 execution log，让上下文压缩后仍能读到「旧方法为什么不 work」。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（可学）</th>
+<th>平帖 / 虚荣爆款</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/geniusvczh/status/2123378483208565054">无效 prompt 教案</a> / <a href="https://x.com/geniusvczh/status/2124102016750493922">非 agentic 验收</a> / <a href="https://x.com/geniusvczh/status/2128054608899838321">CI 为真理</a></td>
+<td><a href="https://x.com/geniusvczh/status/2121263908443078905">Reddit 截图</a> / <a href="https://x.com/geniusvczh/status/2122225169347588436">禁开源模型暴论</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>点名错误 → 给出可抄的书面步骤或一条仓库规定 → 必要时链到自己的库</td>
+<td>截图或地缘判断，没有下一步</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>验收帖 7,581 曝 / 93 藏，BIR≈1.227%；file-based log 只有 2,882 曝，BIR 仍有 0.833%</td>
+<td>Reddit 261.6 万曝 / BIR 0.224%；游说帖 BIR 只有 0.061%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>读者存的是「我回去怎么验模型的输出」；猎奇和暴论只负责把浏览量做高</td>
+<td>同一账号里，一条 7,581 曝的验收纪律，书签率可以做到 261 万曝截图的约 5.5 倍</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>把别人的焦虑改写成无效 / 有效对照 →</strong> 微李玩AI 不要只转「模型又胡编」。写成「这是一个无效提示：只说帮我看看报告。有效的写法是：危急值规则是什么、实际输出哪条不符、先核对哪一步、什么情况下不应触发」。</li>
+<li><strong>验收必须留在人这边，不能再交给同一个 agent →</strong> LIS / 输血信息化可以把「中之人 review 过的测试用例」写成上线门槛：模型生成的规则，要由检验师或输血科用既有样本复验，而不是再让模型自己说没问题。</li>
+<li><strong>CI 全绿才算做对，全绿却错说明人不会验 →</strong> AI 入企不要把「agent 说完成了」当成交付。先规定可核对的验收（报告字段、危急值、对账），过了才算做完。</li>
+<li><strong>指令会过期，要落成 file-based 的任务和执行日志 →</strong> 给院内演示或小程序 agent 建一个会留下「上次为什么失败」的任务文件，避免压缩上下文后同一错误再犯一遍。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：近窗语气极硬（「一坨狗屎」「中之人水平太低」），偶有地缘和群体指责。个人技术号可以硬，医院和厂家账号不能把骂战当风格。</li>
+<li>信任与品牌损耗：Reddit 截图和供应链暴论会稀释「验收纪律」的时间线；来得快，方法被冲掉。</li>
+<li>与我们定位冲突点：微李玩AI / LIS 不要靠猎奇截图和阴谋判断涨曝光；也不要把「模型口感好不好」当成已经完成的内容。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条「无效提示 vs 有效提示」：选一个真实的检验报告或小程序客服场景，先点名无效问法，再给出自己的书面组织（现象、预期、偏差、先查哪步）。</li>
+<li>把「CI 为真理」迁到业务：给一次 LIS 演示规定 3 条可自动核对的验收（例如危急值是否漏报、单位是否错、危急值通知是否留下记录），过了才允许说交付。</li>
+<li>在自己的 agent 仓库里加一个失败日志文件：每次人工纠正都写进「旧方法为什么不 work」，而不是只留在聊天里。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据摘录 / 查询条件：<code>get_users_by_username</code> + <code>get_users_posts</code>（<code>start_time=2026-09-21T00:00:00Z</code>，<code>exclude=replies,retweets</code>）+ <code>get_posts_by_ids</code>；近 7 天另取含回复、不含转帖的窗口（<code>start_time=2026-11-27T16:00:00Z</code>）。主帖因分页上限 12 页 / 300 条，实际覆盖 2026-11-11 起。Top5 按曝光。BIR=收藏/曝光，B/L=收藏/点赞。</li>
+<li>关键截图路径（可选）：无。Reddit 爆款帖附图无 alt，本文不臆测画面。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

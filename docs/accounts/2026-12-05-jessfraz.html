@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@jessfraz（Jessie Frazelle）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-e.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 自己用的 agent 比灵魂人设值钱</span>
+    <h1>@jessfraz（Jessie Frazelle）拆解</h1>
+<blockquote>
+<p>采集：2026-12-05 09:20 Asia/Shanghai｜指标来自 X 公开读取现场拉取｜判定：<strong>可学</strong>（自己日常在用的 agent 和一条硬规定；航司/电商吐槽作对照）｜映射：微李玩AI / AI入企 / 内部工具 / 内容语气边界</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/jessfraz">https://x.com/jessfraz</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-05 09:20 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Jessie Frazelle / @jessfraz</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2011-04-21（约 15.6 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>135,138 / 270 / 7,844</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>1,063 / 1,871</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 500.5:1。Bio：CEO @zoodotdev，@oxidecomputer，写作 @ACMQueue；站点 <a href="https://jess.dev">jess.dev</a>。置顶是 2026-11-11 的 Zoo 制造 beta 转发（<a href="https://x.com/jessfraz/status/2120324688950038826">10,425 曝 / 121 赞 / 6 回复 / 21 藏</a>，BIR≈0.201%）——公司锚在，近窗收藏却不靠它。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>基础设施 CEO 号里少见的「先给自己用」：近窗真正被收藏的，不是 4.4 万曝的亚马逊吐槽（11 藏，BIR≈0.025%），而是她自己的邮件 agent——31,262 曝 / 680 藏，BIR≈2.175%，B/L≈1.27，仓库就在 <a href="https://github.com/jessfraz/agent">github.com/jessfraz/agent</a>——以及一条极硬的使用规定：不要给模型 soul.md，命令它不要用第一人称（177,403 曝 / 800 藏，BIR≈0.451%）。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> Zoo 的 CEO、Oxide 背景、ACM Queue 作者。权威资产写在资料栏。</li>
+<li><strong>时间线实际：</strong> 2026-09-21 至 2026-12-03 主帖 55 条。主菜是 agent 使用经验、自己的内部工具、对盲目信任模型的警告，夹杂公司动态和生活吐槽。置顶是 Zoo 开始给外人做零件；近窗书签却落在「我为自己做的 agent」。</li>
+<li><strong>目标受众：</strong> 自己动手做基础设施和 coding agent 的工程师，以及听得进「你需要思考」的 AI 使用者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 她公开说「我不想让别人用这个 agent，只是因为现有工具太差我才自己做」——拒绝产品化，反而提高可信度。规定也很具体：禁止第一人称，承认它是 LLM。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> Bio 是 CEO 和专栏作者；近窗被收藏的不是制造业务介绍，而是个人工作流。公司身份是底盘，日常主菜是自己用的工具和一条能带走的规定。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自己用的 agent / 硬规定</td>
+<td>中，收藏核心</td>
+<td><a href="https://x.com/jessfraz/status/2115791403624378474">我为自己做的 agent</a></td>
+<td>31,262 曝 / 537 赞 / 26 回复 / 680 藏，BIR≈2.175%，B/L≈1.27</td>
+</tr>
+<tr>
+<td>使用纪律 / 反盲目信任</td>
+<td>中</td>
+<td><a href="https://x.com/jessfraz/status/2116298253474156886">不要给 soul.md，禁止第一人称</a></td>
+<td>177,403 曝 / 1,318 赞 / 76 回复 / 800 藏，BIR≈0.451%，B/L≈0.61</td>
+</tr>
+<tr>
+<td>长内容 / 播客</td>
+<td>低条数</td>
+<td><a href="https://x.com/jessfraz/status/2118370178761433503">录了四小时播客</a></td>
+<td>12,114 曝 / 174 赞 / 6 回复 / 103 藏，BIR≈0.850%，B/L≈0.59</td>
+</tr>
+<tr>
+<td>生活 / 消费吐槽</td>
+<td>中低，能占曝光</td>
+<td><a href="https://x.com/jessfraz/status/2102091050227818521">亚马逊这么做很蠢</a></td>
+<td>44,429 曝 / 119 赞 / 48 回复 / 11 藏，BIR≈0.025%</td>
+</tr>
+<tr>
+<td>公司锚（置顶）</td>
+<td>窗口内有，收藏一般</td>
+<td><a href="https://x.com/jessfraz/status/2120324688950038826">Zoo 制造 beta 开放</a></td>
+<td>10,425 曝 / 21 藏，BIR≈0.201%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖中按<strong>阅读量（曝光）</strong>取 Top5。书签率最高的自建 agent 不在前五，必须并着看。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/jessfraz/status/2116298253474156886">不要给 agents soul.md，告诉它永远不要用第一人称，它是 LLM 不是 "I"</a>（2026-10-31 06:36）</td>
+<td>177,403</td>
+<td>1,318</td>
+<td>76</td>
+<td>800 藏，BIR≈0.451%。核心可学：一条可复制的硬规定，比「给它一个灵魂」更可带走。已是高曝方法帖，但仍低于自建 agent 的 BIR。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/jessfraz/status/2115662073040642079">pi durable is fucking awesome btw</a>（2026-10-29 12:28）</td>
+<td>110,812</td>
+<td>330</td>
+<td>20</td>
+<td>108 藏，BIR≈0.097%。短评能爆，几乎没有步骤。慎学把一句脏话夸奖当成内容。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/jessfraz/status/2103956780556669180">每次有人吹 agent 性能，我都想起这句：盲目信任输出的人在喝平庸之泉</a>（2026-09-27 05:16，引用 @mitchellh）</td>
+<td>84,022</td>
+<td>531</td>
+<td>27</td>
+<td>165 藏，BIR≈0.196%。可学的是把别人的警告重新接到当下的吹嘘上；若要更高 BIR，还缺自己的反例或规定。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/jessfraz/status/2107655273045541216">Codex 近一个月开始像 slop，我几乎要自建 harness</a>（2026-10-07 10:12）</td>
+<td>58,563</td>
+<td>491</td>
+<td>82</td>
+<td>49 藏，BIR≈0.084%。现场抱怨能换回复，换不来可安装的下一步。两周后她真的把自建 agent 发出来，收藏才起来。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/jessfraz/status/2102091050227818521">亚马逊这么做很奇怪，反正都是成交</a>（2026-09-22 01:42）</td>
+<td>44,429</td>
+<td>119</td>
+<td>48</td>
+<td>11 藏，BIR≈0.025%。消费吐槽是虚荣曝光。同窗还有 <a href="https://x.com/jessfraz/status/2105374921245561003">United 会不会转积分</a> 43,833 曝 / 5 藏（BIR≈0.011%）。</td>
+</tr>
+</tbody>
+</table>
+<p>同窗必须并记的书签帖：<a href="https://x.com/jessfraz/status/2115791403624378474">我为自己做的 agent，不想让别人用；它不是又一个邮件摘要，而是找到线索并提出待办</a> 31,262 曝 / 680 藏（BIR≈2.175%，B/L≈1.27），仓库 <a href="https://github.com/jessfraz/agent">github.com/jessfraz/agent</a>；<a href="https://x.com/jessfraz/status/2118370178761433503">四小时播客</a> 12,114 曝 / 103 藏（BIR≈0.850%）。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-11-28 至 12-05 上午，Asia/Shanghai）：约 3 条主帖、4 条回复。中低频，12-02 有一组回复，12-03、12-04 各有主帖。</li>
+<li>高峰随北美作息，折到 Asia/Shanghai 多在凌晨到上午。</li>
+<li>近窗约 10 周主帖 55 条，平均每周约 5–6 条；「高频」谈不上，质量靠少数方法帖。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<p>逐条写「是否在用 + 证据」：</p>
+<ol>
+<li>互关 / 粉关比：粉关比约 500.5:1，非常健康。</li>
+<li>回复工时（串门）：近 7 天回复不多，不是串门增长。</li>
+<li>钩子话术：最有效的是「我为自己做的，不打算让你用」+ 一句功能边界（不是摘要，是找线索并提议行动）+ 仓库链接；其次是一条可直接写进系统提示的规定。短评和航司吐槽是虚荣钩子。</li>
+<li>平台激励（分成、蓝标）：有蓝标。增长更靠 ACM Queue / 开源仓库这类权威资产，以及可验证的个人工具。</li>
+<li>擦边 / 猎奇流量：近窗未见擦边。杂质是消费吐槽和脏话短评。</li>
+<li>跨平台导流：有。GitHub、jess.dev、播客、Zoo 站点。高收藏帖通常能点到仓库。</li>
+<li>其他：语气很冲，但这不是可迁移的增长机制。真正可学的是：先公开自己在用的东西和一条硬规定，再决定要不要产品化。抱怨 Codex 的那条只有 49 藏；两周后交出仓库，BIR 到了 2.175%。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（可学）</th>
+<th>平帖 / 虚荣爆款</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/jessfraz/status/2115791403624378474">自建 agent</a> / <a href="https://x.com/jessfraz/status/2116298253474156886">禁止第一人称</a></td>
+<td><a href="https://x.com/jessfraz/status/2102091050227818521">亚马逊吐槽</a> / <a href="https://x.com/jessfraz/status/2105374921245561003">United 积分</a> / <a href="https://x.com/jessfraz/status/2115662073040642079">pi durable 短评</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>自己的仓库或一条可写进系统提示的规定</td>
+<td>消费牢骚或一句夸奖</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>自建 agent BIR≈2.175%，B/L≈1.27；硬规定 17.7 万曝 / 800 藏，BIR≈0.451%</td>
+<td>亚马逊 4.4 万曝 / 11 藏；United 4.4 万曝 / 5 藏；短评 BIR≈0.097%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>读者存的是「我可以先改系统提示 / 先看这个仓库在做什么」</td>
+<td>同一账号里，3.1 万曝的自建 agent，收藏（680）接近 17.7 万曝规定帖（800），书签率约 4.8 倍；更是亚马逊吐槽的约 62 倍</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>先规定模型不是「我」，再谈人格化 →</strong> 微李玩AI / 院内助手不要先写 soul.md。先写死：用第三人称说明自己是模型、建议必须附来源或可核对字段，禁止装成已经签署报告的人。</li>
+<li><strong>内部工具先解决一个讨厌的缺口，再决定要不要给别人用 →</strong> AI 入企不要一上来做「又一个纪要机器人」。先做「找到那条检验对话，并列出待办」这种窄功能，自己用一周再考虑推广。</li>
+<li><strong>抱怨之后要交仓库或规定，否则只是回复型牢骚 →</strong> Codex 吐槽 5.9 万曝只有 49 藏；同一条线的自建 agent 才被存下来。产品吐槽必须跟复盘或替代物。</li>
+<li><strong>权威资产写在 Bio，日常主菜仍要可带走 →</strong> ACM Queue 和 CEO 身份是底盘，时间线还是要交出规定和仓库。厂家账号同理：资质放资料栏，帖里给人步骤。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：近窗脏话密集，个人技术号能过，医院、厂家和科普号会伤品牌。学规定，不学骂法。</li>
+<li>信任与品牌损耗：航司和电商吐槽会把 CEO / 专栏作者的时间线冲成路人牢骚。</li>
+<li>与我们定位冲突点：微李玩AI / LIS 面向医护和院内客户，不能把「fuck」当真诚；也不要把「我不想让别人用」理解成封闭——她仍然把仓库公开了，可学的是边界清晰，不是拒绝分享。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周改一版系统提示：去掉拟人「我是小助手」，改成「这是模型建议，必须标出依据字段」，用同一条检验报告前后对比效果。</li>
+<li>选一个自己真正讨厌的缺口（例如把检验咨询线程收成待办），先做给自己用，再决定要不要写成对外说明。</li>
+<li>如果要发吐槽，同一条里必须给出替代规定或仓库；否则不发。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据摘录 / 查询条件：<code>get_users_by_username</code> + <code>get_users_posts</code>（<code>start_time=2026-09-21T00:00:00Z</code>，<code>exclude=replies,retweets</code>，55 条全部取完）+ <code>get_posts_by_ids</code>；近 7 天另取含回复窗口。Top5 按曝光。BIR=收藏/曝光，B/L=收藏/点赞。</li>
+<li>关键截图路径（可选）：无。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

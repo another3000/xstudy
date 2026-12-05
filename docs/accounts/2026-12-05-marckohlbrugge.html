@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@marckohlbrugge（Marc Köhlbrugge）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-a.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 征集和目录比段子值钱</span>
+    <h1>@marckohlbrugge（Marc Köhlbrugge）拆解</h1>
+<blockquote>
+<p>采集：2026-12-05 09:20 Asia/Shanghai｜指标来自 X 公开读取现场拉取｜判定：<strong>可学</strong>（征集设计和带流量的目录；段子与虚荣提问作对照）｜映射：微李玩AI / 小程序获客 / 独立开发工具站 / AI入企</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/marckohlbrugge">https://x.com/marckohlbrugge</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-05 09:20 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Marc Köhlbrugge / @marckohlbrugge</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2007-01-15（约 19.9 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>91,044 / 990 / 50,490</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>4,941 / 1,422</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 92.0:1。资料链到 <a href="https://wip.co/@marc">wip.co/@marc</a>。置顶即近窗收藏冠军：<a href="https://x.com/marckohlbrugge/status/2128590853317026109">让 Claude 画出我的 software factory，并把你的也发下来</a>（2026-12-04 04:43 Asia/Shanghai，63,289 曝 / 789 赞 / 69 回复 / 1,714 藏，BIR≈2.708%，B/L≈2.17）。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>Indie maker 号里少见的「目录和征集控」：近窗真正被收藏的，不是 137.3 万曝的 PHP 漏洞段子（BIR≈0.095%），而是带图的工厂征集（BIR≈2.708%）和按访问量排好的 MCP 提交目录（41,225 曝 / 752 藏，BIR≈1.824%，B/L≈2.58）。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 一串产品链接，核心是 WIP；时间线承担「makers 在做什么、用什么工具」。</li>
+<li><strong>时间线实际：</strong> 2026-09-22 至 2026-12-04 主帖 161 条。主菜是工具方法、产品进展和偶尔一条高传播段子。WIP、<a href="https://buildinpublic.com">buildinpublic.com</a> 和 <a href="https://marc.md">marc.md</a> 反复作为可离开时间线的目的地出现。</li>
+<li><strong>目标受众：</strong> 独立开发者、公开构建的 maker，以及给 coding agent 找技能和目录的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 不只说「分享你的做法」，而是先亮出自己的图或自己的清单，再邀请对照；目录带访问量和星标，不是「Top 10 感觉列表」。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> Bio 是产品墙，近窗高收藏也确实落在这些产品和方法上。错位在虚荣帖：PHP 段子、SoundCloud、为爆而发的日文提问，会暂时把时间线变成段子号。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目录 / 技能 / 可安装方法</td>
+<td>中，收藏核心</td>
+<td><a href="https://x.com/marckohlbrugge/status/2115106902841397750">10 个 MCP 提交点，按流量排</a></td>
+<td>41,225 曝 / 292 赞 / 38 回复 / 752 藏，BIR≈1.824%，B/L≈2.58；汇总页 <a href="http://submitmcp.com">submitmcp.com</a></td>
+</tr>
+<tr>
+<td>征集与可视化</td>
+<td>低条数，收藏顶格</td>
+<td><a href="https://x.com/marckohlbrugge/status/2128590853317026109">visualize my software factory，share yours</a></td>
+<td>63,289 曝 / 1,714 藏，BIR≈2.708%，B/L≈2.17</td>
+</tr>
+<tr>
+<td>自己的产品漏斗（WIP / 数据库）</td>
+<td>中</td>
+<td><a href="https://x.com/marckohlbrugge/status/2115557010884190648">WIP 要成为 makers 与项目的数据库</a></td>
+<td>54,795 曝 / 470 赞 / 104 回复 / 280 藏，BIR≈0.511%；站点 <a href="https://buildinpublic.com">buildinpublic.com</a></td>
+</tr>
+<tr>
+<td>未完成的真问题（回复型）</td>
+<td>低条数，能爆</td>
+<td><a href="https://x.com/marckohlbrugge/status/2121997032025956554">怎么安全地给 coding agent 凭证</a></td>
+<td>128,202 曝 / 430 赞 / 300 回复 / 424 藏，BIR≈0.331%，B/L≈0.99。回复显著高于普通方法帖。</td>
+</tr>
+<tr>
+<td>段子 / 虚荣提问</td>
+<td>低条数，能爆到顶</td>
+<td><a href="https://x.com/marckohlbrugge/status/2112863751632269736">用 PHP 漏洞自动给所有服务器打补丁？</a></td>
+<td>1,372,817 曝 / 21,805 赞 / 381 回复 / 1,303 藏，BIR≈0.095%，B/L≈0.06</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖中按<strong>阅读量（曝光）</strong>取 Top5。收藏冠军不在名单里，必须并着看。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/marckohlbrugge/status/2112863751632269736">如果这个 PHP 漏洞能远程执行，能不能用来自动给所有漏洞服务器打补丁？</a>（2026-10-21 19:09）</td>
+<td>1,372,817</td>
+<td>21,805</td>
+<td>381</td>
+<td>137.3 万曝、1,303 藏，BIR 只有 0.095%，B/L≈0.06。反常识提问能爆，几乎存不成方法。慎学把巧妙反问当主菜。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/marckohlbrugge/status/2111146605256577235">100 万美元，还是 2020 年独占 Opus 5.5？</a>（2026-10-17 01:25）</td>
+<td>225,966</td>
+<td>891</td>
+<td>161</td>
+<td>83 藏，BIR≈0.037%。选择提问换回复，换不来目录。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/marckohlbrugge/status/2112911335340249267">check out my brother’s soundcloud</a>（2026-10-21 22:18）</td>
+<td>147,397</td>
+<td>78</td>
+<td>1</td>
+<td>2 藏，BIR≈0.001%。典型虚荣浏览：14.7 万曝几乎无人收藏。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/marckohlbrugge/status/2121997032025956554">有没有安全且能用的办法，给 coding agent 凭证？</a>（2026-11-16 00:01）</td>
+<td>128,202</td>
+<td>430</td>
+<td>300</td>
+<td>424 藏，BIR≈0.331%，B/L≈0.99，300 条回复，明显是「回复型」。可学的是自己先交代现场（1Password 会把整个保险库交给 agent）；慎学把没有答案的求助写完整篇。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/marckohlbrugge/status/2102410030247010770">WIP 是 makers 分享日常任务的地方</a>（2026-09-22 22:49）</td>
+<td>100,212</td>
+<td>149</td>
+<td>23</td>
+<td>222 藏，BIR≈0.222%，B/L≈1.49。可学：先定义「不要 SEO slop」，再讲从 todos 里自动抽出正在用的工具，最后落到 <a href="http://wip.co/tools">wip.co/tools</a>。</td>
+</tr>
+</tbody>
+</table>
+<p>同窗必须并记的书签帖：<a href="https://x.com/marckohlbrugge/status/2128590853317026109">software factory 征集</a> 63,289 曝 / 1,714 藏（BIR≈2.708%，B/L≈2.17）；<a href="https://x.com/marckohlbrugge/status/2115106902841397750">10 places to submit your MCP server</a> 41,225 曝 / 752 藏（BIR≈1.824%）；<a href="https://x.com/marckohlbrugge/status/2126759798364307611">Linear 设计访谈，我正在用</a> 62,308 曝 / 663 藏（BIR≈1.064%，B/L≈1.57），视频在 <a href="https://www.youtube.com/watch?v=icRjQePEa_A">YouTube</a>；<a href="https://x.com/marckohlbrugge/status/2127420053582643306">grok CLI 搜 X 的 skill</a> 7,161 曝 / 149 藏（BIR≈2.081%，B/L≈1.33），页在 <a href="https://marc.md/search-x/">marc.md/search-x</a>。另有一条为爆而发的日文提问「なぜこの投稿は日本で爆発的に拡散しているのですか？」85,356 曝 / 8 藏（BIR≈0.009%），是虚荣对照。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-11-28 至 12-05 上午，Asia/Shanghai）：约 15 条主帖、19 条回复。日峰值在 12-04（主帖约 5）。不是每天暴更，但几乎连续有产出。</li>
+<li>高峰更偏 UTC 晚上 / 北美时段，折到 Asia/Shanghai 常在 0:00–6:00；对华语读者是凌晨帖，能爆是因为目录和征集本身可存，不是因为卡点。</li>
+<li>近窗约 10 周主帖 161 条，平均每天约 2.2 条；高频来自持续的产品日志和方法，回复工时中等。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<p>逐条写「是否在用 + 证据」：</p>
+<ol>
+<li>互关 / 粉关比：粉关比约 92.0:1，健康，不是互关号。</li>
+<li>回复工时（串门）：近 7 天回复略多于主帖，评论区有维护，但爆款收藏不靠串门。</li>
+<li>钩子话术：目录带流量数字（81k visits/mo、97k★）；征集先给自己的图再说 share yours；产品帖写清「不要 SEO slop，我要的是人们实际在用的工具」。反问和二选一是虚荣钩子。</li>
+<li>平台激励（分成、蓝标）：有蓝标。增长更靠可打开的站点和可安装的 skill。</li>
+<li>擦边 / 猎奇流量：近窗未见擦边；杂质是段子和为爆而发的日文提问。</li>
+<li>跨平台导流：非常强。WIP、buildinpublic.com、marc.md、submitmcp.com、YouTube 访谈，时间线几乎每条高收藏帖都有可离开的目的地。</li>
+<li>其他：征集设计是他的复利。factory 帖不是空喊「你们也画一张」，而是自己先交作业，再公开对照。凭证帖 300 条回复，说明真问题能换讨论；若要变成书签型，还应补上自己试过的两三种隔离办法。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（可学）</th>
+<th>平帖 / 虚荣爆款</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/marckohlbrugge/status/2128590853317026109">software factory</a> / <a href="https://x.com/marckohlbrugge/status/2115106902841397750">MCP 目录</a> / <a href="https://x.com/marckohlbrugge/status/2127039524786032863">marc.md skills</a></td>
+<td><a href="https://x.com/marckohlbrugge/status/2112863751632269736">PHP 漏洞反问</a> / <a href="https://x.com/marckohlbrugge/status/2112911335340249267">SoundCloud</a> / <a href="https://x.com/marckohlbrugge/status/2112919367357022497">日文「为什么在日本爆了」</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>自己的图或带数字的清单 → 邀请对照或一个可打开的页</td>
+<td>巧妙提问或无信息跟帖</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>factory BIR≈2.708%，B/L≈2.17；MCP 目录 B/L≈2.58</td>
+<td>PHP 段子 B/L≈0.06；SoundCloud BIR≈0.001%；日文提问 BIR≈0.009%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>读者存的是「我能按这个目录提交 / 对照这张工厂图改自己的流程」</td>
+<td>同一账号里，6.3 万曝的征集帖，收藏（1,714）已经超过 137 万曝段子的绝对收藏（1,303），书签率约 28 倍</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>先交自己的作业，再征集对照 →</strong> 微李玩AI 不要空喊「你们是怎么用 AI 写科普的」。先放出自己的一张流程图或提示词，再请同行补充。</li>
+<li><strong>目录必须带可核验的量，并给一个汇总入口 →</strong> 小程序 / 工具获客不要写「十大平台」。写成「按月访问量或可核对的公开数字排序，发布一次、让别人复制，总入口在此」。</li>
+<li><strong>产品漏斗要有一个离开时间线的站 →</strong> WIP、buildinpublic.com、marc.md 都是漏斗终点。LIS / AI 入企至少准备一页可打开的验收清单或技能说明，而不是只停在帖里。</li>
+<li><strong>真问题可以征集，但要先交代自己的现场 →</strong> 凭证帖已经写了 1Password 的失败处，所以 300 条回复不是空手问。若要再升级成书签，应补「我试过的两种隔离办法」。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：近窗干净。风险是段子和日文「追爆」提问稀释 maker 方法。</li>
+<li>信任与品牌损耗：SoundCloud 和「为什么在日本爆了」会让人觉得在玩传播，而不是在交工具。</li>
+<li>与我们定位冲突点：微李玩AI / LIS 不要学漏洞段子和为爆而切换语言；也不要把没有答案的征集当成已经完成的内容。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周做一条「先交作业再征集」：画出微李或 LIS 演示的工作流（人工验收在哪一步），发出去请同行对照，而不是只问「你们怎么做」。</li>
+<li>整理一份带公开数字的短目录：例如检验科普或院内培训可以投放的渠道，每条尽可能写可核对的量，并放到自己的一页上。</li>
+<li>把一条常用技能写成可打开的页（提示词、验收、失败怎么记），时间线只做入口。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>原始数据摘录 / 查询条件：<code>get_users_by_username</code> + <code>get_users_posts</code>（<code>start_time=2026-09-21T00:00:00Z</code>，<code>exclude=replies,retweets</code>，161 条全部取完）+ <code>get_posts_by_ids</code>；近 7 天另取含回复窗口。Top5 按曝光。BIR=收藏/曝光，B/L=收藏/点赞。部分近窗印象数在二次读取时有 1–5 的浮动，正文采用 <code>get_posts_by_ids</code> 复核值。</li>
+<li>关键截图路径（可选）：无。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
