@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@soumithchintala（Soumith Chintala / Thinky · PyTorch）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-a.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 现场数字和免费试用</span>
+    <h1>@soumithchintala（Soumith Chintala / Thinky · PyTorch）拆解</h1>
+<blockquote>
+<p>采集：2026-12-06 09:30 Asia/Shanghai｜指标来自 X 公开读取现场拉取，关键帖经 get_posts_by_ids 复核｜判定：<strong>可学</strong>（现场数字、可试用链接和可打开的技术长文；一句「挺好」的短评作对照）｜映射：微李玩AI / AI入企模型评估 / 开源与试用落地</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/soumithchintala">https://x.com/soumithchintala</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-06 09:30 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Soumith Chintala / @soumithchintala</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2009-09-02（约 17.3 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>338,212 / 1,404 / 4,128</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>215 / 4,519</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 240.9:1。地点 New York City。Bio：在 @thinkymachines 做新东西；NYU 也做机器人；PyTorch 联合创始人；强调 AI 在可获取、开源时才有味道。个人站 <a href="http://soumith.ch">soumith.ch</a>。近窗主帖不多，但一条里会堆自己的机器、速度和对照模型。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>开源 AI 负责人里少见的「转发公司帖，也把自己的机器数字留下」：mini 模型发布 73,562 曝 / 366 藏，正文里有 27B looping MoE、3B active、32GB 能跑、DGX Spark 与 Mac Mini、大约 75 tok/s、eval 大致对标 Qwen 3.8 27B。收藏更高的是「现在可以免费在 Tinker 上训和采」——63,651 曝 / 547 藏，BIR≈0.859%。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 在 Thinky 做新东西，PyTorch 联合创始人，喜欢可获取的开源 AI。</li>
+<li><strong>时间线实际：</strong> 近窗主帖几乎都是 Inkling / 权重 / 训练方法 / 免费试用的发布与补充，大量引用 @thinkymachines 或同事帖，再写一段自己的判断或数字。近 7 天主帖 0，只见 12-03 两条回复。不是日更号，是发布窗口号。</li>
+<li><strong>目标受众：</strong> 本地可跑模型的工程师、想试用 Tinker / OpenRouter / OpenCode 的人，以及关心开源权重与安全的同行。</li>
+<li><strong>差异点 / 人设钩子：</strong> 他不满足于「模型发布了」。他会写自己在哪台机器上跑、大概多快、和谁比、还缺什么（agent 还在想办法再提速）。免费试用会写用途：帮他们把模型做更好，并说明防欺诈的信用卡要求。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> 很小。偶尔有硬件短评（Vera CPU），现场数字明显变少，收藏也掉。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自己跑过的发布说明</td>
+<td>高，曝光核心</td>
+<td><a href="https://x.com/soumithchintala/status/2123878334895436115">mini model is out</a></td>
+<td>73,562 曝 / 1,642 赞 / 75 回复 / 366 藏，BIR≈0.498%，B/L≈0.22</td>
+</tr>
+<tr>
+<td>免费可试用，写清条件和目的</td>
+<td>高，收藏核心</td>
+<td><a href="https://x.com/soumithchintala/status/2125382312518930763">Inkling 2 mini 在 Tinker 上免费训和采</a></td>
+<td>63,651 曝 / 1,421 赞 / 39 回复 / 547 藏，BIR≈0.859%，B/L≈0.38</td>
+</tr>
+<tr>
+<td>可打开的技术长文</td>
+<td>中，高收藏</td>
+<td><a href="https://x.com/soumithchintala/status/2121361306087252093">NVFP4 训练详细文章</a></td>
+<td>49,831 曝 / 835 赞 / 15 回复 / 394 藏，BIR≈0.791%，B/L≈0.47</td>
+</tr>
+<tr>
+<td>限时免费渠道</td>
+<td>中</td>
+<td><a href="https://x.com/soumithchintala/status/2119086689201316272">Inkling 2 Small 在 OpenCode 限时免费</a></td>
+<td>49,600 曝 / 719 赞 / 48 回复 / 126 藏，BIR≈0.254%；<a href="https://opencode.ai/data/thinkingmachines/inkling-2-small">opencode.ai/...</a></td>
+</tr>
+<tr>
+<td>短硬件评语</td>
+<td>低，收藏弱</td>
+<td><a href="https://x.com/soumithchintala/status/2125312134762430524">Vera CPU 早期测试</a></td>
+<td>40,205 曝 / 672 赞 / 20 回复 / 71 藏，BIR≈0.177%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖中按<strong>阅读量（曝光）</strong>取 Top5。收藏冠军是第 2 名。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/soumithchintala/status/2123878334895436115">mini model is out：27B MoE / 3B active，32GB 能跑</a>（2026-11-21 04:37）</td>
+<td>73,562</td>
+<td>1,642</td>
+<td>75</td>
+<td>可学现场清单：规模、能否塞进 32GB、自己用过的机器、对照模型、当前 tok/s、还在优化什么。366 藏，BIR≈0.498%。引用的是公司发布帖，但价值在他补上的数字。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/soumithchintala/status/2125382312518930763">Inkling 2 mini 现在可以在 Tinker 上免费训和采</a>（2026-11-25 08:13）</td>
+<td>63,651</td>
+<td>1,421</td>
+<td>39</td>
+<td>近窗收藏冠军，547 藏，BIR≈0.859%。可学：免费试用 + 「Get creative」+ 诚实写防欺诈门槛（信用卡，余额非零）。不要把门槛藏起来。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/soumithchintala/status/2121361306087252093">我们写了一篇 NVFP4 训练的详细文章，值得读</a>（2026-11-14 05:55）</td>
+<td>49,831</td>
+<td>835</td>
+<td>15</td>
+<td>394 藏，BIR≈0.791%，B/L≈0.47，近窗书签效率最高之一。钩子只是「worth a read」，兑现是一篇可打开的详细文章，不是再写一段感想。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/soumithchintala/status/2119086689201316272">Inkling 2 Small 在 OpenCode 限时免费，为了继续改进模型</a>（2026-11-07 23:16）</td>
+<td>49,600</td>
+<td>719</td>
+<td>48</td>
+<td>126 藏，BIR≈0.254%。可学「限时免费 + 目的（帮我们改进）+ 直接链接」。收藏弱于 Tinker 那条，可能因为缺少「你能用它做什么」的一句。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/soumithchintala/status/2125312134762430524">Vera CPU 早期测试还不错，sandbox 很好扩</a>（2026-11-25 03:34）</td>
+<td>40,205</td>
+<td>672</td>
+<td>20</td>
+<td>71 藏，BIR≈0.177%。有「early testing」的诚实，但几乎没有数字。对照第 1 条就知道：没有 tok/s、没有对照物，同样是硬件，存不住。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-11-29 09:00 至 12-06 09:30，Asia/Shanghai）：可见主帖 0、回复 2（均在 12-03 03:29–03:31 上海时间之后的晚上，UTC 19:29–19:31）。窗口内最后一条高曝主帖约在 11-25。</li>
+<li>近窗是「发布日多写、其余少写」。高频不靠每日人设，靠产品窗口。</li>
+<li>已有主帖多在美国下午到晚上，对应 Asia/Shanghai 深夜到次日上午。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<p>逐条写「是否在用 + 证据」：</p>
+<ol>
+<li>互关 / 粉关比：粉关比约 240.9:1，健康。关注 1,404 对这个体量不算异常，近窗无互关话术。</li>
+<li>回复工时：近 7 天只有少量回复，不是靠串门增长。</li>
+<li>钩子话术：有效的是可验证数字、免费试用和「weights are yours」。失效的是「pretty good btw」。</li>
+<li>平台激励：蓝标，listed 4,519，权威账号本身就是分发。</li>
+<li>擦边 / 猎奇流量：无。</li>
+<li>跨平台导流：Tinker、OpenCode、OpenRouter、公司长文。免费渠道会重复出现在不同平台，降低尝试成本。</li>
+<li>其他：引用官方帖再补第一人称数字，等于借用公司分发，同时留下不可替代的现场。开源权重 + 安全说明（11-06 那条，19,347 曝 / 89 藏）也在维护信任，不只推试用。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>爆款（按收藏）</th>
+<th>平帖（高曝低藏）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/soumithchintala/status/2125382312518930763">Tinker 上免费训和采</a></td>
+<td><a href="https://x.com/soumithchintala/status/2125312134762430524">Vera CPU 早期测试</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>动作（训 / 采）+ 免费 + 平台 + 门槛说明</td>
+<td>形容词（pretty good、solid upgrade）</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>63,651 曝 / 547 藏，BIR≈0.859%</td>
+<td>40,205 曝 / 71 藏，BIR≈0.177%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>差一天的两条帖，收藏差 7.7 倍。读者愿存的是「我现在能去哪做这件事」，不是「这块芯片还不错」。mini 发布帖虽然曝光更高，但 Tinker 帖的 BIR 更强，因为它给了下一步。</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>模型或工具评价必须带现场数字。</strong> → 迁到 AI入企：不要写「效果不错」，写在哪台机器或哪套院内部署上跑、大概多快、和现有方案比哪里接近、还缺什么。</li>
+<li><strong>开放试用时写清目的和门槛。</strong> → 迁到微李玩AI / 产品试用：「免费是为了收集哪类反馈，需要什么账号或费用门槛」。藏门槛会伤信任。</li>
+<li><strong>长文用一句「值得读」就够，把篇幅留给正文。</strong> → 迁到 LIS 或培训材料：主帖只作入口，详细方法放在可打开的文档里。</li>
+<li><strong>引用官方发布时，一定要补一句别人给不了的第一人称。</strong> → 公司或厂商发了版本，你只转发没有价值；补「我们今天下午在测试环境跑通了哪一步」。</li>
+<li><strong>同一能力放到多个低摩擦入口。</strong> → OpenCode、OpenRouter 那种做法，可以迁到「文档 + 短视频 + 可复制命令」多入口，而不是只发一个报名表。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：近窗未见。注意「免费但要信用卡」在中文语境里容易被误解成收费套路，必须把防欺诈目的写在同一条里。</li>
+<li>信任与品牌损耗：过多「weights are yours / 限时免费」而不交现场数字，会变成发布机器。Vera 那种空评已经在掉收藏。</li>
+<li>与我们定位冲突点：学数字、试用说明和长文入口，不学把公司通稿改写一遍就当自己的内容。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条工具或模型评价，强制包含：环境、一个速度或准确率数字、一个对照物、一个「还缺什么」。</li>
+<li>若提供试用或演示，把目的和门槛写在同一段，不要拆到评论区。</li>
+<li>厂商或开源项目发版本时，只引用一次，补一句自己当天实际跑通的步骤。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：<code>from:soumithchintala -is:retweet</code> 与 <code>-is:reply</code>，start_time=2026-09-01T00:00:00Z；近 7 天另用 start_time=2026-11-29T01:00:00Z。关键帖用 get_posts_by_ids 复核。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-06 09:30 Asia/Shanghai。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
