@@ -107,20 +107,20 @@
 
 > **节奏：** 每周只抽 **1 篇目录文** → 产出 **1 张机制卡** → **1 条实验帖**（人审后发）。不新开 40 篇案卷。
 
-**本周已抽读：** Kin [一个月系列目录](https://x.com/KinGao476942/status/2110689770892648953) 第 **6** 篇 — [《如何把 Grok Bot 接入你的微信？保姆级新手指南来了（附详细提示词）》](https://x.com/KinGao476942/status/2108132811635032316)（2026-11-30 live：9470 书签 / 1640933 曝光 / 5025 赞）。判定：**可学**。
+**本周已抽读：** Kin [一个月系列目录](https://x.com/KinGao476942/status/2110689770892648953) 第 **7** 篇 — [《马斯克的“大一统AI会员”来了！新手小白和老用户该怎么选？一站式搞定 Grok Bot、X 会员、Cursor 会员！》](https://x.com/KinGao476942/status/2109824830698848561)（2026-12-07 live：589 书签 / 212391 曝光 / 346 赞）。判定：**可学**。
 
 | 产出 | 内容 |
 | --- | --- |
-| 机制 id | `kin-habit-entry`（接到已有习惯入口） |
-| 机制全文 | [2610top40 MECHANISMS.md](../2610top40/MECHANISMS.md#kin-habit-entry｜接到已有习惯入口) |
+| 机制 id | `kin-tier-choice`（角色分档选型） |
+| 机制全文 | [2610top40 MECHANISMS.md](../2610top40/MECHANISMS.md#kin-tier-choice｜角色分档选型（先最低可用档，对照后再升级）) |
 | 本周学习面板 | [2610top40 WEEKLY.md](../2610top40/WEEKLY.md) |
-| 实验帖 | 标题意向「工具要迁就人的习惯，别让人迁就工具」——**人审后发**（不附提示词、不附接入步骤） |
+| 实验帖 | 标题意向「先别冲最高档，按角色对照再决定」——**人审后发**（不附支付步骤、不把文中价格当当前报价） |
 
 | 步骤 | 动作 |
 | --- | --- |
-| 1 | 精读目录第 6 篇：学「接到已有习惯入口」+「把复杂留给自己，把简单送给用户」，不转载完整提示词或接入步骤 |
-| 2 | 机制卡已入库：`kin-habit-entry`（勿重复已有 `kin-human-gate` / `kin-reader-subject` / `kin-tutorial-funnel` / `kin-proof-loop` / `kin-steward-loop` / `kin-antibans-lure`） |
-| 3 | 实验帖草稿：① 钩子是降低打开成本 ② 对照院内已有企业微信/工作群 ③ 红线：病人数据与发血指令不走个人微信 → **人审后**发 |
+| 1 | 精读目录第 7 篇：学「角色分档选型」+ 先最低可用档再升级 + 写清切换可选与不再包含的权益，不转载 VPN、账单地址或具体扣款步骤 |
+| 2 | 机制卡已入库：`kin-tier-choice`（勿重复已有 `kin-human-gate` / `kin-reader-subject` / `kin-tutorial-funnel` / `kin-proof-loop` / `kin-steward-loop` / `kin-antibans-lure` / `kin-habit-entry`） |
+| 3 | 实验帖草稿：① 钩子是对照表与决策树，不是合并口号 ② 对照院内 LIS/输血/AI 试点分档 ③ 红线：官方定价与企业采购，不写代付或改账单地址 → **人审后**发 |
 
 **对照专题：** [2610top40 本周必抄](https://another3000.github.io/xstudy/specials/2610top40/index.html#learning-h) · [#7 Kin 案卷](https://another3000.github.io/xstudy/specials/2610top40/07-KinGao476942.html)。
 
