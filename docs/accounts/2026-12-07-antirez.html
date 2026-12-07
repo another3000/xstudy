@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@antirez（antirez · Sicily · Redis 作者 / 系统编程）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-e.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 现场模型和可试用产物</span>
+    <h1>@antirez（antirez · Sicily · Redis 作者 / 系统编程）拆解</h1>
+<blockquote>
+<p>采集：2026-12-07 09:30 Asia/Shanghai｜指标来自 X 公开读取现场拉取，关键帖经 get_posts_by_ids 复核｜判定：<strong>可学</strong>（现场模型和可试用产物，以及把资助数字说清楚；立场金句作对照）｜映射：微李玩AI / AI入企 / 小程序与偶发定制</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/antirez">https://x.com/antirez</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-07 09:30 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>antirez / @antirez</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2007-05-06（约 19.6 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>85,112 / 809 / 44,080</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>805 / 1,455</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 105.2:1。地点 Sicily, Italy。Bio：Reproducible bugs are candies；喜欢编程所以也接受自动编程；站点 <a href="http://invece.org">invece.org</a>。近窗是高产出的工程判断号，不是增长教程号。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>把「我这几周用哪个模型、做成了什么、你怎么打开」写进同一条帖的老工程师：用 GPT 6.2 Astra 做 Redis 功能和 YouRec，并给出 TestFlight 链——111,811 曝 / 411 藏（BIR≈0.368%）。对 MIT 论文的限制条件长评书签率更高：65,847 曝 / 422 藏（BIR≈0.641%）。对照取消 GitHub Sponsors 时公开「月均大约 50 美元」——48,717 曝只有 33 藏（BIR≈0.068%），数字诚实，但没有给其他维护者可抄的替代方案。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 可复现的 bug 是糖果；喜欢编程，因此也喜欢自动编程。人设是动手的系统程序员，不是 AI 布道者。</li>
+<li><strong>时间线实际：</strong> 2026-09 以来主帖密集：模型现场、推理软件 DwarfStar、论文质疑、加密和开源资助，也夹杂公共事件表态。近 7 天可见多条主帖，并有大量回复讨论。</li>
+<li><strong>目标受众：</strong> 系统编程、开源基础设施和认真用 AI 写代码的工程师。</li>
+<li><strong>差异点 / 人设钩子：</strong> 他不只说「这个模型好」，而是报模型名、报自己做了 Redis 哪类活、再丢 YouRec 的 TestFlight。评价论文时先承认「不是坏科学」，再指出第一组测试太直白。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> Bio 很克制，时间线里会有 NVIDIA / 公开事件表态。那些帖能拿到赞，书签通常上不去。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现场模型 + 可试用产物</td>
+<td>中</td>
+<td><a href="https://x.com/antirez/status/2122982023480414282">GPT 6.2 Astra 做 Redis 功能和 YouRec</a></td>
+<td>111,811 曝 / 1,583 赞 / 92 回复 / 411 藏，BIR≈0.368%，B/L≈0.26；TestFlight：<a href="https://testflight.apple.com/join/N4GQqS69">join/N4GQqS69</a></td>
+</tr>
+<tr>
+<td>论文 / 机制长评</td>
+<td>中，书签率更高</td>
+<td><a href="https://x.com/antirez/status/2117988411642671563">MIT 论文不是坏科学，但第一组测试太直白</a></td>
+<td>65,847 曝 / 679 赞 / 24 回复 / 422 藏，BIR≈0.641%，B/L≈0.62</td>
+</tr>
+<tr>
+<td>概念纠正</td>
+<td>中</td>
+<td><a href="https://x.com/antirez/status/2117972868952989767">LLM hidden state 不是完整表征，它不是 encoder</a></td>
+<td>70,627 曝 / 583 赞 / 43 回复 / 256 藏，BIR≈0.362%</td>
+</tr>
+<tr>
+<td>开源资助现场数字</td>
+<td>低</td>
+<td><a href="https://x.com/antirez/status/2128775375472001063">退出 GitHub Sponsors，月均约 50 美元</a></td>
+<td>48,717 曝 / 514 赞 / 30 回复 / 33 藏，BIR≈0.068%</td>
+</tr>
+<tr>
+<td>立场金句</td>
+<td>中</td>
+<td><a href="https://x.com/antirez/status/2126977708143833270">有人还不接受 AI 会留下来</a></td>
+<td>87,790 曝 / 2,052 赞 / 103 回复 / 235 藏，BIR≈0.268%，B/L≈0.11</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高互动帖（便于临摹）</h2>
+<p>从近采窗口主帖中按<strong>阅读量（曝光）</strong>取 Top5。收藏和赞都无法单独代表「可学」。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/antirez/status/2122982023480414282">用 GPT 6.2 Astra 做了 Redis 功能和大部分 YouRec</a>（2026-11-18 17:15）</td>
+<td>111,811</td>
+<td>1,583</td>
+<td>92</td>
+<td>可学现场：模型全名、用在两件具体工作上（Redis 功能、YouRec），判断收在「系统编程和复杂数据结构」，并给出 <a href="https://testflight.apple.com/join/N4GQqS69">TestFlight</a>。正文以「continue」截断，入口帖应把结论和链接放在第一屏。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/antirez/status/2126977708143833270">有人还不接受 AI 会留下来</a>（2026-11-29 17:52）</td>
+<td>87,790</td>
+<td>2,052</td>
+<td>103</td>
+<td>赞数冠军，B/L 只有 0.11。类比「难道明天就没有计算机了」很利落，但是立场帖。可看，不作为发车模板。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/antirez/status/2117972868952989767">JEPA vs LLM：hidden state 只服务于下一个 token，它不是 encoder</a>（2026-11-04 21:30）</td>
+<td>70,627</td>
+<td>583</td>
+<td>43</td>
+<td>可学纠正句：先框讨论场景（platonic representation），再给一句能被同事转述的限制。「Write the line before you write the article」在短帖里同样成立。256 藏说明纠正比立场更值得存。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/antirez/status/2117988411642671563">MIT 论文值得探索，但第一组游戏识别测试看起来太直白</a>（2026-11-04 22:32）</td>
+<td>65,847</td>
+<td>679</td>
+<td>24</td>
+<td>近窗主帖里 BIR 最高之一（≈0.641%）。结构是：先肯定，再指出哪一组测试弱，并预告 1/N。读者存的是「怎么读这篇论文」，不是「他站哪边」。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/antirez/status/2124799577702146216">OpenAI 的 log-perplexity 图，谁有站得住的假说</a>（2026-11-23 17:37）</td>
+<td>61,508</td>
+<td>490</td>
+<td>47</td>
+<td>提问，但先交出自己的旧心智模型（预训练已难喂饱大模型，进展多来自 RL 和后训练）。所以这不是空问，而是「我现有的解释是这个，你的是什么」。181 藏，BIR≈0.294%，明显高于纯求证问句。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-11-30 01:00 至 12-07 09:30，Asia/Shanghai）：主帖持续，并有大量技术回复。是高产讨论号，不是靠模板短句刷回复。</li>
+<li>白天欧洲时间发主帖较多。产能来自自己的实验、读论文和推理软件，不是栏目日历。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<p>逐条写「是否在用 + 证据」：</p>
+<ol>
+<li>互关 / 粉关比：粉关比约 105.2:1，关注 809，对 8.5 万粉的老号健康。近窗没有互关话术。</li>
+<li>回复工时（串门）：他回自己的技术讨论，是在把主帖补完，不是去别人底下混脸熟。</li>
+<li>钩子话术：有效的是模型名 + 自己的仓库/TestFlight，以及「先肯定再限制」。失效的是公共事件表态和纯立场金句。</li>
+<li>平台激励：有蓝标。没有把 Sponsors 当内容主线；相反，他公开退出并报出月均约 50 美元。</li>
+<li>擦边 / 猎奇流量：近窗没有。公共事件帖会分流时间线。</li>
+<li>跨平台导流：YouRec 导到 TestFlight，个人站点在 invece.org。发车帖如果把「continue」改成第一屏结论，导流会更稳。</li>
+<li>其他：可复现实验和开源身份是权威资产。书签跟着「可核对的限制」和「可打开的东西」走。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>现场产物</th>
+<th>论文限制条件</th>
+<th>资助数字 / 立场</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/antirez/status/2122982023480414282">Astra + YouRec</a></td>
+<td><a href="https://x.com/antirez/status/2117988411642671563">MIT 论文长评</a></td>
+<td><a href="https://x.com/antirez/status/2128775375472001063">退出 Sponsors</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>模型 + 两件工作 + TestFlight</td>
+<td>先肯定，再指出弱测试</td>
+<td>诚实数字，问句停在「别的开发者怎么办」</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>111,811 曝 / 411 藏</td>
+<td>65,847 曝 / 422 藏，BIR≈0.641%</td>
+<td>48,717 曝 / 33 藏，BIR≈0.068%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>最高曝光不一定最高书签率。论文限制条件和概念纠正更像参考资料；Sponsors 帖数字可学，但没有给出替代路径，所以赞多存少。立场金句（2,052 赞）更是虚荣赞倾向。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>评价模型时写清：哪一版、用在哪两件自己的工作、别人怎么打开。</strong> → 迁到 AI入企：不要只说「我们用了大模型」，改成「用哪一版处理了检验报告和哪个接口，测试入口在这」。</li>
+<li><strong>先承认对方做得对，再指出哪一组证据弱。</strong> → 迁到 LIS / 输血：评审供应商方案时，先肯定已覆盖的流程，再指出验收样本里缺哪一类。</li>
+<li><strong>提问前先交出自己的当前解释。</strong> → 迁到微李玩AI：征集用法时先写「我目前的做法是 A，卡在 B」，读者才知道怎么补，而不是空问「大家怎么看」。</li>
+<li><strong>公开数字要连带可抄的下一步。</strong> → 他报出 Sponsors 月均约 50 美元，这很诚实；若补「我改用某某方式、建议中小项目怎么做」，收藏才会跟上。迁到内容品牌：报营收或成本时，给一条别人能用的结构。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：近窗未见擦边。公共事件和政治表态不要迁到「微李玩AI」。</li>
+<li>信任与品牌损耗：不要把「月均 50 美元」从语境里抽出来当段子；那是他退出资助计划的现场数字，不是嘲讽开源。</li>
+<li>与我们定位冲突点：学现场产物和限制条件，不学站队金句，也不把 8.5 万粉的绝对曝光当成小号目标。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条「用哪一版模型、做了哪两件院内或工具活、测试入口在哪」的短复盘。</li>
+<li>写一条方案点评：先肯定已覆盖的部分，再指出哪一类样本或日志还没被验证。</li>
+<li>若要报成本或资助数字，附一条别人能抄的替代做法，不要只把问号抛给读者。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：<code>from:antirez -is:retweet -is:reply</code>，start_time=2026-09-01T00:00:00Z，sort_order=recency，翻页 2 次；近 7 天另查 <code>from:antirez -is:retweet</code>。关键帖用 get_posts_by_ids 复核（含 TestFlight 链接）。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-07 09:30 Asia/Shanghai。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
