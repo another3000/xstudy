@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@nutlope（Hassan · Together AI 开发者体验 / 开源 AI 小应用）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-d.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 用户抱怨原话开场的开源发布</span>
+    <h1>@nutlope（Hassan · Together AI 开发者体验 / 开源 AI 小应用）拆解</h1>
+<blockquote>
+<p>采集：2026-12-08 09:07 Asia/Shanghai｜指标来自 X 公开读取现场拉取，Top5 经 get_posts_by_ids 复核｜判定：<strong>可学</strong>（一句人话钩子 + 可玩的开源产物；预告—发布—复盘三段）｜映射：微李玩AI / 小程序与偶发定制 / AI入企</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/nutlope">https://x.com/nutlope</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-08 09:07 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Hassan / @nutlope</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2015-05-11（约 11.6 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>106,136 / 1,044 / 14,222</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>762 / 1,096</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 101.7:1。Bio：Director of Developer Experience @togethercompute，Building open source AI apps。地点 New York，站点 nutlope.com。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>低频发布型开源作者：采样窗口（10-21 至 12-04）只有 18 条主帖，近 7 天 2 条主帖、18 条回复。但每条发布都是一个能直接玩的开源小应用。曝光最高的是一句大白话「I'm never reading IKEA instructions again」965,194 曝 / 7,396 藏（BIR≈0.766%）；书签率更高的是正式产品帖 Bygga 310,907 曝 / 3,057 藏（BIR≈0.983%）、Hallmark v2 168,990 曝 / 3,385 藏（BIR≈2.003%），以及开源内部 agent 评测框架 Hurdle 68,705 曝 / 1,571 藏（BIR≈2.287%）。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> Together AI 开发者体验负责人，做开源 AI 应用。</li>
+<li><strong>时间线实际：</strong> 围绕几个开源项目的发布节奏：IKEA 组装助手（预告 → Bygga 正式发布）、Hallmark 设计 skill v2（提前 24 小时预告 → 发布）、Fontzz 36 款开源字体（预告「周一开源」→ 发布）、Hurdle agent 评测框架（预告 → 长文 → 开源）。中间夹照片转纸模、家装 3D 等好玩的小 demo。</li>
+<li><strong>目标受众：</strong> 开发者、AI 应用构建者、设计师。</li>
+<li><strong>差异点 / 人设钩子：</strong> 「As usual, it'll be 100% free and open source」反复出现，免费开源是他的信任资产。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> 基本一致。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可玩的开源小应用发布</td>
+<td>主力</td>
+<td><a href="https://x.com/nutlope/status/2113715630386077804">I'm never reading IKEA instructions again</a></td>
+<td>965,194 曝 / 11,006 赞 / 188 回复 / 7,396 藏，BIR≈0.766%；23 秒视频</td>
+</tr>
+<tr>
+<td>正式命名发布</td>
+<td>主力</td>
+<td><a href="https://x.com/nutlope/status/2115159545307619695">Introducing Bygga! ……100% free &amp; open source</a></td>
+<td>310,907 曝 / 3,529 赞 / 156 回复 / 3,057 藏，BIR≈0.983%</td>
+</tr>
+<tr>
+<td>开发者工具 / skill</td>
+<td>中</td>
+<td><a href="https://x.com/nutlope/status/2113316017510191578">Hallmark v2! The design skill to give your agents taste</a></td>
+<td>168,990 曝 / 2,064 赞 / 102 回复 / 3,385 藏，BIR≈2.003%，B/L≈1.64</td>
+</tr>
+<tr>
+<td>评测框架 / 长文</td>
+<td>中</td>
+<td><a href="https://x.com/nutlope/status/2127487956827131922">We just open sourced our internal agent eval framework!</a>（X Article：Introducing Hurdle）</td>
+<td>68,705 曝 / 908 赞 / 135 回复 / 1,571 藏，BIR≈2.287%，B/L≈1.73</td>
+</tr>
+<tr>
+<td>工作流清单</td>
+<td>低</td>
+<td><a href="https://x.com/nutlope/status/2114445139800461618">How I build apps these days: 1. Record a 1-5 minute prompt…</a></td>
+<td>62,386 曝 / 887 赞 / 110 回复 / 1,426 藏，BIR≈2.286%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖（便于临摹）</h2>
+<p>从采样窗口主帖（不含回复、转推）按<strong>阅读量（曝光）</strong>取 Top5。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/nutlope/status/2113715630386077804">I'm never reading IKEA instructions again</a>（2026-10-24 03:34）</td>
+<td>965,194</td>
+<td>11,006</td>
+<td>188</td>
+<td>一句普通人都会有的抱怨当钩子，23 秒视频演示。没写产品名。7,396 藏。可学：用用户的痛点原话开场，不先报产品名。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/nutlope/status/2115159545307619695">Introducing Bygga! It walks you through assembling IKEA furniture step by step, with interactive 3D &amp; voice instructions. 100% free &amp; open source.</a>（2026-10-28 03:11）</td>
+<td>310,907</td>
+<td>3,529</td>
+<td>156</td>
+<td>四天后的正式发布：产品名 + 它怎么帮你 + 免费开源。3,057 藏。和上一条构成「情绪预告 → 正式发布」。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/nutlope/status/2113316017510191578">We rebuilt Hallmark from scratch. After 30k stars and 60k installs, we're introducing Hallmark v2!</a>（2026-10-23 01:06）</td>
+<td>168,990</td>
+<td>2,064</td>
+<td>102</td>
+<td>用已有成绩（30k stars、60k installs）做背书，再给一行安装命令 npx skills add nutlope/hallmark。3,385 藏，BIR≈2.003%。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/nutlope/status/2127808620859388061">Turn any photo into a paper model you can print &amp; fold!</a>（2026-12-02 00:54）</td>
+<td>160,463</td>
+<td>3,524</td>
+<td>127</td>
+<td>「Turn X into Y」句式 + 16 秒视频 + 可打印可折叠的实体结果。3,214 藏，BIR≈2.003%。可学：结果是实物，读者能想象自己做出来。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/nutlope/status/2127487956827131922">We just open sourced our internal agent eval framework!</a>（2026-12-01 03:40）</td>
+<td>68,705</td>
+<td>908</td>
+<td>135</td>
+<td>把内部工具开源，用途一句说清（提升 API 和文档对 agent 的友好度）。1,571 藏，BIR≈2.287%。前一条预告帖写了数字：任务成功率从 67% 提到 96%。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-12-01 09:00 至 12-08 09:07，Asia/Shanghai）：非转推 20 条，其中主帖/引用 2 条、回复 18 条。回复远多于主帖。</li>
+<li>采样窗口 10-21 至 12-04 共 18 条主帖，大约每周 2–3 条，围绕发布节点。</li>
+<li>发帖多在北京时间凌晨 00–05 点，对应纽约白天。</li>
+<li>产能来自做产品，不是日更。发布前预告、发布当天正式帖、之后补长文或复盘。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 101.7:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 近 7 天回复 18 条，发布间隙靠回复维持存在感。</li>
+<li><strong>钩子话术：</strong> 用户原话式抱怨（never reading IKEA instructions again）、「Turn X into Y」、「Introducing」。</li>
+<li><strong>平台激励：</strong> 有蓝标；Together 平台是底层能力背书。</li>
+<li><strong>擦边 / 猎奇：</strong> 无。</li>
+<li><strong>跨平台导流：</strong> 导到开源仓库和一行安装命令。</li>
+<li><strong>其他：</strong> 预告—发布—复盘三段节奏。IKEA 项目 10-24 情绪帖爆了之后，10-25 引用自己说「Well this blew up way more than I expected. Full launch on Monday.」，10-28 正式发布。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>情绪钩子预告</th>
+<th>正式发布</th>
+<th>模型对比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/nutlope/status/2113715630386077804">never reading IKEA instructions again</a></td>
+<td><a href="https://x.com/nutlope/status/2115159545307619695">Introducing Bygga</a></td>
+<td><a href="https://x.com/nutlope/status/2128552500907082052">Step 5 vs Opus 5.5 落地页</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>一句用户抱怨 + 演示视频</td>
+<td>产品名 + 功能 + 免费开源</td>
+<td>左右对比 + 成本数字</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>965,194 曝 / 7,396 藏，BIR≈0.766%</td>
+<td>310,907 曝 / 3,057 藏，BIR≈0.983%</td>
+<td>12,678 曝 / 57 藏，BIR≈0.450%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>情绪钩子拿到最大曝光，正式发布的书签率略高。模型对比帖写了「20 倍便宜、2.8 倍 token 效率」，但曝光和书签都低，说明<strong>有数字不等于有人存，数字要挂在一个读者想要的结果上</strong>。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>用用户的抱怨原话开场。</strong> → 迁到 LIS：「再也不想一条条核对危急值了」——先说科室的痛点，再放演示。</li>
+<li><strong>预告—发布—复盘三段。</strong> → 迁到小程序 / 定制开发：测试版前一天发预告，发布日给入口，之后补一篇「上线后数据」。</li>
+<li><strong>「Turn X into Y」+ 实体结果。</strong> → 迁到微李玩AI：「把一份检验报告变成一段 60 秒科普视频」，结果要能看见。</li>
+<li><strong>用已有成绩背书再发新版。</strong> → 迁到 AI入企：「已服务 X 家医院」这类可核对数字放在新功能发布前面（数字必须真实）。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：无。</li>
+<li>信任与品牌损耗：他的产品多是趣味 demo（纸模、IKEA），医疗场景不能只做好玩，要落到准确和合规。</li>
+<li>与我们定位冲突点：他背靠 Together 平台和开发者受众，绝对曝光不可比；学节奏和句式，不学量级。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周为一个小工具或小程序写「用户抱怨原话」开头的预告帖，配 15–25 秒演示。</li>
+<li>发布日用「Introducing + 它怎么帮你 + 是否免费/开源」三句式。</li>
+<li>若做模型对比，把成本数字和「读者想要的结果」（例如报告解读是否准确）绑在一起写。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：<code>from:nutlope -is:retweet -is:reply</code>，start_time=2026-10-20T00:00:00Z，sort_order=recency（采样 18 条主帖）；近 7 天另查 <code>from:nutlope -is:retweet</code>，start_time=2026-12-01T01:00:00Z。Top5 用 get_posts_by_ids 复核。部分长帖正文在接口返回中被截断，引用只取可见部分。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-08 09:07 Asia/Shanghai。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@MengTo（Meng To · Design+Code / three.js 与 AI 设计技能）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-e.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · demo 后面紧跟开源配方</span>
+    <h1>@MengTo（Meng To · Design+Code / three.js 与 AI 设计技能）拆解</h1>
+<blockquote>
+<p>采集：2026-12-08 09:07 Asia/Shanghai｜指标来自 X 公开读取现场拉取，Top5 经 get_posts_by_ids 复核｜判定：<strong>可学</strong>（可玩 demo + 把用到的 skill 逐条开源；编号 skill 清单的书签率最高）｜映射：微李玩AI / 小程序与前端演示 / AI入企</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/MengTo">https://x.com/MengTo</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-08 09:07 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Meng To / @MengTo</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2007-05-06（约 19.6 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>194,105 / 478 / 30,118</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>1,663 / 3,949</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 406.1:1。Bio：Founder at @designcodeio，I teach designers code and developers design，附 three.js templates 链接。地点 Singapore。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>「做出来 + 开源配方」型设计师：每条 demo 都配一段可玩链接和用到的 skill 仓库。曝光最高的是无尽 three.js 摩托骑行 287,081 曝 / 4,935 藏（BIR≈1.719%），正文列了 3 个开源 skill；但书签率最高的是编号清单「Skills I use all the time to make insane demos」86,732 曝 / 3,857 藏（BIR≈4.447%，B/L≈2.16）和「My personal list of UI design skills」110,508 曝 / 4,287 藏（BIR≈3.879%，B/L≈2.32）。<strong>demo 带来看见，清单带来保存。</strong></p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 教设计师写代码、教开发者做设计。</li>
+<li><strong>时间线实际：</strong> 用 GPT-6.2 Astra、Opus 5.5、Claude Fable 5.2 等模型做 three.js 3D 场景和浏览器游戏：摩托骑行、赛博朋克驾驶、黑暗之魂风游戏、舒适村庄建造、把自己的公寓和桌面做成 3D。每条都写用了哪个模型、几天做完、哪些 skill 开源。另一类是 skill 清单推荐。</li>
+<li><strong>目标受众：</strong> 设计师、前端、想用 AI 做 3D 和交互 demo 的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 「Every car in this cyberpunk game is code. So is the whole city.」——强调全是代码生成，不是素材堆出来的。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> 一致，时间线就是教学的现场版。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>three.js 3D demo + 开源 skill</td>
+<td>主力</td>
+<td><a href="https://x.com/MengTo/status/2125995984400654658">endless three.js motorcycle ride with GPT-6.2 Astra</a></td>
+<td>287,081 曝 / 5,015 赞 / 149 回复 / 4,935 藏，BIR≈1.719%；40 秒视频</td>
+</tr>
+<tr>
+<td>浏览器游戏</td>
+<td>中</td>
+<td><a href="https://x.com/MengTo/status/2115756268925448353">D&amp;D with my kids with AI as the game master</a></td>
+<td>248,796 曝 / 3,031 赞 / 192 回复 / 1,720 藏，BIR≈0.691%</td>
+</tr>
+<tr>
+<td>skill 编号清单</td>
+<td>少而重</td>
+<td><a href="https://x.com/MengTo/status/2122984275566076395">My personal list of UI design skills that give your agent real taste</a></td>
+<td>110,508 曝 / 1,850 赞 / 69 回复 / 4,287 藏，BIR≈3.879%，B/L≈2.32</td>
+</tr>
+<tr>
+<td>个人空间 3D 化</td>
+<td>中</td>
+<td><a href="https://x.com/MengTo/status/2119746949121495303">I turned my apartment into a three.js scene</a></td>
+<td>172,718 曝 / 2,083 赞 / 1,641 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖（便于临摹）</h2>
+<p>从采样窗口主帖（不含回复、转推）按<strong>阅读量（曝光）</strong>取 Top5。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/MengTo/status/2125995984400654658">I built an endless three.js motorcycle ride with GPT-6.2 Astra. I used parallax and fisheye camera tricks to achieve this.</a>（2026-11-27 00:51）</td>
+<td>287,081</td>
+<td>5,015</td>
+<td>149</td>
+<td>我做了什么 + 用哪个模型 + 用了什么技法（视差、鱼眼）+ 可玩 URL + 3 个开源 skill 链接。4,935 藏。可学：demo 后面紧跟「配方」。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/MengTo/status/2115756268925448353">I've always wanted to play D&amp;D with my kids with AI as the game master. So I made one with Opus 5.5.</a>（2026-10-29 18:42）</td>
+<td>248,796</td>
+<td>3,031</td>
+<td>192</td>
+<td>个人愿望开头（和孩子玩龙与地下城）。曝光第二，1,720 藏，BIR≈0.691%，低于清单帖。故事感人，但没有可拿走的配方。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/MengTo/status/2125125308991090749">After working for 5 days with Astra 6.2, I've come to love this model the most.</a>（2026-11-24 15:12）</td>
+<td>200,911</td>
+<td>1,251</td>
+<td>71</td>
+<td>使用时长（5 天）+ 落地页链接 + 4 个开源 skill。1,605 藏，BIR≈0.799%。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/MengTo/status/2119746949121495303">I turned my apartment into a three.js scene with Opus 5.5 so I can record videos for my tutorials.</a>（2026-11-09 19:00）</td>
+<td>172,718</td>
+<td>2,083</td>
+<td>125</td>
+<td>把真实公寓做成可走进去的 3D 场景，理由是录教程。1,641 藏，BIR≈0.950%。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/MengTo/status/2116914312250040786">this is going to instantly avoid ai slops.</a>（2026-11-01 23:24）</td>
+<td>131,228</td>
+<td>1,220</td>
+<td>26</td>
+<td>引用帖 + 一句判断 + 链接。1,912 藏，BIR≈1.457%。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：曝光排第 9 的编号清单 <a href="https://x.com/MengTo/status/2122984275566076395">My personal list of UI design skills</a> 110,508 曝 / 4,287 藏（BIR≈3.879%），收藏绝对数接近曝光第一的摩托帖；<a href="https://x.com/MengTo/status/2121264403530293624">Skills I use all the time to make insane demos</a> 86,732 曝 / 3,857 藏（BIR≈4.447%）。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-12-01 09:00 至 12-08 09:07，Asia/Shanghai）：非转推 79 条，其中主帖/引用 10 条、回复 69 条。<strong>回复约占 87%，回复工时很重。</strong></li>
+<li>主帖大约每周 10 条，两三天一个 demo。</li>
+<li>产能来自持续做 demo 并沉淀 skill 仓库（github.com/MengTo/Skills）。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 406.1:1，非常健康。</li>
+<li><strong>回复工时（串门）：</strong> 近 7 天回复 69 条，是五人中回复占比最高的。</li>
+<li><strong>钩子话术：</strong> 「I built / I made」第一人称作品句 + 模型名 + 技法名。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇：</strong> 无。</li>
+<li><strong>跨平台导流：</strong> 可玩站点 threeui.com、GitHub skill 仓库、Design+Code 课程。</li>
+<li><strong>其他：</strong> 每个 demo 都把用到的 skill 开源，读者能复现，这是书签的理由。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>可玩 demo + 配方</th>
+<th>个人故事 demo</th>
+<th>编号 skill 清单</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/MengTo/status/2125995984400654658">摩托骑行</a></td>
+<td><a href="https://x.com/MengTo/status/2115756268925448353">和孩子玩 D&amp;D</a></td>
+<td><a href="https://x.com/MengTo/status/2122984275566076395">UI design skills 清单</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>作品 + 模型 + 技法 + URL + 开源 skill</td>
+<td>愿望 + 做出来了</td>
+<td>6 条编号，每条链接 + 一句用途</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>287,081 曝 / 4,935 藏，BIR≈1.719%</td>
+<td>248,796 曝 / 1,720 藏，BIR≈0.691%</td>
+<td>110,508 曝 / 4,287 藏，BIR≈3.879%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>清单的曝光只有 demo 的四成左右，收藏数却接近。<strong>可复现的配方比好看的成品更值得存。</strong> 今天的判断角度：做 demo 时把「怎么做」拆成可拿走的几条，比单纯展示成品更能沉淀。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>demo 后面紧跟配方。</strong> → 迁到微李玩AI：发一个 AI 科普视频成片时，正文列出用到的 3 个 skill / 提示词链接。</li>
+<li><strong>编号清单，每条「链接 + 一句用途」。</strong> → 迁到 AI入企：给客户一份「我们落地用的 5 个工具」，每条一句用途，方便转发和保存。</li>
+<li><strong>强调「全是代码 / 全是自己做的」。</strong> → 迁到小程序：说明哪些是自研、哪些是模板，建立可信度。</li>
+<li><strong>写清用了哪个模型、几天做完。</strong> → 迁到定制开发：报价和排期沟通时用「X 天做出可玩版本」做参照。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：无。</li>
+<li>信任与品牌损耗：3D 视觉 demo 好看，但医疗内容需要准确，不能为了视觉牺牲信息。</li>
+<li>与我们定位冲突点：近 7 天回复 69 条的串门强度不适合照搬；我们更需要把时间放在可复现的产物上。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周发一条微李玩AI 成片，正文附「用到的 3 个 skill / 提示词」链接。</li>
+<li>整理一份「AI 做检验科普视频的 5 个工具」编号清单，每条一句用途。</li>
+<li>记录这条清单的书签数，和同周的成片展示帖对比书签率。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：<code>from:MengTo -is:retweet -is:reply</code>，start_time=2026-10-20T00:00:00Z，sort_order=recency，翻页取全（采样 68 条主帖，2026-10-29 至 12-07）；近 7 天另查 <code>from:MengTo -is:retweet</code>，start_time=2026-12-01T01:00:00Z。Top5 用 get_posts_by_ids 复核。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-08 09:07 Asia/Shanghai。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

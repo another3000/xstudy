@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@yyyole（沐阳 · 华语 AI 工具搬运 / 副业变现）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-c.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper caution">
+    <span class="tag caution">慎学 · 感叹号猎奇换曝光不换收藏</span>
+    <h1>@yyyole（沐阳 · 华语 AI 工具搬运 / 副业变现）拆解</h1>
+<blockquote>
+<p>采集：2026-12-08 09:07 Asia/Shanghai｜指标来自 X 公开读取现场拉取，Top5 经 get_posts_by_ids 复核｜判定：<strong>慎学</strong>（感叹号猎奇钩子换曝光不换收藏；「信息差变现」「一定要走下面链接」话术勿搬。工具清单的「不需要……」排除式写法可单独借用）｜映射：反面对照 / 微李玩AI 工具推荐写法</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/yyyole">https://x.com/yyyole</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-08 09:07 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>沐阳 / @yyyole</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2017-12-10（约 9.0 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>38,707 / 1,398 / 8,750</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>1,784 / 352</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 27.7:1，五人中最低。Bio：「10年资深自媒体｜多平台｜AI变现玩家｜终身学习｜赚钱是第一要义｜效率控｜副业拉满」，留 DM/TG 合作。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>高频「发现好东西」搬运号：采样窗口（11-27 至 12-08）主帖 65 条，近 7 天 40 条主帖 + 37 条回复。曝光前两名都是悬念视频——「这也可以！AI游戏外挂？？」97,274 曝 / 33 藏（BIR≈0.034%）、「朋友发来一个视频，非说是实拍的！！」73,385 曝 / 25 藏（BIR≈0.034%）；被存下来的是把工具能力逐条列清的清单帖：EveryCityMap 64,766 曝 / 815 藏（BIR≈1.258%）、Tailcat 24,540 曝 / 279 藏（BIR≈1.137%）。<strong>同一个号里，钩子决定曝光，清单决定收藏。</strong></p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 资深自媒体、AI 变现玩家，赚钱是第一要义。</li>
+<li><strong>时间线实际：</strong> 每天多条「发现 / 挖到 / 又发现」式工具和项目推荐，配视频或截图，结尾常是「链接放下面了」「开源地址放下面了」。夹着副业变现帖（「正经的信息差变现」）、推广帖（OpenDesign Go 会员优惠）和猎奇悬念视频。</li>
+<li><strong>目标受众：</strong> 想找 AI 工具、想做副业的华语用户。</li>
+<li><strong>差异点 / 人设钩子：</strong> 开头几乎固定是感叹句：「超级实用！！」「离了大谱！」「万万没想到！！」。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> Bio 讲变现，时间线多数是工具推荐，变现帖是少数但口气最重。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具 / 项目清单推荐</td>
+<td>主力</td>
+<td><a href="https://x.com/yyyole/status/2129193180734353735">EveryCityMap 地图艺术网站</a></td>
+<td>64,766 曝 / 877 赞 / 17 回复 / 815 藏，BIR≈1.258%</td>
+</tr>
+<tr>
+<td>猎奇 / 悬念视频</td>
+<td>中，曝光高</td>
+<td><a href="https://x.com/yyyole/status/2127066168255242311">这也可以！AI游戏外挂？？</a></td>
+<td>97,274 曝 / 55 赞 / 26 回复 / 33 藏，BIR≈0.034%</td>
+</tr>
+<tr>
+<td>开源工具清单</td>
+<td>中</td>
+<td><a href="https://x.com/yyyole/status/2128329994753712410">Tailscale 开源 Tailcat 内网穿透</a></td>
+<td>24,540 曝 / 248 赞 / 6 回复 / 279 藏，BIR≈1.137%</td>
+</tr>
+<tr>
+<td>副业 / 信息差变现</td>
+<td>低</td>
+<td><a href="https://x.com/yyyole/status/2129197671776985512">离了大谱！正经的信息差变现！！</a></td>
+<td>23,663 曝 / 142 赞 / 4 回复 / 176 藏</td>
+</tr>
+<tr>
+<td>推广 / 优惠链接</td>
+<td>低</td>
+<td><a href="https://x.com/yyyole/status/2128092162902634862">MAGI-2 上线 OpenDesign Go，7 天免费无限用</a></td>
+<td>21,669 曝 / 43 赞 / 31 回复 / 44 藏；结尾「一定要走下面链接，才能解锁更多优惠福利」</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖（便于临摹）</h2>
+<p>从采样窗口主帖（不含回复、转推）按<strong>阅读量（曝光）</strong>取 Top5。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/yyyole/status/2127066168255242311">这也可以！AI游戏外挂？？ B站一个up主让AI去玩《跑跑卡丁车》的最难赛道</a>（2026-11-29 23:44）</td>
+<td>97,274</td>
+<td>55</td>
+<td>26</td>
+<td>86 秒视频 + 悬念开头。33 藏，BIR≈0.034%。慎学：猎奇换曝光，没人存。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/yyyole/status/2126827443789119941">朋友发来一个视频，非说是实拍的！！ 除了AI，真有人能做到？</a>（2026-11-29 07:55）</td>
+<td>73,385</td>
+<td>73</td>
+<td>74</td>
+<td>30 秒视频，回复 74 高于赞 73，是「回复型」争论帖。25 藏，BIR≈0.034%。慎学：真假争论引来回复，不引来收藏。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/yyyole/status/2129193180734353735">有意思！地图居然还能这么玩！！ 发现一个审美极高的地图网站 EveryCityMap</a>（2026-12-05 20:36）</td>
+<td>64,766</td>
+<td>877</td>
+<td>17</td>
+<td>开头仍是感叹句，但正文是清单：8 种视觉主题、可自定义的颜色线条、可调视角光照、最高 8000 像素导出、用途。815 藏。可借清单部分，不借感叹号。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/yyyole/status/2128688010086723828">谁做的啊！！！ 看一遍还没看懂……</a>（2026-12-04 11:09）</td>
+<td>48,497</td>
+<td>115</td>
+<td>38</td>
+<td>13 秒视频，纯悬念。23 藏，BIR≈0.047%。慎学。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/yyyole/status/2126686070112911444">又发现香港大学放出的好东西！！ 港大团队开源了一套 AI 量化交易系统……Vibe Trading</a>（2026-11-28 22:34）</td>
+<td>35,322</td>
+<td>415</td>
+<td>40</td>
+<td>开源项目 + 能做什么（自然语言提交易想法 → 取数、分析、写策略、回测）+ 延伸玩法。497 藏，BIR≈1.407%。清单可借；涉及交易收益的表述不要往医疗品牌搬。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（2026-12-01 09:00 至 12-08 09:07，Asia/Shanghai）：非转推 77 条，其中主帖/引用 40 条、回复 37 条。主帖按日：12-02 10、12-03 9、12-04 7、12-05 6、12-07 6。</li>
+<li>主帖 : 回复 ≈ 40 : 37，接近 1:1，回复串门占比高。</li>
+<li>时段分散，深夜 00–01 点（Asia/Shanghai）也有较多主帖。</li>
+<li>高频靠搬运和模板开头（「发现」「挖到」「又发现」），不是一手实测产能。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 27.7:1，关注 1,398，五人中最低。</li>
+<li><strong>回复工时（串门）：</strong> 近 7 天回复 37 条，串门明显。</li>
+<li><strong>钩子话术：</strong> 感叹号、悬念问句、「私藏！你只看一眼就会回来点收藏……」（30,116 曝 / 99 藏）。这类「求收藏」话术本身不是收藏来源，清单才是。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇：</strong> 悬念视频（实拍？外挂？）属于猎奇流量。</li>
+<li><strong>跨平台导流：</strong> 「链接放下面了」导到回复区或外部站点（如 jellykit.site）。</li>
+<li><strong>其他：</strong> 推广帖带优惠链接，「一定要走下面链接」是典型联盟导流口气。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>悬念猎奇</th>
+<th>工具清单</th>
+<th>收藏诱饵</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/yyyole/status/2127066168255242311">AI游戏外挂？？</a></td>
+<td><a href="https://x.com/yyyole/status/2129193180734353735">EveryCityMap</a></td>
+<td><a href="https://x.com/yyyole/status/2127819630039486565">私藏！你只看一眼就会回来点收藏</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>悬念开头 + 视频，正文无信息</td>
+<td>感叹开头 + 能力清单 + 用途 + 链接</td>
+<td>求收藏话术 + 外链</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>97,274 曝 / 33 藏，BIR≈0.034%</td>
+<td>64,766 曝 / 815 藏，BIR≈1.258%</td>
+<td>30,116 曝 / 99 藏，BIR≈0.329%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>曝光第一的帖子书签率只有清单帖的约 1/37。<strong>直接喊「点收藏」的帖子，书签率也不如老老实实列清单的帖子。</strong> 今天这条对照说明：收藏是内容给的，不是话术讨来的。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>借「不需要……」排除式清单。</strong> → 迁到 LIS / 小程序：介绍一个功能时列「不需要改接口、不需要换设备、不需要额外服务器」，Tailcat 帖用了五个「不需要」，降低读者的心理门槛。</li>
+<li><strong>借工具能力 + 用途两段式。</strong> → 迁到微李玩AI：先列工具能做什么，再列「可以用来做……」，读者自己对号入座。</li>
+<li><strong>不学感叹号堆叠开头。</strong> → 医疗和 B 端客户看到「离了大谱！！」会降低信任。</li>
+<li><strong>不学悬念猎奇。</strong> → 曝光好看，收藏几乎为零，对专业品牌是负资产。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：推广优惠链接、联盟导流口气可能被判营销。</li>
+<li>信任与品牌损耗：「信息差变现」「百单、千单在卖」是副业话术，和医院、企业客户的专业形象冲突。</li>
+<li>与我们定位冲突点：量化交易、预测市场类推荐涉及投资，不适合出现在 LIS / 医疗信息化品牌下。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条工具推荐，开头不用感叹号，直接写工具名 + 一句能做什么，正文用「不需要……」排除式清单列 3 条门槛。</li>
+<li>对照检查自己近期帖子：有没有「求收藏」「链接放下面」式话术，有就删。</li>
+<li>记录这条帖子的书签数，和上周同类帖对比，看清单写法是否提升书签率。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：<code>from:yyyole -is:retweet -is:reply</code>，start_time=2026-10-20T00:00:00Z，sort_order=recency，翻页取全（采样 65 条主帖，2026-11-27 至 12-08）；近 7 天另查 <code>from:yyyole -is:retweet</code>，start_time=2026-12-01T01:00:00Z。Top5 用 get_posts_by_ids 复核。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-08 09:07 Asia/Shanghai。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
