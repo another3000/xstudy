@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@Kevin_Indig（Kevin Indig · 海外 SEO / AI 搜索增长 / Growth Memo）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-e.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 新功能当天的「容易误读」清单</span>
+    <h1>@Kevin_Indig（Kevin Indig · 海外 SEO / AI 搜索增长 / Growth Memo）拆解</h1>
+<blockquote>
+<p>采集：2026-12-12 09:10 Asia/Shanghai｜指标来自 X 公开读取现场拉取，Top5 经 get_posts_by_ids 复核｜判定：<strong>可学</strong>（平台新功能当天给出「容易误读的点」清单；预告和截图作对照）｜映射：微李玩AI / LIS 科普 / AI入企</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/Kevin_Indig">https://x.com/Kevin_Indig</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-12 09:10 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Kevin_Indig / @Kevin_Indig</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2009-03-19（约 17.7 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>42,653 / 552 / 31,145</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>2,392 / 1,059</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 77.3:1，健康。Frankfurt, DE。Bio：Advisor · Growth Memo author。站点 growth-memo.com。出海 GTM / 增长方向的样本。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>搜索与 AI 搜索增长顾问，靠 newsletter Growth Memo 沉淀研究。近 16 天主帖只有 23 条，曝光整体不高，最高 23,296。最值得学的是 12-01 晚上围绕 Google Search Console 新增 AI 点击数据的一组帖：截图预告「GSC clicks are here」23,296 曝只有 17 藏（BIR≈0.073%）；9 分钟后的「10 things you might miss in the data」5,619 曝 / 75 藏（BIR≈1.335%）；再 6 分钟后的解读长帖 11,126 曝 / 64 藏（BIR≈0.575%）。他的价值在「新数据出来后，告诉你哪里容易读错」。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 顾问，Growth Memo 作者。</li>
+<li><strong>时间线实际：</strong> 采样窗口（11-26 至 12-12）主帖 23 条，集中在 Google AI Overviews / AI Mode、Search Console、AI 搜索引用研究、newsletter 动态。语气平实，常用编号列表。</li>
+<li><strong>目标受众：</strong> SEO / 增长从业者、内容团队、出海营销人员。</li>
+<li><strong>差异点 / 人设钩子：</strong> 自己追踪 2,500+ 域名的 Growth Intelligence Index，能给出一手数据；对新功能的反应速度快。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> 一致。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台新功能解读</td>
+<td>主力</td>
+<td><a href="https://x.com/Kevin_Indig/status/2127760907602206924">10 things you might miss in the data</a></td>
+<td>5,619 曝 / 52 赞 / 15 回复 / 75 藏，BIR≈1.335%，B/L≈1.44</td>
+</tr>
+<tr>
+<td>新功能消息 / 截图</td>
+<td>中</td>
+<td><a href="https://x.com/Kevin_Indig/status/2127758849176477843">GSC clicks are here</a></td>
+<td>23,296 曝 / 61 赞 / 20 回复 / 17 藏，BIR≈0.073%</td>
+</tr>
+<tr>
+<td>自有数据研究</td>
+<td>中</td>
+<td><a href="https://x.com/Kevin_Indig/status/2131038393052139723">Informational sites drop in Google's AI Overviews</a></td>
+<td>3,109 曝 / 32 赞 / 45 回复 / 14 藏，BIR≈0.450%；回复多于赞</td>
+</tr>
+<tr>
+<td>第三方研究转述</td>
+<td>低</td>
+<td><a href="https://x.com/Kevin_Indig/status/2125916500611698722">Your company page and your people show up differently in AI search</a></td>
+<td>2,170 曝 / 28 赞 / 47 回复 / 10 藏，BIR≈0.461%</td>
+</tr>
+<tr>
+<td>预告 / 推广</td>
+<td>低</td>
+<td><a href="https://x.com/Kevin_Indig/status/2127731112139198877">I've been gearing up for a huge launch tomorrow.</a></td>
+<td>3,687 曝 / 33 赞 / 12 回复 / 2 藏，BIR≈0.054%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖（便于临摹）</h2>
+<p>从采样窗口主帖（不含回复、转推）按<strong>阅读量（曝光）</strong>取 Top5。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/Kevin_Indig/status/2127758849176477843">GSC clicks are here</a>（2026-12-01 21:36）</td>
+<td>23,296</td>
+<td>61</td>
+<td>20</td>
+<td>四个词 + 截图。曝光窗口第一，17 藏，BIR≈0.073%。抢到了时效，但没有解释，读者看完就走。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/Kevin_Indig/status/2127762481174946138">Google has REALLY added AI clicks to Search Console. … Here's what's easy to miss about the announcement</a>（2026-12-01 21:51）</td>
+<td>11,126</td>
+<td>71</td>
+<td>20</td>
+<td>引用自己的截图帖，编号讲「容易忽略的点」：AI 点击原本就计入总数、展示份额只有 20 个百分点的区间等。64 藏。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/Kevin_Indig/status/2127760907602206924">10 things you might miss in the data</a>（2026-12-01 21:45）</td>
+<td>5,619</td>
+<td>52</td>
+<td>15</td>
+<td>「你可能会看错的 10 件事」：先纠正「这不是新增流量」，再区分 click 与 session。75 藏，BIR≈1.335%，窗口内书签率最高，收藏多于赞。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/Kevin_Indig/status/2130037523527139675">So, i've spent way too much time digging into the new ai clicks search console report.</a>（2026-12-08 04:31）</td>
+<td>4,338</td>
+<td>49</td>
+<td>31</td>
+<td>一周后的二次挖掘：三条发现（AI CTR 更高但不抵消总点击下降；移动端 CTR 是桌面 3.8 倍），导向 4,000 字 newsletter。37 藏。可学：同一事件做「当天解读 + 一周后数据复盘」。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/Kevin_Indig/status/2129466342503833856">🤔</a>（2026-12-06 14:41）</td>
+<td>4,184</td>
+<td>15</td>
+<td>6</td>
+<td>只有一个表情加引用。21 藏。信息量低，作为平帖参照。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（X 近 7 天计数）：非转推 42 条，其中主帖 7 条、回复 35 条。回复约占 83%。</li>
+<li>采样窗口主帖 23 条，12-01 一天 7 条，正好是 GSC 新功能当天。</li>
+<li>主帖 : 回复 ≈ 7 : 35，讨论多发生在回复区。</li>
+<li>发帖时段（Asia/Shanghai）多在傍晚到凌晨，与德国时区的白天对应。</li>
+<li>产能来自 newsletter 研究和数据追踪，属于低频高信息密度。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 77.3:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 近 7 天回复 35 条，多于主帖。</li>
+<li><strong>钩子话术：</strong> 「what's easy to miss」「things you might miss」——提示读者可能犯错，制造保存动机。</li>
+<li><strong>平台激励：</strong> 有蓝标；帖子导向 newsletter。</li>
+<li><strong>擦边 / 猎奇：</strong> 无。</li>
+<li><strong>跨平台导流：</strong> 二次复盘帖导向 Growth Memo 长文。</li>
+<li><strong>其他：</strong> 事件当天连发「截图 → 误读清单 → 解读」，之后一周再发数据复盘。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>误读清单</th>
+<th>截图消息</th>
+<th>预告</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/Kevin_Indig/status/2127760907602206924">10 things you might miss</a></td>
+<td><a href="https://x.com/Kevin_Indig/status/2127758849176477843">GSC clicks are here</a></td>
+<td><a href="https://x.com/Kevin_Indig/status/2127731112139198877">huge launch tomorrow</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>编号 10 条，每条纠正一个误读</td>
+<td>四个词 + 图</td>
+<td>一句话造势</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>5,619 曝 / 75 藏，BIR≈1.335%</td>
+<td>23,296 曝 / 17 藏，BIR≈0.073%</td>
+<td>3,687 曝 / 2 藏，BIR≈0.054%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>截图消息曝光是误读清单的约 4 倍，收藏不到四分之一。<strong>先发出消息的人拿到曝光，解释清楚误读的人拿到收藏</strong>。对增长顾问来说，收藏更接近「以后会被拿出来对照」的专业信任。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>新规/新功能出来当天，写「你可能会误读的 N 点」。</strong> → 迁到 LIS 科普：检验新标准或新指南发布当天，列「容易理解错的 5 点」，每点一句纠正。</li>
+<li><strong>同一事件做当天解读 + 一周后复盘。</strong> → 迁到 AI入企：客户上线 AI 工具当天讲怎么看报表，一周后用真实数据讲哪些指标变了。</li>
+<li><strong>先纠正口径，再讲数字。</strong> → 迁到输血信息化：讲统计指标前先说明「这个数不等于……」，避免误读。</li>
+<li><strong>把消息帖和解释帖连起来。</strong> → 迁到微李玩AI：发截图消息时，紧跟一条引用自己的解读帖。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：无明显风险。</li>
+<li>信任与品牌损耗：预告帖和纯表情帖信息量低，多了会显得空。</li>
+<li>与我们定位冲突点：他的受众是 SEO 从业者，曝光基数小；不要因为他的绝对数字低就否定方法，重点看书签率差异。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>下次遇到检验/医疗信息化相关新规或新版本发布，当天写一条「容易误读的 5 点」。</li>
+<li>对同一事件，一周后补一条数据复盘。</li>
+<li>发截图类消息时，同时准备一条解读帖引用它。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：<code>from:Kevin_Indig -is:retweet -is:reply</code>，start_time=2026-11-26T00:00:00Z，sort_order=recency，翻页取全（23 条主帖）。近 7 天计数来自 get_posts_counts_recent。Top5 用 get_posts_by_ids 复核。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-12 09:10 Asia/Shanghai。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
