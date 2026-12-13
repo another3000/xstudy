@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@shl（Sahil Lavingia · Gumroad 创始人 / 小而省 token 的 agent）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-c.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 发布帖写规模对照与设计取舍</span>
+    <h1>@shl（Sahil Lavingia · Gumroad 创始人 / 小而省 token 的 agent）拆解</h1>
+<blockquote>
+<p>采集：2026-12-13 09:10 Asia/Shanghai｜指标来自 X 公开读取现场拉取，Top5 经 get_posts_by_ids 复核｜判定：<strong>可学</strong>（发布帖用「规模对照 + 成本对照 + 设计取舍」拿到收藏；一句话段子只拿赞）｜映射：微李玩AI / LIS 科普 / AI入企</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/shl">https://x.com/shl</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-13 09:10 Asia/Shanghai</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Sahil Lavingia / @shl</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2008-09-18（约 18.2 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>395,044 / 797 / 41,901</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>1,433 / 5,426</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 495.7:1。Bio：@IRS. founder @Gumroad. formerly @Pinterest.。窗口内主帖很少，只有 10 条，且有多条 IRS 相关玩笑。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>低频、大体量的创始人号。窗口内真正被收藏的是一条发布帖：「Introducing mote, a tiny token-frugal agent that's 2,300 lines of Python」78,721 曝 / 1,052 藏，BIR≈1.336%，收藏数超过点赞数。曝光第二的「Entrepreneur is French for unemployed」66,823 曝 / 1,618 赞，却只有 140 藏。同一个人、相近曝光，一条被存，一条被笑。差别在于前者给了可以核对的对照数字和设计取舍。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> Gumroad 创始人，现与 IRS 相关，前 Pinterest。</li>
+<li><strong>时间线实际：</strong> 采样窗口主帖 10 条：mote 发布及一条引用跟进；创业玩笑；「Make all the apps on your home screen」；多条 IRS 玩笑；「Prompt designer is the new product designer」；读书会招募。</li>
+<li><strong>目标受众：</strong> 独立开发者、创业者、关注 AI agent 工程取舍的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 创始人身份带来基础曝光；发布帖用工程细节说话，而不是只喊口号。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> 无明显错位。窗口内 IRS 玩笑占比不低，但这些帖子收藏很少。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产品 / agent 发布</td>
+<td>少而重</td>
+<td><a href="https://x.com/shl/status/2131033649772425513">Introducing mote</a></td>
+<td>78,721 曝 / 806 赞 / 139 回复 / 1,052 藏，BIR≈1.336%，B/L≈1.31</td>
+</tr>
+<tr>
+<td>发布后的数字跟进</td>
+<td>少</td>
+<td><a href="https://x.com/shl/status/2131345507838497133">$7,826 in ARR per line of code</a></td>
+<td>19,239 曝 / 228 赞 / 46 回复 / 141 藏，BIR≈0.733%</td>
+</tr>
+<tr>
+<td>一句话段子</td>
+<td>中</td>
+<td><a href="https://x.com/shl/status/2126636664319861231">Entrepreneur is French for unemployed</a></td>
+<td>66,823 曝 / 1,618 赞 / 121 回复 / 140 藏，BIR≈0.210%</td>
+</tr>
+<tr>
+<td>IRS 玩笑</td>
+<td>中</td>
+<td><a href="https://x.com/shl/status/2126793974610313541">GTA VI is missing an IRS app</a></td>
+<td>25,966 曝 / 205 赞 / 12 回复 / 4 藏，BIR≈0.015%</td>
+</tr>
+<tr>
+<td>观点短句</td>
+<td>少</td>
+<td><a href="https://x.com/shl/status/2130720072796930428">Prompt designer is the new product designer</a></td>
+<td>15,542 曝 / 280 赞 / 69 回复 / 25 藏，BIR≈0.161%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖（便于临摹）</h2>
+<p>从采样窗口主帖（不含回复、转推）按<strong>阅读量（曝光）</strong>取 Top5。窗口主帖只有 10 条，样本小，结论看比例，不看绝对量。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/shl/status/2131033649772425513">Introducing mote, a tiny token-frugal agent that's 2,300 lines of Python.</a>（2026-12-10 22:29）</td>
+<td>78,721</td>
+<td>806</td>
+<td>139</td>
+<td>规模锚点：「Mote runs Gumroad」，并对照「Gumroad launched as 2,700 hand-written lines of Python」。然后逐条给对照：17 个文件、只用标准库、零依赖；同一个问题 Hermes 花 36,794 tokens，mote 花 3,791；技能用 grep 查找，固定成本不随 700 个技能增长；只内置 4 个工具；技能和记忆是 Markdown，每次学习是一个可回滚的 git commit。1,052 藏。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/shl/status/2126636664319861231">Entrepreneur is French for unemployed</a>（2026-11-28 19:17）</td>
+<td>66,823</td>
+<td>1,618</td>
+<td>121</td>
+<td>一句话段子，赞最高，140 藏，BIR≈0.210%。好笑，但不值得存。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/shl/status/2126686044133417192">Make all the apps on your home screen</a>（2026-11-28 22:33）</td>
+<td>47,262</td>
+<td>444</td>
+<td>85</td>
+<td>短句号召，62 藏，BIR≈0.131%。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/shl/status/2126793974610313541">GTA VI is missing an IRS app</a>（2026-11-29 05:42）</td>
+<td>25,966</td>
+<td>205</td>
+<td>12</td>
+<td>玩笑，4 藏，BIR≈0.015%。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/shl/status/2131091154892394929">every day, I pinch myself that I get to work at the IRS</a>（2026-12-11 02:18）</td>
+<td>20,765</td>
+<td>238</td>
+<td>17</td>
+<td>玩笑，5 藏，BIR≈0.024%。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-06 09:00 至采集时，非转推）：25 条，其中主帖 6 条、回复 19 条。</li>
+<li>采样窗口主帖 10 条，集中在 11-28、11-29 和 12-09 至 12-13。</li>
+<li>主帖 : 回复 ≈ 6 : 19。</li>
+<li>发帖时间按 Asia/Shanghai 多在凌晨和晚间，对应美国白天。</li>
+<li>低频，靠单条质量和创始人身份，不靠产能。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 495.7:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 近 7 天回复 19 条，不多。</li>
+<li><strong>钩子话术：</strong> 发布帖标题直接给规模数字「2,300 lines of Python」，并用括号补一个参照物。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 无。</li>
+<li><strong>跨平台导流：</strong> 发布帖末尾链接到项目。</li>
+<li><strong>其他：</strong> 发布后第二天引用自己的发布帖，发「$7,826 in ARR per line of code」，19,239 曝 / 141 藏，BIR≈0.733%，高于窗口平均。用一个新的单位成本数字延续发布话题。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>发布帖</th>
+<th>段子</th>
+<th>玩笑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/shl/status/2131033649772425513">Introducing mote</a></td>
+<td><a href="https://x.com/shl/status/2126636664319861231">Entrepreneur is French for unemployed</a></td>
+<td><a href="https://x.com/shl/status/2131091154892394929">every day, I pinch myself that I get to work at the IRS</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>规模 + 参照物 + 多条可核对对照 + 设计取舍</td>
+<td>一句话</td>
+<td>一句话</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>78,721 曝 / 806 赞 / 1,052 藏</td>
+<td>66,823 曝 / 1,618 赞 / 140 藏</td>
+<td>20,765 曝 / 238 赞 / 5 藏</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>段子的赞是发布帖的两倍，收藏却只有发布帖的约七分之一。今天的判断：<strong>赞衡量「认同或好笑」，收藏衡量「以后还要用」。发布一个系统时，把「为什么这样设计」写成可核对的对照，收藏会明显高过情绪帖</strong>。对做企业软件的人来说，这正是客户评估方案时想看的东西。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>发布帖给参照物。</strong> → 迁到 LIS：发布新版本时写「旧流程几步、新流程几步」，让读者有比较基准。</li>
+<li><strong>成本对照写具体任务。</strong> → 迁到 AI入企：不要只说「更省」，写「同一份检验报告解读，方案 A 用多少 token / 多少秒，方案 B 用多少」。</li>
+<li><strong>写清没做什么。</strong> → 迁到定制开发：mote 写明没有子 agent、没有常驻调度、没有浏览器工具。我们介绍系统时也写清边界，客户更放心。</li>
+<li><strong>发布后用一个新数字跟进。</strong> → 迁到微李玩AI：产品或文章发布后一天，补一条「每……多少」的单位数字。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：无明显风险。</li>
+<li>信任与品牌损耗：玩笑帖多但收藏低，过多会稀释专业形象。</li>
+<li>与我们定位冲突点：一句话段子可以偶尔用，但不能当增长主线。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条「发布 / 更新」帖，固定包含：规模、一个参照物、三条可核对对照、两条「没做什么」。</li>
+<li>次日补一条单位成本数字的跟进帖。</li>
+<li>对比这两条和一条轻松帖的收藏与点赞比例。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：用户时间线，start_time=2026-11-27T00:00:00Z，排除转推和回复，主帖 10 条。Top5 用 get_posts_by_ids 复核。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-13 Asia/Shanghai。</li>
+<li>整体书签率 = 采样窗口主帖收藏合计 1,441 / 曝光合计 306,561 ≈ 0.470%。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
