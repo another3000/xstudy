@@ -107,20 +107,22 @@
 
 > **节奏：** 每周只抽 **1 篇目录文** → 产出 **1 张机制卡** → **1 条实验帖**（人审后发）。不新开 40 篇案卷。
 
-**本周已抽读：** Kin [一个月系列目录](https://x.com/KinGao476942/status/2110689770892648953) 第 **7** 篇 — [《马斯克的“大一统AI会员”来了！新手小白和老用户该怎么选？一站式搞定 Grok Bot、X 会员、Cursor 会员！》](https://x.com/KinGao476942/status/2109824830698848561)（2026-12-07 live：589 书签 / 212391 曝光 / 346 赞）。判定：**可学**。
+**本周已抽读（2026-12-14）：** Kin [一个月系列目录](https://x.com/KinGao476942/status/2110689770892648953) 第 **8** 篇 — [《如何把 Grok bot 军团连接到你的飞书？保姆级新手教程》](https://x.com/KinGao476942/status/2110325058585698654)（2026-12-14 live：216 书签 / 41918 曝光 / 119 赞）。判定：**可学**。
 
 | 产出 | 内容 |
 | --- | --- |
-| 机制 id | `kin-tier-choice`（角色分档选型） |
-| 机制全文 | [2610top40 MECHANISMS.md](../2610top40/MECHANISMS.md#kin-tier-choice｜角色分档选型（先最低可用档，对照后再升级）) |
+| 机制 id | `kin-feishu-dispatch`（群里一句话派活） |
+| 机制全文 | [2610top40 MECHANISMS.md](../2610top40/MECHANISMS.md) 中 `kin-feishu-dispatch` 一节 |
 | 本周学习面板 | [2610top40 WEEKLY.md](../2610top40/WEEKLY.md) |
-| 实验帖 | 标题意向「先别冲最高档，按角色对照再决定」——**人审后发**（不附支付步骤、不把文中价格当当前报价） |
+| 实验帖 | 标题意向「派活别只喊一个人：一句话点名角色，目标另说一句」——**人审后发**（不附接入提示词与步骤） |
 
 | 步骤 | 动作 |
 | --- | --- |
-| 1 | 精读目录第 7 篇：学「角色分档选型」+ 先最低可用档再升级 + 写清切换可选与不再包含的权益，不转载 VPN、账单地址或具体扣款步骤 |
-| 2 | 机制卡已入库：`kin-tier-choice`（勿重复已有 `kin-human-gate` / `kin-reader-subject` / `kin-tutorial-funnel` / `kin-proof-loop` / `kin-steward-loop` / `kin-antibans-lure` / `kin-habit-entry`） |
-| 3 | 实验帖草稿：① 钩子是对照表与决策树，不是合并口号 ② 对照院内 LIS/输血/AI 试点分档 ③ 红线：官方定价与企业采购，不写代付或改账单地址 → **人审后**发 |
+| 1 | 精读目录第 8 篇：学「一句话 @ 齐相关角色 + 目标单独说清」和「抓取 → 归类 → 工单摘要回群」接力，不转载完整接入提示词 |
+| 2 | 机制卡已入库：`kin-feishu-dispatch`（与 `kin-habit-entry` 互补：那张管接到哪里，这张管接进去后怎么派活） |
+| 3 | 实验帖草稿 + 内部派活小实验 → **人审后**发；周末回写来回确认次数 |
+
+**下一周（2026-12-21）提示：** Kin 目录帖目前只列到第 8 篇，Kin 系列已读完；下一篇改从蓝哥 9×24 合集或 Sawyer 20 课取 1 小节，或先复查 Kin 目录是否新增篇目。
 
 **对照专题：** [2610top40 本周必抄](https://another3000.github.io/xstudy/specials/2610top40/index.html#learning-h) · [#7 Kin 案卷](https://another3000.github.io/xstudy/specials/2610top40/07-KinGao476942.html)。
 
