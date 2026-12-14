@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@Voxyz_ai（Vox · 可直接粘贴的 Claude Code / Codex 提示词与规则）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-d.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 热点改写成可粘贴检查提示词 + 写清只读边界</span>
+    <h1>@Voxyz_ai（Vox · 可直接粘贴的 Claude Code / Codex 提示词与规则）拆解</h1>
+<blockquote>
+<p>采集：2026-12-14 09:15 Asia/Shanghai｜指标来自 X 公开读取现场拉取，Top5 于 09:23 经 get_posts_by_ids 复核｜判定：<strong>可学</strong>（帖子正文就是交付物：一段可复制、可执行、带边界的提示词；热点新闻被改写成「贴进你的项目里做一次检查」；短链引流帖也能拿到高收藏，但广告帖几乎没人存）｜映射：AI入企 / LIS / 微李玩AI / 定制开发</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/Voxyz_ai">https://x.com/Voxyz_ai</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-14 09:15 Asia/Shanghai（Top5 复核 09:23）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Vox / @Voxyz_ai</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2025-11-27（约 1.0 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>34,368 / 249 / 5,425</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>714 / 475</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 138.0:1，很健康。所在地 London。Bio：Obsessed with getting Claude Code and Codex to do real work. Prompts, CLAUDE.md rules and checks to paste into your project. 链接指向 copybook.page：可复制粘贴的免费提示词和技能库，页面写有「Free 141 tips」，Pro 起价 $15。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>开号一年、约 3.4 万粉的 AI 编程提示词号，只关注 249 人。窗口曝光第一的帖子，把一条「8 家公司联合发布后量子加密声明」改写成「你的代码库也是互联网的一部分，把这段贴进 Claude Code」，附一整段只读审计提示词，400,374 曝 / 3,957 藏（BIR≈0.988%）。收藏最高的是一条几乎只有一句「fu*ck prompt engineering」加站点链接和「save rn」的短帖，302,139 曝 / 6,460 藏（BIR≈2.138%）。这个号的核心是：读者看完就能复制一段东西去用，所以收藏密度整体很高，窗口主帖书签率约 1.353%。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 专注让 Claude Code 和 Codex 干实事，提供可粘贴进项目的提示词、CLAUDE.md 规则和检查。</li>
+<li><strong>时间线实际：</strong> 采样窗口主帖 99 条，基本都兑现了 Bio。典型结构是「一个具体痛点 + 一句 Paste this / Add this to AGENTS.md + 完整提示词或规则」。常跟进官方新发布：OpenAI 的 GPT-6.3 Astra 指南、Anthropic 的规则指南。也有少量产品推广和广告帖。</li>
+<li><strong>目标受众：</strong> 用 AI 编程工具的开发者和 vibe coder，英文为主。</li>
+<li><strong>差异点 / 人设钩子：</strong> 不只给观点，直接给能粘贴的文本；长提示词里会写清只读、先展示、不要改动等边界，甚至提醒粘贴前先提交、切新分支。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> 基本一致。例外是带 #ad 的推广帖。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>热点新闻改写成可粘贴检查</td>
+<td>中</td>
+<td><a href="https://x.com/Voxyz_ai/status/2128375843487408461">后量子加密联合声明 → 只读审计提示词</a></td>
+<td>400,374 曝 / 3,113 赞 / 61 回复 / 3,957 藏，BIR≈0.988%</td>
+</tr>
+<tr>
+<td>官方指南拆成规则</td>
+<td>主力</td>
+<td><a href="https://x.com/Voxyz_ai/status/2131539538401255699">3 rules from OpenAI's own Codex system prompt</a></td>
+<td>77,457 曝 / 799 赞 / 28 回复 / 1,350 藏，BIR≈1.743%</td>
+</tr>
+<tr>
+<td>痛点 + 完整长提示词</td>
+<td>主力</td>
+<td><a href="https://x.com/Voxyz_ai/status/2131373441362067825">规则写成文字会被跳过，写成 lint/CI 每次都会拦住</a></td>
+<td>21,460 曝 / 262 赞 / 57 回复 / 425 藏，BIR≈1.981%</td>
+</tr>
+<tr>
+<td>订阅权益清单</td>
+<td>少</td>
+<td><a href="https://x.com/Voxyz_ai/status/2127432479715758283">If you pay for Google AI Pro…</a></td>
+<td>271,841 曝 / 2,071 赞 / 81 回复 / 4,188 藏，BIR≈1.541%</td>
+</tr>
+<tr>
+<td>站点引流短帖</td>
+<td>少而重</td>
+<td><a href="https://x.com/Voxyz_ai/status/2126663946086080914">fu*ck prompt engineering + 链接 + save rn</a></td>
+<td>302,139 曝 / 2,497 赞 / 36 回复 / 6,460 藏，BIR≈2.138%，窗口收藏第一</td>
+</tr>
+<tr>
+<td>广告 / 推广</td>
+<td>偶发</td>
+<td><a href="https://x.com/Voxyz_ai/status/2127915655487721840">WorkBuddy 会话日志复盘 #ad</a></td>
+<td>41,311 曝 / 16 赞 / 3 回复 / 6 藏，BIR≈0.015%</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖（便于临摹）</h2>
+<p>从采样窗口主帖（不含回复、转推、串内续帖）按<strong>阅读量（曝光）</strong>取 Top5，数字为 09:23 复核值。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/Voxyz_ai/status/2128375843487408461">8 companies that never agree on anything just told the whole internet to change its encryption.</a>（2026-12-03 14:28）</td>
+<td>400,374</td>
+<td>3,113</td>
+<td>61</td>
+<td>引用联合声明，第一句制造反差，第二句「Your codebase is part of the internet. Paste this into Claude Code:」，随后给出完整提示词：只读，列出项目里依赖 RSA、ECC、Diffie-Hellman 的位置，每处写文件行号、保护什么、后量子替代、现在换还是等库更新，长期秘密优先。3,957 藏。可学：把外部新闻变成读者在自己项目里能立刻做的一次检查。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/Voxyz_ai/status/2127025905776185705">Vibe coders, thank me later.</a>（2026-11-29 21:04）</td>
+<td>344,481</td>
+<td>1,561</td>
+<td>21</td>
+<td>一句话点名受众 + copybook.page 链接。4,010 藏，BIR≈1.164%，B/L≈2.57。可学程度中：短帖能把人带到资源页，但帖子本身没有交付内容，价值在链接背后的库。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/Voxyz_ai/status/2126663946086080914">fu*ck prompt engineering</a>（2026-11-28 21:06）</td>
+<td>302,139</td>
+<td>2,497</td>
+<td>36</td>
+<td>一句情绪话 + 站点链接 + 「save rn」。6,460 藏，窗口收藏第一。可学程度中：情绪开头加明确的收藏指令有效，但粗口不适合医疗品牌。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/Voxyz_ai/status/2127432479715758283">If you pay for Google AI Pro, you're sitting on a 96 GB RTX PRO 6000 Blackwell, plus 3 more things…</a>（2026-12-01 00:00）</td>
+<td>271,841</td>
+<td>2,071</td>
+<td>81</td>
+<td>「你付了钱却没用上」开头，编号列出 4 项权益：Colab GPU 与官方 MCP、每月 10 美元 API 额度、官方命令行工具、Gemini Notebook MCP。每项写能做什么、限制是什么，例如额度用完不会扣费，设置提示词放在回复里。4,188 藏，BIR≈1.541%。可学：把已有但闲置的能力列成清单，并写清限制。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/Voxyz_ai/status/2131467351472365956">OpenAI's official guide to GPT-6.3 Astra is out.</a>（2026-12-12 03:13）</td>
+<td>142,913</td>
+<td>1,024</td>
+<td>32</td>
+<td>先概括指南要点：持续模式、原生音视频、旧模式被移除、建议逐条尝试删掉宽泛规则，再给一段让模型对照指南审查自己 AGENTS.md 的提示词，要求逐项引用双方原文、给出最小修改 diff、先展示、暂不改动。1,801 藏，BIR≈1.260%。可学：新版本发布当天给出「让 AI 对照新说明检查你的配置」的提示词。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：
+- <a href="https://x.com/Voxyz_ai/status/2130377748552003651">If you still think Claude Code sucks at design, try this</a>（2026-12-09 03:03）134,144 曝 / 2,644 藏，BIR≈1.971%。
+- <a href="https://x.com/Voxyz_ai/status/2131539538401255699">3 rules from OpenAI's own Codex system prompt</a>（2026-12-12 08:00）77,457 曝 / 1,350 藏：直接引用三段官方规则原文，分别针对被质疑、遇阻、长时间运行时的行为。
+- 规则写成 lint/CI 的长提示词 21,460 曝 / 425 藏，末尾专门提醒：前两步会真的删文件，粘贴前先提交并切新分支，新检查要故意触发一次确认会失败。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-07 09:13 至 12-14 09:13，非转推）：98 条，其中主帖 49 条、回复约 49 条。</li>
+<li>采样窗口主帖 99 条，多数日子 5–8 条，没有断更。</li>
+<li>主帖 : 回复 ≈ 49 : 49，回复里常交付设置步骤或提示词。</li>
+<li>主帖时段（Asia/Shanghai）多在凌晨和深夜：3 点（14 条）、1 点、21 点、23 点（各 13 条）；不少帖子卡在整点或整点后几秒，像是定时发布。凌晨对应北美白天。</li>
+<li>窗口主帖中 26 条是引用帖。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 138.0:1，关注很少，不靠互关。</li>
+<li><strong>回复工时（串门）：</strong> 近 7 天回复约 49 条，与主帖相当，多用于补充交付，而不是刷存在感。</li>
+<li><strong>钩子话术：</strong> 「Paste this」「Add this to AGENTS.md」「thank me later」「save rn」，都指向「现在拿去用」。</li>
+<li><strong>平台激励：</strong> 有蓝标；长提示词用长帖完整放出。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 无；有少量粗口。</li>
+<li><strong>跨平台导流：</strong> copybook.page 免费提示词库，Pro 起价 $15，是内容到产品的承接。</li>
+<li><strong>其他：</strong> 收藏经常多于点赞，例如「Vibe coders, thank me later」4,010 藏对 1,561 赞。窗口收藏合计 37,056，高于点赞合计 21,374。读者在这个号上的主要动作就是存。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>热点改写成检查提示词</th>
+<th>站点引流短帖</th>
+<th>广告帖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/Voxyz_ai/status/2128375843487408461">后量子加密审计提示词</a></td>
+<td><a href="https://x.com/Voxyz_ai/status/2126663946086080914">fu*ck prompt engineering</a></td>
+<td><a href="https://x.com/Voxyz_ai/status/2127915655487721840">WorkBuddy 会话日志复盘 #ad</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>新闻反差 + 与读者项目的关系 + 完整只读提示词</td>
+<td>情绪一句 + 链接 + 收藏指令</td>
+<td>第一人称经历 + 一串数字结果 + 品牌口号 + 广告标签</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>400,374 曝 / 3,957 藏，BIR≈0.988%</td>
+<td>302,139 曝 / 6,460 藏，BIR≈2.138%</td>
+<td>41,311 曝 / 6 藏，BIR≈0.015%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>今天的判断：<strong>读者存的是「能拿走的东西」，哪怕它在链接后面</strong>。引流短帖本身不交付，但读者知道链接后面是一个提示词库，所以照样存。广告帖列出了很多具体数字，却几乎没人存，因为它的目的是夸产品，不是让读者拿去用。同样是有曝光的帖子，交付意图决定了收藏。另一个可学点是长提示词末尾的风险提醒：告诉读者粘贴前要做什么，会让「可复制」更可信。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>把外部新闻或新版本发布改写成「贴进你的系统里做一次检查」。</strong> → 迁到 LIS / 输血信息化：某个标准或接口规范更新时，写一条「把这段交给 AI，对照你院内的配置逐项核对」，并要求只读、先列出差异。</li>
+<li><strong>提示词写清边界：只读、先展示、不要改动、粘贴前先备份。</strong> → 迁到 AI入企 / 定制开发：给企业客户的提示词模板统一加上「只分析不修改」「改动前列出清单等确认」。</li>
+<li><strong>把已付费但闲置的能力列成清单，并写限制。</strong> → 迁到企业AI落地：很多医院和客户已买的系统里有没用上的功能，做成「你已经有但可能没用过的 4 个功能」清单。</li>
+<li><strong>用一个免费资源页承接帖子。</strong> → 迁到微李玩AI / 小程序：把常用的检验科 AI 提示词整理成一个可复制的页面或小程序，帖子里引导去取。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：粗口开头在英文开发者圈有效，医疗品牌不宜使用。</li>
+<li>信任与品牌损耗：广告帖收藏极少；带推广时要标明，并保证内容本身可用。</li>
+<li>与我们定位冲突点：直接让读者粘贴执行的提示词，在医疗场景必须强调只读和人工复核，不能引导自动改动系统或数据。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条「可直接复制」的提示词帖：主题选「让 AI 对照一份公开规范，只读检查一份检验报告模板的字段是否完整」，提示词里写明只读、逐项列出差异、不修改。</li>
+<li>把过去写过的检验科 AI 提示词整理成一个可复制清单页的草稿。</li>
+<li>发布一周后记录收藏/曝光比，与同期一条观点帖对比。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 1994077573694046208，start_time=2026-11-28T00:00:00Z，排除转推，翻页取全；主帖排除 referenced 类型含 replied_to 的回复与串内续帖，得 99 条。近 7 天计数来自 get_posts_counts_recent。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-14 09:15 Asia/Shanghai。</li>
+<li>Top5 复核：get_posts_by_ids，2026-12-14 09:23 Asia/Shanghai，并读取长帖 note_tweet 全文。</li>
+<li>copybook.page 于本次调研时公开读取，用于确认承接页形态。</li>
+<li>整体书签率 = 采样窗口主帖收藏合计 37,056 / 曝光合计 2,738,723 ≈ 1.353%。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

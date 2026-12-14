@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@Gorden_Sun（Gorden Sun · 华语 AI 资讯日报 / 亲手实测与开源技能）拆解 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-a.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 资讯写名称对比缺点 + 承认自己方案被替代</span>
+    <h1>@Gorden_Sun（Gorden Sun · 华语 AI 资讯日报 / 亲手实测与开源技能）拆解</h1>
+<blockquote>
+<p>采集：2026-12-14 09:14 Asia/Shanghai｜指标来自 X 公开读取现场拉取，Top5 于 09:22 经 get_posts_by_ids 复核｜判定：<strong>可学</strong>（亲手做出来的东西配上成本、缺点和可用范围；承认自己的技能被新模型替代；情绪短句引用换曝光不换收藏）｜映射：微李玩AI / LIS 科普 / AI入企</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/Gorden_Sun">https://x.com/Gorden_Sun</a></td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-14 09:14 Asia/Shanghai（Top5 复核 09:22）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Gorden Sun / @Gorden_Sun</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2013-08-09（约 13.3 年）</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>71,720 / 1,765 / 9,819</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>是 / blue</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>3,791 / 1,050</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>粉关比约 40.6:1，健康。Bio：只发AI相关信息，个人维护的AI资讯日报（已连续日更3年），链接指向 Notion 日报。另做「大肥鱼」系列视频，分布在 B 站、抖音、视频号、小红书。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个日更三年的 AI 资讯号，但窗口里最值得存的不是资讯。曝光第一的是一句「这是什么震撼首发。。。。」，126,699 曝只有 250 藏（BIR≈0.197%）；收藏第一的是他转述并点评的开源音乐模型 YuE2，27,160 曝 / 559 藏（BIR≈2.058%）。他自己动手做的东西也进了高曝光区：Gemini 4 Neon 从零训练 LLM 49,587 曝 / 541 藏，开源小球坠落视频技能 44,406 曝 / 341 藏。这个号的价值在「我亲手试过，告诉你效果、成本和缺点」，而不在转发式的快讯。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 只发 AI 相关信息，个人维护 AI 资讯日报，连续日更 3 年。</li>
+<li><strong>时间线实际：</strong> 采样窗口（11-28 08:00 至采集时，Asia/Shanghai）主帖 126 条。大部分是模型、产品、开源项目的资讯，常见写法是「名称：一句话定位 + 和谁比 + 缺点或限制 + 链接」。夹着他自己做的工作流、技能开源、跨平台视频经营的复盘，以及少量推广（API 聚合站注册送额度）。</li>
+<li><strong>目标受众：</strong> 华语 AI 爱好者、开发者、做 AI 视频和内容的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 资讯里带个人判断，比如「效果比 MiniMax Music3 还好些，但是还是有电音的情况」。对自己作品不护短：自己打磨两周的 PPT 技能，被新工具超过时直接写「被 Banana 3 干死了」。</li>
+<li><strong>与 Bio 的错位（若有）：</strong> Bio 说「只发 AI 相关信息」，时间线确实基本如此；但账号真正的差异化资产是实测和开源，不只是日报。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型 / 开源项目资讯 + 个人点评</td>
+<td>主力</td>
+<td><a href="https://x.com/Gorden_Sun/status/2131315492090749191">新的开源音乐模型：YuE2-RS-FTW-4.6B</a></td>
+<td>27,160 曝 / 439 赞 / 31 回复 / 559 藏，BIR≈2.058%，窗口收藏第一</td>
+</tr>
+<tr>
+<td>亲手实测 / 自建工作流</td>
+<td>中</td>
+<td><a href="https://x.com/Gorden_Sun/status/2129516489418080546">使用Gemini 4 Neon从零训练一个LLM</a></td>
+<td>49,587 曝 / 561 赞 / 61 回复 / 541 藏，BIR≈1.091%</td>
+</tr>
+<tr>
+<td>开源自己做的技能</td>
+<td>少而重</td>
+<td><a href="https://x.com/Gorden_Sun/status/2128158597922349341">把这个小球坠落解压视频的技能开源了</a></td>
+<td>44,406 曝 / 306 赞 / 43 回复 / 341 藏，BIR≈0.768%</td>
+</tr>
+<tr>
+<td>情绪短句引用 / 疑问式转发</td>
+<td>中</td>
+<td><a href="https://x.com/Gorden_Sun/status/2131323601945276723">这是什么震撼首发。。。。</a></td>
+<td>126,699 曝 / 499 赞 / 92 回复 / 250 藏，BIR≈0.197%</td>
+</tr>
+<tr>
+<td>跨平台视频经营复盘</td>
+<td>少</td>
+<td><a href="https://x.com/Gorden_Sun/status/2127015783083671705">做了个工作流，这种视频可以一句话直出了</a></td>
+<td>59,103 曝 / 156 赞 / 48 回复 / 138 藏，BIR≈0.233%</td>
+</tr>
+<tr>
+<td>推广 / 羊毛</td>
+<td>偶发</td>
+<td><a href="https://x.com/Gorden_Sun/status/2127333030977216617">TokenValley有小羊毛，赶紧薅</a></td>
+<td>1,450 曝 / 6 赞 / 3 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖（便于临摹）</h2>
+<p>从采样窗口主帖（不含回复、转推、串内续帖）按<strong>阅读量（曝光）</strong>取 Top5，数字为 09:22 复核值。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/Gorden_Sun/status/2131323601945276723">这是什么震撼首发。。。。</a>（2026-12-11 17:41）</td>
+<td>126,699</td>
+<td>499</td>
+<td>92</td>
+<td>引用一条关于 Geoffrey Hinton 现场实验的帖子，只写一句惊叹加一张图。250 藏，BIR≈0.197%。曝光靠被引用内容本身，读者没有理由存下来。可学程度低：这类帖能带路过流量，不沉淀。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/Gorden_Sun/status/2128774061396459630">日本富士通的这个AI架构是真的假的？真这么牛的话为什么没火？</a>（2026-12-04 16:51）</td>
+<td>87,256</td>
+<td>510</td>
+<td>62</td>
+<td>用两个疑问开头，引出「富士通推出新AI架构PHOTON：让大模型推理速度最高提升10倍」，附新闻稿和论文链接、配图。349 藏，BIR≈0.400%。疑问式钩子拉来了讨论和曝光，收藏比例一般。可学「替读者提出怀疑」，但要在正文里回答这个怀疑。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/Gorden_Sun/status/2127015783083671705">做了个工作流，这种视频可以一句话直出了</a>（2026-11-29 20:24）</td>
+<td>59,103</td>
+<td>156</td>
+<td>48</td>
+<td>先说做出了工作流，再坦白「这种视频也没什么流量了」，接着逐个平台讲自己视频的增长：B 站还在涨，抖音变慢，视频号不温不火，小红书篇篇提示违规。附约 272 秒视频。138 藏。可学：公开自己各平台的真实处境，比晒成绩更可信。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/Gorden_Sun/status/2131443050023121306">又做了一版，可以说是做到极致了。人声精准、音轨全拆分，看着就专业。</a>（2026-12-12 01:36）</td>
+<td>55,255</td>
+<td>125</td>
+<td>17</td>
+<td>引用自己 12-03 开源的技能帖，汇报迭代版本，同时写「处理一首歌得15块左右」「还没优化流程」，说后续看情况再开源。附两段视频。136 藏，BIR≈0.246%。可学：迭代帖把成本和未完成的部分一起写出来。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/Gorden_Sun/status/2129516489418080546">使用Gemini 4 Neon从零训练一个LLM</a>（2026-12-06 18:01）</td>
+<td>49,587</td>
+<td>561</td>
+<td>61</td>
+<td>标题直接说做了什么；正文给硬件（两台各 8 张 H100）、耗时 24 小时、模型规模（总参数 5.3B、激活 1B），再列出从实验策略到写论文的全部环节都由模型自主完成，附完整介绍和模型链接。541 藏，BIR≈1.091%。可学：一手实验要写清条件、规模和结果，读者才能判断能不能复现。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：曝光第 6 的 <a href="https://x.com/Gorden_Sun/status/2131562873537347884">又他妈白折腾了，GPT一句话直出</a> 47,673 曝 / 196 藏，是对第 4 条的再引用，情绪更重，收藏没有增加。第 7 的 <a href="https://x.com/Gorden_Sun/status/2128158597922349341">小球坠落解压视频的技能开源了</a> 44,406 曝 / 341 藏，写明「实测DeepSeek 1017效果很好」，以及为兼容弱模型「更多的是提供预设内容让模型选择而不是现场发挥」。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-07 09:13 至 12-14 09:13，非转推）：86 条，其中主帖 56 条、回复 30 条。</li>
+<li>采样窗口主帖 126 条，多数日子 5–12 条，12-04 和 12-08 各 12 条，没有断更。</li>
+<li>主帖 : 回复 ≈ 56 : 30，主帖多于回复，产能主要在写资讯和实测。</li>
+<li>主帖时段（Asia/Shanghai）集中在 23 点（24 条）、10 点（12 条）、17 点（11 条）、22 点（11 条），夜里发得多。</li>
+<li>窗口主帖中 55 条是引用帖，常用「引用别人或自己的旧帖 + 一句判断」。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 40.6:1，健康，不靠互关。</li>
+<li><strong>回复工时（串门）：</strong> 近 7 天回复 30 条，少于主帖，不是靠串门撑起来的号。</li>
+<li><strong>钩子话术：</strong> 两类。一类是情绪短句（「震撼首发」「白折腾了」），曝光高、收藏低；另一类是「名称 + 对比 + 缺点」，曝光不一定最高，收藏密度高。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 未见。</li>
+<li><strong>跨平台导流：</strong> Notion 日报；B 站、抖音、视频号、小红书的视频。他自己说小红书「基本篇篇提示违规」，说明跨平台分发并不顺。</li>
+<li><strong>其他：</strong> 今天对照 X 开源排序代码的默认权重（LinkIntel 每日同步，commit 0045f53，2026-12-11）：复制链接分享 20，回复、引用、私信分享各 5，点赞 0.708（12-05 从 0.5 上调）。公开代码里没有书签这一项，所以收藏更适合当作「读者觉得以后用得上」的质量信号，而不是直接的排序信号。能被复制链接发给同事的，是带链接、带条件、带缺点的实测和开源，而不是一句惊叹。这是机制推断，X 没有公开单帖的分享数。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>开源模型点评</th>
+<th>情绪短句引用</th>
+<th>自己技能被替代</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/Gorden_Sun/status/2131315492090749191">YuE2 开源音乐模型</a></td>
+<td><a href="https://x.com/Gorden_Sun/status/2131323601945276723">这是什么震撼首发。。。。</a></td>
+<td><a href="https://x.com/Gorden_Sun/status/2131229879379366251">我的图片PPT转可编辑PPTX技能，被Banana 3干死了</a></td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>名称 + 听过演示后的对比 + 缺点（有电音）+ 权重何时发布 + 模型链接</td>
+<td>一句惊叹 + 引用 + 图</td>
+<td>承认自己的技能被新工具替代 + 新工具怎么用 + 耗时和每日次数 + 入口位置</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>27,160 曝 / 559 藏，BIR≈2.058%</td>
+<td>126,699 曝 / 250 藏，BIR≈0.197%</td>
+<td>29,993 曝 / 385 藏，BIR≈1.284%</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>今天的判断：<strong>曝光最高的帖子和最值得存的帖子，在这个号上几乎是两类东西</strong>。情绪短句的曝光是 YuE2 的四倍多，收藏不到一半。更有意思的是「被干死了」这条：作者公开说自己的作品被替代，反而给出了新工具的用法、耗时（转一张图 2 分钟）和额度（Pro 每天 15 次、Ultra 60 次），书签率约 1.284%。读者存的是「现在该用什么、怎么用、要花多少」，不是作者的情绪。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单（3–5）</h2>
+<ol>
+<li><strong>资讯写成「名称 + 和谁比 + 缺点 + 链接」。</strong> → 迁到微李玩AI：介绍一个检验科可能用到的 AI 工具时，固定写它比现有做法好在哪、哪里还不行、去哪里试。</li>
+<li><strong>一手实验写清条件、规模、结果。</strong> → 迁到 LIS / AI入企：做一次「AI 辅助审核报告」小实验，写清样本数、耗时、错误类型，数字必须来自实际运行。</li>
+<li><strong>公开承认自己的方案被替代，并给出替代方案的用法。</strong> → 迁到微李玩AI / 定制开发：之前推荐过的流程被新功能取代时，写一条「我之前的做法可以不用了」，讲新做法的步骤和限制，这种坦诚比坚持旧推荐更建立信任。</li>
+<li><strong>迭代帖写成本和未完成部分。</strong> → 迁到小程序：功能更新时写「这次改了什么、还有什么没做好、大概成本」，不要只写「全新升级」。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：情绪短句里偶有粗口（「又他妈白折腾了」），医疗品牌不宜模仿。</li>
+<li>信任与品牌损耗：「薅羊毛」「注册免费领」类推广帖只有 1,450 曝 / 3 藏，收益小，还会稀释专业感。</li>
+<li>与我们定位冲突点：疑问式标题（「是真的假的？」）如果正文不回答，会像标题党；我们写 LIS 科普时，疑问必须在正文里给出依据。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周发一条「名称 + 对比 + 缺点 + 链接」格式的工具实测，主题选检验报告解读或病历摘要类 AI 工具。</li>
+<li>翻一条我们以前推荐过、现在已被新功能替代的做法，写一条「这个做法可以不用了」，附新做法的步骤。</li>
+<li>一周后对比这两条与同期一条纯转发资讯的收藏/曝光比，记录下来。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 1657474831，start_time=2026-11-28T00:00:00Z，exclude=retweets,replies，翻页取全；主帖再排除 referenced 类型含 replied_to 的串内续帖，得 126 条。近 7 天计数来自 get_posts_counts_recent（from:Gorden_Sun -is:retweet 与再加 -is:reply）。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-14 09:14 Asia/Shanghai。</li>
+<li>Top5 复核：get_posts_by_ids，2026-12-14 09:22 Asia/Shanghai，曝光与收藏和首次拉取相差不超过 3。</li>
+<li>整体书签率 = 采样窗口主帖收藏合计 5,903 / 曝光合计 1,303,911 ≈ 0.453%。</li>
+<li>排序权重参考：LinkIntel 对 xai-org/x-algorithm 的每日同步（commit 0045f53，2026-12-11），为公开默认值，不代表线上实际配置。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
