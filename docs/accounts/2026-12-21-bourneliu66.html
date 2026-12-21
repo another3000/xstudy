@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>刘小排 · @bourneliu66 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-b.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 教程写成可整篇交给 Agent 执行的说明 + 给一句可复制的提示词</span>
+    <h1>刘小排 · @bourneliu66</h1>
+<blockquote>
+<p>可学 · 教程写成「读者可以整篇复制给 Agent 去执行」+ 给一句能直接复制的提示词；产品发布长文如果只讲理念，收藏明显更少</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/bourneliu66</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-21 09:11 读取账号资料与帖子，09:13 复核 Top 帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>刘小排 / @bourneliu66</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2014-09-17，约 12.3 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>38,409 / 115 / 517</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>225 / 515</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio：「AI Product Founder · Building in Public Raphael · A7s」，主页链接 a7s.ai。粉关比约 334.0:1。置顶为 12-10 的 A7s 发布长文。账号总帖量仅 517，属于低频发帖。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一位公开做 AI 产品的华语创始人，出海产品 Raphael AI 和面向 Agent 的统计工具 A7s 都在 Bio 里。窗口里最强的一条不是产品发布，而是一篇 Orca 入门指南：文章开头就告诉读者，读完后把全文复制给开启了电脑操作权限的 Codex，让它照着把环境配好。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> AI 产品创始人，公开构建 Raphael 和 A7s。</li>
+<li><strong>时间线实际：</strong> 窗口内主帖只有 14 条，其中 5 条是长文。内容围绕 Orca 使用方法、A7s 与开源的 A7s Builder 版本更新、Raphael AI 的访问量，以及少量观点和生活帖。</li>
+<li><strong>目标受众：</strong> 用 AI 写代码、做产品的独立开发者和小团队，尤其是想用 Agent 管理多个开发任务的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 把教程设计成「给 Agent 的操作说明」。Orca 指南开头写「本文使用方法：先自己从头读完，看明白权限是怎么切的。读完之后，把整篇文章全文复制粘贴到开启了 Computer Use 权限的 Codex 里」。另一条帖子直接给出一句可以复制的提示词。</li>
+<li><strong>与 Bio 的错位：</strong> 基本一致。产品发布占一部分，但这些发布帖的收藏率低于教程和可复制提示词。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口 2026-12-08 15:42 至 2026-12-20 14:11（Asia/Shanghai），非转推 17 条，其中主帖 14 条、回复 3 条。窗口起点晚于 12-07，是因为该账号 12-07 至 12-08 没有非转推帖子。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具教程长文</td>
+<td>1 条</td>
+<td><a href="https://x.com/bourneliu66/status/2132331694195920914">Orca 极简入门指南</a></td>
+<td>78,487 曝 / 556 赞 / 32 回复 / 1,088 藏</td>
+</tr>
+<tr>
+<td>可复制提示词 + 开源工具</td>
+<td>1 条</td>
+<td><a href="https://x.com/bourneliu66/status/2132553176956170741">「AI 懂，不等于你懂」开源小工具</a></td>
+<td>21,218 曝 / 155 赞 / 277 藏</td>
+</tr>
+<tr>
+<td>产品发布与版本更新（A7s、A7s Builder）</td>
+<td>约 5 条</td>
+<td><a href="https://x.com/bourneliu66/status/2130929873569161444">A7s 新产品发布</a></td>
+<td>19,328 曝 / 131 赞 / 188 藏</td>
+</tr>
+<tr>
+<td>产品数据与运营小插曲</td>
+<td>约 2 条</td>
+<td><a href="https://x.com/bourneliu66/status/2130206454603038934">Raphael AI 11 月访问量超过 Lovart</a></td>
+<td>14,267 曝 / 101 赞 / 34 藏</td>
+</tr>
+<tr>
+<td>观点长文与生活</td>
+<td>约 3 条</td>
+<td><a href="https://x.com/bourneliu66/status/2133428015879368796">AI 时代，民科正在大规模回暖</a></td>
+<td>8,334 曝 / 29 赞 / 19 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序，数字为 09:13 复核值。时间为 Asia/Shanghai。「曝光/粉丝」= 曝光 ÷ 38,409。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/bourneliu66/status/2132331694195920914">Orca 极简入门指南</a>（长文，12-14 12:27）</td>
+<td>78,487</td>
+<td>556</td>
+<td>32</td>
+<td>1,088 藏，收藏率约 1.386%，收藏约为点赞的两倍，曝光约为粉丝的 2.04 倍。文章从读者反馈「太劝退了」切入，第一步是让 Codex 当装机工，给出一行官方命令 orca skills install --all，并写明手机绑定、远程连接和电脑休眠的注意事项。可学：教程按读者卡住的地方来写，并让读者可以把全文交给 Agent 执行。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/bourneliu66/status/2131050839225843804">AI Agent 时代的网站统计工具，竟然没人做？那我来吧</a>（长文，12-10 23:38，当前置顶）</td>
+<td>21,607</td>
+<td>53</td>
+<td>13</td>
+<td>88 藏，收藏率约 0.407%。这是 A7s 的发布长文，讲现有统计工具的三个问题、自己写过 70 多个补丁脚本的经历和产品命名由来。故事完整，但读者能直接拿走的操作少，收藏率不到 Orca 指南的三分之一。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/bourneliu66/status/2132553176956170741">最近注意到一组矛盾：……「AI 懂，不等于你懂」。我想尝试解决一下这个矛盾。</a>（12-15 03:07）</td>
+<td>21,218</td>
+<td>155</td>
+<td>18</td>
+<td>277 藏，收藏率约 1.305%。先提出「许愿式编程」和「生产级产品」之间的矛盾，再给出一句可复制的提示词：「请先读……，然后问我想做什么产品。先在我本地做一版能跑的给我试。」并附开源地址。可学。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/bourneliu66/status/2130929873569161444">最近我们 Raphael AI 团队做了一个自己天天在用的新产品：A7s</a>（12-10 15:37，4 图）</td>
+<td>19,328</td>
+<td>131</td>
+<td>21</td>
+<td>188 藏，收藏率约 0.973%。用四条列出产品特点：一站式、聚焦增长、Ask AI + 原生 MCP、基础功能免费。短发布帖配图并列出要点，收藏率高于同日的发布长文。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/bourneliu66/status/2130206454603038934">Raphael AI 在11月的访问量超过了我的偶像产品 Lovart !</a>（12-08 15:42，配图）</td>
+<td>14,267</td>
+<td>101</td>
+<td>19</td>
+<td>34 藏，收藏率约 0.238%。晒第三方访问量数据，能证明产品势头，但读者没有可拿走的内容。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：</p>
+<ul>
+<li><a href="https://x.com/bourneliu66/status/2134530354677739689">MIT 开源的 A7s Builder 一口气连发 v1.3.0 → v1.4.1</a>（12-20 14:04）6,043 曝 / 39 藏，收藏率约 0.645%。更新说明写得很细，列出文档页数、拒付处理状态等，但信息密度高、偏开发者内部。</li>
+<li><a href="https://x.com/bourneliu66/status/2133824084421300387">Others Charge $299 for an AI SaaS Boilerplate. Today I'm Open-Sourcing Mine (MIT).</a>（长文，12-18 15:18）6,650 曝 / 25 藏。英文长文，面向出海开发者。</li>
+<li>对照：<a href="https://x.com/bourneliu66/status/2130924512061567389">最爽的时候</a>（12-10 15:16）10,459 曝 / 0 藏；<a href="https://x.com/bourneliu66/status/2133269974081040799">复仇者联盟 5 还挺好看的。</a> 5,074 曝 / 0 藏。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-14 00:00 起，Asia/Shanghai，非转推）：11 条，其中主帖 8 条，回复 3 条。</li>
+<li>采样窗口主帖 14 条，12-10 最多 3 条。</li>
+<li>主帖 : 回复 ≈ 14 : 3，主帖远多于回复，和多数高频互动账号相反。</li>
+<li>主帖时段（Asia/Shanghai）多在 12:00–16:00。</li>
+<li>产能靠少量长文和产品更新，不靠回复工时。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 关注仅 115，粉关比约 334.0:1，不靠互关。</li>
+<li><strong>回复工时（串门）：</strong> 窗口内回复只有 3 条，且多为自己帖子下的补充，例如版本更新日志和截图。</li>
+<li><strong>钩子话术：</strong> 「竟然没人做？那我来吧」「Others Charge $299……」属于发布型钩子；教程类用「极简入门指南」直接说明用途。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 没有。</li>
+<li><strong>跨平台导流：</strong> 长文中多次链接公众号文章，产品链接指向 a7s.ai，开源仓库在 GitHub。</li>
+<li><strong>其他（今天的看数角度）：</strong> Orca 指南一条拿走窗口主帖收藏的约 59.1%。它和可复制提示词帖的共同点是：读者可以把内容交给自己的 Agent 去执行，或者直接复制一句话开始用。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>教程长文</th>
+<th>产品发布长文</th>
+<th>一句话配图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/bourneliu66/status/2132331694195920914">Orca 极简入门指南</a> 78,487 曝 / 1,088 藏</td>
+<td><a href="https://x.com/bourneliu66/status/2131050839225843804">AI Agent 时代的网站统计工具……</a> 21,607 曝 / 88 藏</td>
+<td><a href="https://x.com/bourneliu66/status/2130924512061567389">最爽的时候</a> 10,459 曝 / 0 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>读者卡点 → 分步操作 → 命令与注意事项 → 可交给 Agent 执行</td>
+<td>行业问题 → 个人经历 → 产品介绍</td>
+<td>一句话 + 图片</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>有截图，有具体命令</td>
+<td>有截图，有脚本数量等数字</td>
+<td>有图</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>教程长文曝光约为发布长文的 3.63 倍，收藏率约为 3.40 倍（1.386% 对 0.407%）。同样是长文，差别在读者读完能不能直接照做。</td>
+<td>发布长文承担介绍产品的任务，但不宜当作收藏型内容的样板。</td>
+<td>没有内容的帖子即使有曝光，也没有收藏。</td>
+</tr>
+</tbody>
+</table>
+<p>结合今天的角度：读者存下来的，是能原样拿走再用的东西。刘小排把这件事推进了一步——教程不只是给人看的步骤，而是可以直接交给 Agent 执行的说明。</p>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>把教程写成可以整篇交给 Agent 执行的说明。</strong> → 迁到 AI入企：写一篇「让 Agent 帮你配置 XX」的指南，开头说明先读懂哪一部分，再把全文复制给 Agent。涉及医院系统时只写演示环境，不写真实接口和账号。</li>
+<li><strong>给出一句可以复制的提示词。</strong> → 迁到微李玩AI / LIS：例如「请先读这份检验项目说明，然后问我想给哪类患者做科普，先生成一版草稿给我看」，把提示词放在帖子正文里。</li>
+<li><strong>从读者反馈的卡点切入写教程。</strong> → 迁到小程序 / 定制开发：收集客户第一次使用时卡住的地方，教程第一步就解决它。</li>
+<li><strong>发布帖用短帖列出要点，长文留给教程。</strong> → 迁到微李玩AI：新产品发布用四条要点配图，详细教程另写一篇可照做的长文。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：未见明显风险。</li>
+<li>信任与品牌损耗：长文里有对「跟风洗我稿的所谓 AI 自媒体大V」的调侃，语气可以不学。产品数据帖引用第三方估算，迁移时要注明来源。</li>
+<li>与我们定位冲突点：他的读者熟悉 Agent 工具链；面向医院客户的教程要降低术语密度，并强调权限和数据边界。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一篇「把这篇说明交给 Agent，让它帮你整理一份检验科普提纲」的指南，开头写清楚使用方法，正文给出可复制的提示词。</li>
+<li>同一主题另发一条只介绍想法的短帖，一周后比较两条的收藏率。</li>
+<li>记录指南帖的收藏数占本周主帖收藏的比例，看是否也出现收藏集中在可执行内容上的情况。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 2815325906，start_time=2026-12-07T00:00:00Z，exclude=retweets，翻页取全；非转推 17 条，主帖 14 条，回复 3 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-21 09:11 Asia/Shanghai。</li>
+<li>Top 帖复核：get_posts_by_ids，2026-12-21 09:13 Asia/Shanghai，Orca 指南曝光由 78,482 变为 78,487，其余一致；作者均为 @bourneliu66。</li>
+<li>长文正文来自 article 字段的 plain_text，引用的开头说明和命令出自该字段。</li>
+<li>窗口主帖整体收藏率 = 1,841 / 221,013 ≈ 0.833%。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

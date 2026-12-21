@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bilawal Sidhu · @bilawalsidhu · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-e.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 同一实验连续迭代并命名 + 用历史难题作参照说明新能力</span>
+    <h1>Bilawal Sidhu · @bilawalsidhu</h1>
+<blockquote>
+<p>可学 · 同一个个人实验连续迭代，并给它起一个名字 + 用历史上的难题作参照说明新模型做到了什么；主帖少、回复多，作品曝光多在粉丝量以内</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/bilawalsidhu</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-21 09:11 读取账号资料，09:12 读取帖子，09:13 复核 Top 帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Bilawal Sidhu / @bilawalsidhu</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2010-12-17，约 16.0 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>125,697 / 6,121 / 31,123</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>5,042 / 2,169</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio：「Mapping the frontier of computing &amp; creativity. Decompiling reality. Reconstructing real world events. Imagining new worlds.」主页链接 maptheworld.ai。所在地 ATX/SF。粉关比约 20.5:1。置顶为 12-13 的吉他实验升级帖。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一位关注三维重建、空间计算和 AI 创作的海外创作者。窗口里他围绕同一个吉他实验连续发了三条视频，逐步加上三维标注、伴奏生成和镜头重构，最后给这个实验起名 FretSight。曝光最高的一条 166,428，约为粉丝数的 1.32 倍，其余主帖曝光都不到粉丝数的四分之一。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 描绘计算与创造力的前沿，解构现实、重建真实事件、想象新世界。</li>
+<li><strong>时间线实际：</strong> 窗口内非转推 198 条，其中主帖只有 20 条，回复 178 条。主帖包括吉他实验系列、三维重建案例、对新模型视觉与 3D 能力的评论，以及对自己项目更新的转发。</li>
+<li><strong>目标受众：</strong> 关注 AI 视频、三维重建、AR/VR 和创意工具的创作者与技术读者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 用自己出镜的实验展示模型能力，例如让模型看他弹吉他的视频，识别演奏内容并在指板上叠加三维标注。他还常用历史上的难题作参照，例如 2011 年 DARPA 碎纸挑战。</li>
+<li><strong>与 Bio 的错位：</strong> 基本一致。回复量很大，部分回复曝光不低，但主帖才是作品展示的主体。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口 2026-12-07 08:04 至 2026-12-21 08:47（Asia/Shanghai），非转推 198 条，其中主帖 20 条、回复 178 条。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>吉他实验系列</td>
+<td>3 条</td>
+<td><a href="https://x.com/bilawalsidhu/status/2132140356338593848">Pushed my Astra 6.3 guitar experiment further.</a></td>
+<td>166,428 曝 / 1,755 赞 / 116 回复 / 1,059 藏</td>
+</tr>
+<tr>
+<td>三维重建案例</td>
+<td>约 2 条</td>
+<td><a href="https://x.com/bilawalsidhu/status/2134414929402953762">骑行 2.4 小时视频重建旧金山</a></td>
+<td>14,923 曝 / 205 赞 / 102 藏</td>
+</tr>
+<tr>
+<td>以历史难题为参照的模型评论</td>
+<td>约 3 条</td>
+<td><a href="https://x.com/bilawalsidhu/status/2133042069845496107">This was a DARPA project a decade ago.</a></td>
+<td>29,435 曝 / 645 赞 / 236 藏</td>
+</tr>
+<tr>
+<td>项目更新与行业评论</td>
+<td>约 6 条</td>
+<td><a href="https://x.com/bilawalsidhu/status/2130389823227629886">God's Eye View just got a slew of amazing updates</a></td>
+<td>16,609 曝 / 322 赞 / 266 藏</td>
+</tr>
+<tr>
+<td>观点与随感</td>
+<td>约 4 条</td>
+<td><a href="https://x.com/bilawalsidhu/status/2131037469961535879">Most creators I talk to view the AI race as a generational money making opportunity.</a></td>
+<td>10,178 曝 / 98 赞 / 27 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序，数字为 09:13 复核值。时间为 Asia/Shanghai。「曝光/粉丝」= 曝光 ÷ 125,697。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/bilawalsidhu/status/2132140356338593848">Pushed my Astra 6.3 guitar experiment further. Upgraded the 3D augmented reality annotations and plugged in Suno so Astra can now jam with me...</a>（12-13 23:47，视频，当前置顶）</td>
+<td>166,428</td>
+<td>1,755</td>
+<td>116</td>
+<td>1,059 藏，收藏率约 0.636%，曝光约为粉丝的 1.32 倍，回复 116 为窗口内主帖最高。开头说明这是在上一次实验基础上的推进，列出新增内容：升级三维标注、接入 Suno 生成鼓和贝斯、分离音轨并混回原演奏。结尾给实验起名 FretSight。可学：连续实验 + 命名。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/bilawalsidhu/status/2133042069845496107">This was a DARPA project a decade ago. Now it's a text prompt in a frontier model.</a>（12-16 11:30，引用帖）</td>
+<td>29,435</td>
+<td>645</td>
+<td>18</td>
+<td>236 藏，收藏率约 0.802%。用「十年前是 DARPA 项目，现在只是一句提示词」做对比。后面一句推测可以从眼球反光推断密码，偏猎奇，不必学。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/bilawalsidhu/status/2131780826962731116">I asked Astra 6.3 to watch this video of me playing guitar, figure out what I'm playing, and visualize the notes in augmented reality.</a>（12-12 23:58，视频）</td>
+<td>25,956</td>
+<td>453</td>
+<td>52</td>
+<td>172 藏，收藏率约 0.663%。系列第一条，直接写清楚让模型做什么，再加一句娱乐化要求。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/bilawalsidhu/status/2132873517087457663">Turns out AGI stands for Artificial Guitar Intelligence.</a>（12-16 00:20，视频）</td>
+<td>16,815</td>
+<td>284</td>
+<td>43</td>
+<td>117 藏，收藏率约 0.696%。用一句文字游戏开头，然后按顺序复述整个流程：看原始演奏、叠加三维标注、用 Suno 生成伴奏、分离音轨、混音，并提到用 4D 高斯泼溅重构镜头。可学：把一条实验的完整流程按顺序写出来。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/bilawalsidhu/status/2130389823227629886">God's Eye View just got a slew of amazing updates - and we're just getting started!</a>（12-09 03:51，引用帖）</td>
+<td>16,609</td>
+<td>322</td>
+<td>8</td>
+<td>266 藏，收藏率约 1.602%，是窗口内主帖最高。正文很短，收藏可能主要来自被引用的项目更新本身；本帖没有展开更新内容，不宜当作写法样板。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：</p>
+<ul>
+<li><a href="https://x.com/bilawalsidhu/status/2134414929402953762">Did this YouTube creator who biked for 2.4 hours know one day his ride would be turned into a metric-scale 3D reconstruction of SF?</a>（12-20 06:25，视频）14,923 曝 / 102 藏，收藏率约 0.684%。用提问引出一个具体案例，并给出素材时长和重建尺度。</li>
+<li><a href="https://x.com/bilawalsidhu/status/2133171565747384459">This was literally the DARPA Shredder Challenge in 2011. It took the winning team 33 days (!) to unshred 5 documents (10K+ pieces) for the $50K prize.</a>（12-16 20:05，引用帖）8,682 曝 / 36 藏。给出历史比赛的天数、文档数和奖金，再对比模型用时。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-14 00:00 起，Asia/Shanghai，非转推）：131 条，其中主帖 11 条，回复 120 条。</li>
+<li>采样窗口主帖 20 条，12-12 和 12-16 各 4 条。</li>
+<li>主帖 : 回复 ≈ 20 : 178，回复接近主帖的 9 倍。</li>
+<li>主帖时段（Asia/Shanghai）多在 00:00–11:00，对应美国的白天或傍晚。</li>
+<li>主帖产能不高，大量精力花在回复别人。曝光最高的几条回复在 6,000–11,000 之间，低于多数主帖。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 20.5:1，关注 6,121，不靠互关。</li>
+<li><strong>回复工时（串门）：</strong> 窗口内回复 178 条，是今天五人中最多的。回复能维持存在感，但作品传播主要靠主帖。</li>
+<li><strong>钩子话术：</strong> 「Pushed my ... experiment further」提示这是系列的延续；「This was a DARPA project a decade ago. Now it's a text prompt」用时间对比制造反差。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 眼球反光推断密码一类说法带有猎奇色彩，不宜迁移到医疗场景。</li>
+<li><strong>跨平台导流：</strong> 主页链接 maptheworld.ai。</li>
+<li><strong>其他（今天的看数角度）：</strong> 吉他实验三条分别是 25,956、166,428、16,815 曝，收藏 172、1,059、117。升级版曝光最高，也是唯一一条给实验命名的帖子。一个有名字的实验更容易被记住和再次提起；这一点是从数据推测的，不能单独证明命名带来了曝光。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>系列升级版</th>
+<th>系列第一条</th>
+<th>平帖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/bilawalsidhu/status/2132140356338593848">guitar experiment further</a> 166,428 曝 / 1,059 藏</td>
+<td><a href="https://x.com/bilawalsidhu/status/2131780826962731116">watch this video of me playing guitar</a> 25,956 曝 / 172 藏</td>
+<td><a href="https://x.com/bilawalsidhu/status/2132651728998908252">Time to unleash the swarm and mega cook</a> 5,988 曝 / 3 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>说明在上次基础上新增了什么 + 视频 + 命名</td>
+<td>说明让模型做什么 + 视频</td>
+<td>一句话</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>视频，有具体新增功能</td>
+<td>视频</td>
+<td>无</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>升级版曝光约为第一条的 6.41 倍，收藏率接近（0.636% 对 0.663%）。系列推进带来了更多曝光，但收藏率没有明显变化。</td>
+<td>第一条交代了任务，本身也有收藏。</td>
+<td>没有内容的一句话帖几乎没有收藏。</td>
+</tr>
+</tbody>
+</table>
+<p>今天的判断：读者存下来的，是能原样拿走再用的东西。Bilawal 的实验帖收藏率在 0.6%–0.7% 之间，低于今天几位把配置、提示词或步骤直接写进正文的帖子；他的价值更多在于用连续实验建立辨识度。可以学他的系列化和命名，但要在系列中补一条讲清做法的帖子。</p>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>同一个实验连续迭代，每条说明新增了什么。</strong> → 迁到微李玩AI / LIS：围绕一个固定任务连续做几次实验，例如「让 AI 解读同一类检验报告」，每条写这次比上次多做到了什么。</li>
+<li><strong>给实验或系列起一个名字。</strong> → 迁到微李玩AI：给系列起一个简短名字，后续帖子都带上它，方便读者识别。</li>
+<li><strong>用过去的难题作参照。</strong> → 迁到 LIS / 输血信息化：例如「过去人工核对血型复检需要几个人、多久，现在流程怎么变」，数字必须来自真实记录。</li>
+<li><strong>按顺序复述完整流程。</strong> → 迁到 AI入企：把一次 AI 处理流程按步骤写出来，读者才能照着做。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：未见明显风险。</li>
+<li>信任与品牌损耗：部分评论带猎奇推测，医疗内容不宜用这类说法吸引注意。</li>
+<li>与我们定位冲突点：他有 12.57 万粉丝，但多数主帖曝光低于粉丝数，说明大账号也会有大量只在粉丝范围内传播的帖子。我们更应该关注收藏率和可复用内容，而不是单条曝光。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周确定一个固定实验任务，发第一条并给系列命名。</li>
+<li>隔 2–3 天发升级版，开头写「在上次基础上……」，列出新增内容。</li>
+<li>系列结束后补一条按顺序写完整流程的帖子，一周后比较三条的收藏率。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 227528138，start_time=2026-12-07T00:00:00Z，exclude=retweets，翻页取全；非转推 198 条，主帖 20 条，回复 178 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-21 09:11 Asia/Shanghai。</li>
+<li>Top 帖复核：get_posts_by_ids，2026-12-21 09:13 Asia/Shanghai，骑行重建帖曝光由 14,921 变为 14,923，其余一致；作者均为 @bilawalsidhu。</li>
+<li>窗口主帖整体收藏率 = 2,393 / 378,224 ≈ 0.633%。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

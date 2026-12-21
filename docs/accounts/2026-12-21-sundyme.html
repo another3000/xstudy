@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sundyme · @sundyme · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-c.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 介绍他人作品补上作者、原理与用途 + 爆款后追查原始出处</span>
+    <h1>sundyme · @sundyme</h1>
+<blockquote>
+<p>可学 · 转发和介绍别人的作品时补上作者、原理和能拿来做什么 + 爆款之后追查原始出处并写幕后细节；一句话配图不学</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/sundyme</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-21 09:11 读取账号资料，09:12 读取帖子，09:13 复核 Top 帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>sundyme / @sundyme</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2007-12-01，约 19.1 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>21,806 / 1,993 / 5,796</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>1,241 / 306</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio：「Tech meets design. 🔍 Curating inspirations and insights at the intersection of AI and creativity. 科技向左，设计向右。」所在地 Monterey Park, CA。粉关比约 10.9:1。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个以 AI 与设计交叉内容为主的华语策展号：大部分帖子介绍别人做出的作品或新工具，并补上作者、原理和用途。窗口里曝光最高的是一条只有一句「用这种方式学英文很有趣。」的视频帖，它既破圈，收藏率也不低。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 在 AI 与创造力的交汇处策展灵感和见解。</li>
+<li><strong>时间线实际：</strong> 窗口内主帖 31 条，多数带视频或图片。内容包括独立开发者和艺术家的作品、Nano Banana 3 和 GPT-6.3 Astra 的图像与 3D 实测、字体与材质工具发布，以及设计页面欣赏。</li>
+<li><strong>目标受众：</strong> 设计师、创意开发者，以及对 AI 生成图像、3D 和交互设计感兴趣的普通读者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 介绍他人作品时会写清楚是谁做的、用了什么方法、结果能用在哪里。例如介绍 Nano Banana 3 的法线和深度贴图时，说明贴图可以「直接丢进 Blender / Three.js 做视差、后期重新打光」。</li>
+<li><strong>与 Bio 的错位：</strong> 基本一致。少数帖子只有一句感叹或一句玩笑，和策展定位不符。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口 2026-12-07 10:39 至 2026-12-21 09:08（Asia/Shanghai），非转推 105 条，其中主帖 31 条、回复 74 条。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>他人作品与创作者介绍</td>
+<td>约 8–10 条</td>
+<td><a href="https://x.com/sundyme/status/2131251969599889604">日本独立开发者的 FLKB 键盘 App</a></td>
+<td>48,396 曝 / 408 赞 / 204 藏</td>
+</tr>
+<tr>
+<td>模型图像 / 3D 能力实测与转述</td>
+<td>约 10 条</td>
+<td><a href="https://x.com/sundyme/status/2131679160867467718">GPT-6.3 Astra 还原隐藏的手写字</a></td>
+<td>117,354 曝 / 1,159 赞 / 532 藏</td>
+</tr>
+<tr>
+<td>自己动手的压测</td>
+<td>约 3 条</td>
+<td><a href="https://x.com/sundyme/status/2130627903901831286">Nano Banana 3 法线和深度质量压测</a></td>
+<td>19,297 曝 / 262 赞 / 207 藏</td>
+</tr>
+<tr>
+<td>工具与开源项目发布</td>
+<td>约 5 条</td>
+<td><a href="https://x.com/sundyme/status/2133186581326709108">Mixfont 中文字体生成</a></td>
+<td>3,219 曝 / 32 赞 / 55 藏，收藏率约 1.709%</td>
+</tr>
+<tr>
+<td>泛娱乐与一句话帖</td>
+<td>约 3–4 条</td>
+<td><a href="https://x.com/sundyme/status/2133152834019541480">用这种方式学英文很有趣。</a></td>
+<td>134,392 曝 / 2,305 赞 / 1,410 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序，数字为 09:13 复核值。时间为 Asia/Shanghai。「曝光/粉丝」= 曝光 ÷ 21,806。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/sundyme/status/2133152834019541480">用这种方式学英文很有趣。</a>（12-16 18:50，视频）</td>
+<td>134,392</td>
+<td>2,305</td>
+<td>33</td>
+<td>1,410 藏，收藏率约 1.049%，曝光约为粉丝的 6.16 倍，转发 379。正文只有一句，价值全在视频里：一组走路姿态配上英文单词。第二天他补了一条追查原作者的长帖。可学的是视频本身可以被反复观看和模仿；正文没有交代来源，这一点不宜照搬。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/sundyme/status/2131679160867467718">刚看 @techguyver 发的一段 GPT-6.3 Astra 实测，靠只展示视频画面和声音就能还原隐藏的手写字，多模态做到这一步确实有点离谱。</a>（12-12 17:14，视频）</td>
+<td>117,354</td>
+<td>1,159</td>
+<td>16</td>
+<td>532 藏，收藏率约 0.453%，曝光约为粉丝的 5.38 倍。注明了来源作者，并用一句话概括模型做到了什么。曝光和第 1 名接近（约为其 87%），收藏率不到第 1 名的一半。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/sundyme/status/2131251969599889604">日本独立开发者 @horiR_maker 做了个叫 FLKB 的 iOS/iPadOS 键盘 App，挺有意思的。</a>（12-11 12:57，视频）</td>
+<td>48,396</td>
+<td>408</td>
+<td>13</td>
+<td>204 藏，收藏率约 0.422%。写明作者，并具体描述功能：键盘可以掰出弧度、拆成左右分体、按手型保存布局。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/sundyme/status/2130627903901831286">刷了一圈 Nano Banana 3 的 3D 贴图实测，自己也拿图库里两张最刁钻的 2D 图压测了一下……</a>（12-09 19:37，2 图）</td>
+<td>19,297</td>
+<td>262</td>
+<td>4</td>
+<td>207 藏，收藏率约 1.073%。自己挑两张难例压测，分别说明透明外壳和强反光材质下的结果，最后判断贴图能否直接用于后续制作。可学：不只转述别人的实测，自己补一个难例。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/sundyme/status/2132126805566083280">以前一直觉得自己做硬件门槛太高……GPT-6.3 Astra 的 PCB 布线能力</a>（12-13 22:53，视频）</td>
+<td>18,807</td>
+<td>268</td>
+<td>21</td>
+<td>206 藏，收藏率约 1.095%。引用他人案例并转述作者复盘中的不足（缺去耦电容、内层介质偏薄），既介绍能力，也说明局限。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：</p>
+<ul>
+<li><a href="https://x.com/sundyme/status/2133560414038634846">昨天转的这条“走路学英语”小视频很受欢迎，扒了一下原始出处……</a>（12-17 21:50，引用帖）9,577 曝 / 120 藏，收藏率约 1.253%。查明原作者是动态设计师 Alexander Gladun，原作诞生于 2021 年的 #Motiontober 挑战，英文单词是后来网友配上去的，并介绍作者后来把作品重构到 Rive 做成交互网站。</li>
+<li><a href="https://x.com/sundyme/status/2133186581326709108">Mixfont 中文字体生成</a>（12-16 21:04）3,219 曝 / 55 藏，收藏率约 1.709%，窗口内较高。写明可以批量生成 3,500 多个同风格汉字、导出可安装的字体文件、付费版带商用授权。曝光不高，但信息可以直接拿去用。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-14 00:00 起，Asia/Shanghai，非转推）：52 条，其中主帖 14 条，回复 38 条。</li>
+<li>采样窗口主帖 31 条，分布较均匀，单日最多 4 条。</li>
+<li>主帖 : 回复 ≈ 31 : 74。</li>
+<li>主帖时段（Asia/Shanghai）多在 18:00 至次日 03:00，晚上和凌晨较多。</li>
+<li>产能来自持续浏览和筛选他人作品，加上少量自己动手的压测。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 10.9:1，关注 1,993，比例不高但谈不上互关号。</li>
+<li><strong>回复工时（串门）：</strong> 窗口内回复 74 条，多于主帖，回复里有对他人作品的追问。</li>
+<li><strong>钩子话术：</strong> 常用「挺有意思的」「确实有点离谱」这类轻判断；工具帖用「再也不用羡慕……」这类收益句。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 没有明显擦边。</li>
+<li><strong>跨平台导流：</strong> 未见明显导流；追查出处的帖子提到原作在小红书的数据。</li>
+<li><strong>其他（今天的看数角度）：</strong> 「走路学英语」一条占窗口主帖收藏的约 47.3%。它说明「能拿走的东西」不一定在正文里，也可以是视频本身展示的一种可模仿的做法。曝光第二的 Astra 手写字实测同样是视频，但收藏率只有约 0.453%，差别在于前者观众看完可以照着玩，后者更多是看一个能力展示。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>可模仿的视频</th>
+<th>能力展示视频</th>
+<th>平帖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/sundyme/status/2133152834019541480">用这种方式学英文很有趣。</a> 134,392 曝 / 1,410 藏</td>
+<td><a href="https://x.com/sundyme/status/2131679160867467718">Astra 还原隐藏的手写字</a> 117,354 曝 / 532 藏</td>
+<td><a href="https://x.com/sundyme/status/2132512928268263903">疯了，这也可以？</a> 1,144 曝 / 1 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>一句话 + 视频，视频本身是一种学习方式</td>
+<td>注明来源 + 一句评价 + 视频</td>
+<td>一句感叹 + 视频</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>视频</td>
+<td>视频</td>
+<td>视频</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>两条高曝光视频的曝光接近，收藏率相差约 2.31 倍（1.049% 对 0.453%）。</td>
+<td>能力展示让人惊叹，但不一定让人想存。</td>
+<td>只有感叹、没有说明的帖子，曝光和收藏都低。</td>
+</tr>
+</tbody>
+</table>
+<p>今天的判断：看一条帖子时，先问读者看完能拿走什么。对视频帖，要看视频本身是不是一种可以照做的方法，而不只看正文长短。</p>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>介绍他人作品时写清作者、方法和用途。</strong> → 迁到微李玩AI：转述一个 AI 医疗或检验相关案例时，写明出处、用了什么工具、结果能用在哪个环节。</li>
+<li><strong>自己补一个难例压测。</strong> → 迁到 LIS / AI入企：别人展示某个模型能力后，我们用一个容易出错的检验场景去测，写清楚哪里对、哪里不对。</li>
+<li><strong>爆款之后追查原始出处并补幕后细节。</strong> → 迁到微李玩AI：一条转发内容受欢迎后，第二天发一条说明原始来源和背景，顺便纠正流传中的不准确之处。</li>
+<li><strong>工具发布写清输出形式和使用限制。</strong> → 迁到小程序 / 定制开发：介绍工具时写明导出格式、是否可商用、适合什么场景。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：转发他人视频要注意版权和署名。「走路学英语」帖正文没有写原作者，第二天的追查帖弥补了这一点。</li>
+<li>信任与品牌损耗：一句话感叹帖显得随意。医疗内容转发他人素材时必须注明来源。</li>
+<li>与我们定位冲突点：他的内容偏设计和创意，迁移时要换成检验、输血或企业场景的案例。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周做一条 10–20 秒的短视频，展示一种可以照着做的小方法，例如「看懂一张检验报告单的三个步骤」，正文一句话说明用途，并注明资料来源。</li>
+<li>如果这条表现好，第二天补一条出处和背景说明。</li>
+<li>一周后比较这条和同期「只展示 AI 能做什么」的视频帖的收藏率。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 10760982，start_time=2026-12-07T00:00:00Z，exclude=retweets，翻页取全；非转推 105 条，主帖 31 条，回复 74 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-21 09:11 Asia/Shanghai。</li>
+<li>Top 帖复核：get_posts_by_ids，2026-12-21 09:13 Asia/Shanghai，与首次读取一致；作者均为 @sundyme。</li>
+<li>视频内容根据帖子正文和次日追查帖的描述判断，未逐帧观看视频。</li>
+<li>窗口主帖整体收藏率 = 2,978 / 398,445 ≈ 0.747%。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
