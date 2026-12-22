@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fox · @indie_maker_fox · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-c.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 把一套技能整理成一张图 + 用一句「建议保存」点明用途</span>
+    <h1>Fox · @indie_maker_fox</h1>
+<blockquote>
+<p>可学 · 把一套技能整理成一张图，并用一句「建议保存」点明用途；短句本身不是收藏原因，图里的结构才是</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/indie_maker_fox</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-22 09:15 读取帖子，09:14 读取账号资料，09:14 复核两张技能地图帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Fox / @indie_maker_fox</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2024-12-07，约 2.0 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>18,088 / 1,267 / 9,589</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>1,670 / 261</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio：TanStack 模板 TanStarter.dev、Nextjs 模板 MkSaaS.com、AI 生图模板 MkImage.ai；「主业是大厂高工，副业搞独立开发」「公开构建，专注 AI 相关的技术分享」「产品出海，2 年收入破 $10 万美刀」。主页链接指向出海交流社群 Discord。粉关比约 14.3:1。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个做 SaaS 模板和产品出海的华语独立开发者：窗口内两条只有一句话加一张图的「技能地图」帖，拿走了主帖收藏的约 84.7%。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 模板产品、独立开发、AI 技术分享、出海收入。</li>
+<li><strong>时间线实际：</strong> 窗口内主帖 25 条，包括技能集地图、单个技能推荐、BetterLaunch 每周新品和运营数字、模板更新、模型订阅选择，以及少量感想。</li>
+<li><strong>目标受众：</strong> 用 AI 编程做产品和出海的中文开发者，以及对 Agent Skill 感兴趣的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 会把自己或别人整理的技能集做成一张总览图，再配一句很短的推荐。产品侧持续公开 BetterLaunch 的用户数、提交数和上架数。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 写「专注 AI 相关的技术分享」，但窗口里不少帖子是转发式短评或产品通知，技术分享集中在 12-21 的技能地图。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口 2026-12-08 22:30 至 2026-12-22 00:31（Asia/Shanghai），非转推 72 条，其中主帖 25 条、回复 47 条。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent 技能集地图与单个技能推荐</td>
+<td>4 条</td>
+<td><a href="https://x.com/indie_maker_fox/status/2134815122128527423">对 pstack 技能集感兴趣的朋友建议保存这个 map</a></td>
+<td>91,609 曝 / 904 赞 / 10 回复 / 1,691 藏</td>
+</tr>
+<tr>
+<td>BetterLaunch 产品发布与运营数字</td>
+<td>约 4 条</td>
+<td><a href="https://x.com/indie_maker_fox/status/2131949293879939482">65 days of BetterLaunch, by the numbers</a></td>
+<td>1,506 曝 / 8 赞 / 5 回复 / 2 藏</td>
+</tr>
+<tr>
+<td>模板与工具更新</td>
+<td>约 3 条</td>
+<td><a href="https://x.com/indie_maker_fox/status/2131177401032032710">Cloudflare CLI 1.0 正式发布，TanStarter 同步升级</a></td>
+<td>2,299 曝 / 9 赞 / 1 回复 / 7 藏</td>
+</tr>
+<tr>
+<td>模型与订阅选择、工具短评</td>
+<td>约 6 条</td>
+<td><a href="https://x.com/indie_maker_fox/status/2130975575854772484">Gemini，目前的主力模型 / Codex，本月已经取消订阅</a></td>
+<td>2,274 曝 / 5 赞 / 2 回复 / 0 藏</td>
+</tr>
+<tr>
+<td>SEO 自动化与开发流程</td>
+<td>1 条</td>
+<td><a href="https://x.com/indie_maker_fox/status/2133416993403674750">每周跑 2 次定时任务，让 AI 连上 openseo 检查 SEO 数据</a></td>
+<td>1,803 曝 / 5 赞 / 1 回复 / 7 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。两张地图帖为 09:14 复核值，其余为 09:15 读取值。「曝光/粉丝」= 曝光 ÷ 18,088。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/indie_maker_fox/status/2134815122128527423">对 pstack 技能集感兴趣的朋友建议保存这个 map</a>（12-21 08:56，配图）</td>
+<td>91,609</td>
+<td>904</td>
+<td>10</td>
+<td>1,691 藏，收藏多于赞（约 1.87 倍），收藏率约 1.845%，曝光约为粉丝的 5.06 倍，占窗口主帖收藏约 70.2%。正文不到 30 字，价值在图：一张把技能集摊开的地图。句子直接告诉目标读者「感兴趣」并给出动作「建议保存」。可学。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/indie_maker_fox/status/2134859943086059968">pstack 中的 bro 技能是什么神仙技能啊！</a>（12-21 11:54，引用第 1 条）</td>
+<td>21,198</td>
+<td>132</td>
+<td>5</td>
+<td>188 藏，收藏率约 0.887%。地图发出约 3 小时后，挑其中一个技能单独夸。它把地图帖的读者再带回来一次，但没有解释这个技能做什么。可学的是「总览之后拆单点」，内容需要补上用途。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/indie_maker_fox/status/2134830972747284914">对 matt pocock 技能集感兴趣的朋友建议保存这个 map</a>（12-21 09:59，配图）</td>
+<td>16,212</td>
+<td>227</td>
+<td>6</td>
+<td>347 藏，收藏率约 2.136%，窗口主帖最高。与第 1 条同一句式，换了另一套技能集，间隔约 1 小时。曝光只有第 1 条的约 17.7%，收藏率反而更高，说明愿意点开的人里存下的比例更大。可学。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/indie_maker_fox/status/2132094178976989445">T3 code 升级之后更加好用了</a>（12-13 20:43，配图）</td>
+<td>9,926</td>
+<td>21</td>
+<td>7</td>
+<td>18 藏，收藏率约 0.181%。列出 Thread Group 和后台压缩两个新功能，并说自己用 Fox Bot 管理项目。有信息，但没有图示或步骤。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/indie_maker_fox/status/2131636497510240549">感谢整理和分享，受益良多 ❤️</a>（12-12 14:25，引用帖）</td>
+<td>7,945</td>
+<td>25</td>
+<td>0</td>
+<td>43 藏，收藏率约 0.541%。转发感谢，收藏应主要来自被引用的原内容，不宜算作他本人的内容结构。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：</p>
+<ul>
+<li><a href="https://x.com/indie_maker_fox/status/2134801049718563035">再次推荐 matt skills 中的 improve-codebase-architecture 技能</a>（12-21 08:00，配图）4,036 曝 / 60 藏，收藏率约 1.487%。这是当天技能话题的前一条，说明这个技能「会分析项目哪里设计不合理，并给出优化方案」。</li>
+<li><a href="https://x.com/indie_maker_fox/status/2133791062829486278">渐渐地，我似乎也没有了发推的欲望</a>（12-18 13:06）5,891 曝 / 2 藏，收藏率约 0.034%，回复 27。感想引来讨论，没有人需要存。</li>
+<li>两张地图合计 2,038 藏，占窗口主帖收藏 2,406 的约 84.7%。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-15 00:00 起，Asia/Shanghai，非转推）：44 条，其中主帖 16 条，回复 28 条。</li>
+<li>采样窗口主帖 25 条：12-21 最多 5 条。</li>
+<li>主帖 : 回复 ≈ 25 : 47。</li>
+<li>主帖时段（Asia/Shanghai）多在 06:00–15:00。</li>
+<li>产能不高，爆发集中在一天内围绕同一主题连发：08:00 推荐单个技能，08:56 发 pstack 地图，09:59 发 matt pocock 地图，11:54 再拆 bro 技能。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 14.3:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 回复 47 条，约为窗口主帖的 1.9 倍，回复曝光合计 15,900。</li>
+<li><strong>钩子话术：</strong> 「对……感兴趣的朋友建议保存这个 map」。先限定人群，再给保存动作。没有夸张数字。</li>
+<li><strong>平台激励：</strong> 有蓝标，未见围绕激励的内容。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 无。</li>
+<li><strong>跨平台导流：</strong> 模板站、BetterLaunch，以及 Bio 中的出海交流社群。</li>
+<li><strong>其他（今天的看数角度）：</strong> 配图主帖 9 条，合计收藏率约 1.640%；无媒体主帖 16 条，合计约 0.494%。正文少于 80 字的 15 条合计收藏率约 1.412%，150 字以上的 4 条合计约 0.125%。这里短帖收藏率高，是因为短帖配了地图，不是因为短。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>技能地图</th>
+<th>同一技能的单点推荐</th>
+<th>产品运营数字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/indie_maker_fox/status/2134815122128527423">pstack 技能集 map</a> 91,609 曝 / 1,691 藏</td>
+<td><a href="https://x.com/indie_maker_fox/status/2134859943086059968">bro 技能是什么神仙技能</a> 21,198 曝 / 188 藏</td>
+<td><a href="https://x.com/indie_maker_fox/status/2131949293879939482">65 days of BetterLaunch</a> 1,506 曝 / 2 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>一句限定人群 + 保存动作 + 一张总览图</td>
+<td>引用总览帖 + 情绪化夸奖</td>
+<td>用户数、提交数、发布数、收录数</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>图是主体</td>
+<td>有情绪，没有说明技能用途</td>
+<td>有数字，面向自己的产品</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 1.845%。</td>
+<td>收藏率约 0.887%，约为地图帖的一半。</td>
+<td>收藏率约 0.133%，读者与技能话题不同。</td>
+</tr>
+</tbody>
+</table>
+<p>今天的判断：昨天九原客的长帖被收藏，是因为正文里有能复制的规则；Fox 的短帖被收藏，是因为图里有能反复查看的结构。<strong>字数不决定收藏，决定收藏的是读者以后还要不要回来看。</strong> 第二张地图收藏率高于第一张，但曝光小得多，说明同一句式连续使用时，后一条更容易只触达已经感兴趣的人。</p>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>把一套工具或流程画成一张总览图。</strong> → 迁到 LIS / 输血信息化：例如「检验科常见 AI 辅助环节地图」，按申请、检测、审核、报告列出每一步能用的工具和人工确认点。</li>
+<li><strong>用「对……感兴趣的朋友建议保存」限定读者并给出动作。</strong> → 迁到微李玩AI：只在确实有可保存资料时使用，避免每条都喊收藏。</li>
+<li><strong>总览之后拆一个单点，并补上它做什么。</strong> → 迁到 AI入企：地图发出后，挑一个企业最常用的环节，写清输入、输出和注意事项。</li>
+<li><strong>同一天围绕一个主题连发，但后一条要换信息，不要只换名字。</strong> → 迁到微李玩AI：第二张图如果结构相同，应在正文补一句两套方案的差别。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：未见明显风险。</li>
+<li>信任与品牌损耗：如果地图并非自己整理，需要标明来源；本次读取只能看到帖子文字和配图存在，未核对图中内容的原始作者。</li>
+<li>与我们定位冲突点：他的读者熟悉 Agent Skill 术语。面向检验科或企业客户时，地图上的名称要换成业务流程名称。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周做一张「微李玩AI 常用 AI 工作流地图」，正文只写一句：对想把 AI 用进检验或企业流程的朋友，建议保存这张图。</li>
+<li>第二天挑地图上的一个环节，发一条说明它解决什么问题、输入什么、输出什么。</li>
+<li>记录两张帖子的收藏率和收藏数，和同期纯文字推荐对比。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 1865299069092139008，start_time=2026-12-08T00:00:00Z，exclude=retweets，翻页取全；非转推 72 条，主帖 25 条，回复 47 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-22 09:14 Asia/Shanghai。</li>
+<li>地图帖复核：get_posts_by_ids，2026-12-22 09:14 Asia/Shanghai。pstack 地图由 91,585 曝 / 1,690 藏变为 91,609 曝 / 1,691 藏；matt pocock 地图由 16,199 曝 / 346 藏变为 16,212 曝 / 347 藏。</li>
+<li>窗口主帖整体收藏率 = 2,406 / 186,409 ≈ 1.291%，五人中最高。</li>
+<li>配图内容未下载查看，关于「地图」的判断依据是帖子文字中的 map 和附件为图片。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
