@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kent C. Dodds · @kentcdodds · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-a.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 引用别人的方法或第三方介绍 + 补一句自己把它接进了哪一步</span>
+    <h1>Kent C. Dodds · @kentcdodds</h1>
+<blockquote>
+<p>可学 · 引用别人的方法或第三方对自己产品的介绍，再补一句「我就是这样做的，它接进了我的哪一步」；回复量很大，但回复不是我们要学的重点；只喊兴奋的短句不学</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/kentcdodds</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-23 09:14 读取帖子，09:15 读取账号资料并复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Kent C. Dodds 🐨 / @kentcdodds</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2011-10-12，约 15.2 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>343,529 / 494 / 172,609</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>11,777 / 3,975</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio：「Husband, 6x Dad, Latter-day Saint, Founder」，链接 kody.codes、YouTube、kentcdodds.com。所在地 Highland, UT。粉关比约 695.4:1，五人中最高。置顶帖是「Here's how I avoid AI assistant lock-in」，12,433 曝 / 44 藏。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个从教学转向做产品 Kody 的海外开发者：窗口里回复约为窗口主帖的六倍，主帖大量是引用别人的内容；收藏最多的几条，是他在别人的方法或第三方介绍后面补上「我用 Kody 就是这样做的，它接进了我的流程」。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 先写家庭和信仰身份，再写 Founder，并给出 Kody 的链接。产品定位主要靠时间线体现。</li>
+<li><strong>时间线实际：</strong> 窗口主帖 32 条，多数围绕 Kody：避免 AI 助手锁定、个人软件生态、架构地图、安全测试、家人用 Kody 做网站。其余是生活内容，例如窗外风景、音乐剧演出、给妻子的每日短信。</li>
+<li><strong>目标受众：</strong> 用 AI 写代码的开发者，以及想让非技术人员也能做软件的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 把自己当作 Kody 的第一用户，反复讲「我的东西放在 Kody 里，换模型也不丢」；也讲家人不会写代码却做出了网站。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 几乎不提 Kody 做什么，新读者要点进链接才知道。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口 2026-12-09 09:51 至 2026-12-23 04:58（Asia/Shanghai），非转推 231 条，其中主帖 32 条、回复 199 条。主帖里有 19 条是引用帖。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kody 产品与使用方式</td>
+<td>约 15 条</td>
+<td><a href="https://x.com/kentcdodds/status/2132522345164362108">I built your personal software ecosystem.</a></td>
+<td>21,213 曝 / 150 赞 / 10 回复 / 152 藏</td>
+</tr>
+<tr>
+<td>引用他人观点或方法并点评</td>
+<td>约 8 条</td>
+<td><a href="https://x.com/kentcdodds/status/2135168877122461903">Formal verification libraries are popping up everywhere all of a sudden. Called it.</a></td>
+<td>18,518 曝 / 136 赞 / 15 回复 / 143 藏</td>
+</tr>
+<tr>
+<td>对 Agent 开发方式的提问与判断</td>
+<td>约 4 条</td>
+<td><a href="https://x.com/kentcdodds/status/2134046979416350899">How much of what you learned about "best practices" when coding with agents 6 months ago is still relevant today?</a></td>
+<td>20,111 曝 / 107 赞 / 52 回复 / 25 藏</td>
+</tr>
+<tr>
+<td>家庭与生活</td>
+<td>约 5 条</td>
+<td><a href="https://x.com/kentcdodds/status/2133265227190026265">Every weekday at 3pm, my wife receives a personal text message from me</a></td>
+<td>16,885 曝 / 82 赞 / 18 回复 / 45 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。第 3、5 条为 09:15 复核值，其余为 09:14 读取值。「曝光/粉丝」= 曝光 ÷ 343,529。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/kentcdodds/status/2132583121560436770">This is the magic we were promised</a>（12-15 05:06，引用帖）</td>
+<td>27,683</td>
+<td>181</td>
+<td>11</td>
+<td>50 藏，收藏率约 0.181%。正文只有一句感叹，内容在被引用的帖子里。曝光最高，收藏率低。慎学只喊兴奋。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/kentcdodds/status/2132012339129884788">I do this with Kody and it feeds right into my "factory" and bugs are fixed automatically.</a>（12-13 15:18，引用 @ankrgyl）</td>
+<td>23,231</td>
+<td>87</td>
+<td>17</td>
+<td>140 藏，收藏率约 0.603%，收藏约为点赞的 1.61 倍。被引用的原帖讲怎样改进 MCP：给每个工具加 send_feedback() 和 intent 字段、接入追踪、打开 Patterns，原帖 275,291 曝 / 2,970 藏。Kent 补的是这套方法在自己流程里接到了哪里。可学。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/kentcdodds/status/2132522345164362108">I built your personal software ecosystem.</a>（12-15 01:05，引用 @CloudflareDev）</td>
+<td>21,213</td>
+<td>150</td>
+<td>10</td>
+<td>152 藏，收藏数排窗口第 1，占窗口主帖收藏约 15.3%，收藏率约 0.717%。被引用的是 Cloudflare 开发者账号介绍 Kody 的视频：换 Agent 时脚本、记忆和自动化不必丢下。第三方来讲，他用一句话接住。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/kentcdodds/status/2134046979416350899">How much of what you learned about "best practices" when coding with agents 6 months ago is still relevant today?</a>（12-19 06:03）</td>
+<td>20,111</td>
+<td>107</td>
+<td>52</td>
+<td>25 藏，收藏率约 0.124%，回复 52 为窗口主帖最高，属于回复型。提问带来讨论，但问题本身没有给出做法，收藏少。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/kentcdodds/status/2135168877122461903">Formal verification libraries are popping up everywhere all of a sudden. Called it.</a>（12-22 08:21，引用自己 11-24 的帖子）</td>
+<td>18,518</td>
+<td>136</td>
+<td>15</td>
+<td>143 藏，收藏率约 0.772%。引用自己早先「PR 会消失，但怎样确认实现的就是你想要的」那条视频帖（53,719 曝 / 320 藏），用「Called it」说明自己之前的判断正在发生。可学的是回头引用自己的旧判断，但要有新证据。</td>
+</tr>
+</tbody>
+</table>
+<p>补充（曝光不在前五，但收藏率更高）：</p>
+<ul>
+<li><a href="https://x.com/kentcdodds/status/2135402686497562991">These are good tips</a>（12-22 23:50，引用 @neciudan）6,526 曝 / 76 藏，收藏率约 1.151%，窗口主帖最高。被引用的是别人整理的「从 Kent C. Dodds 那里学到的 9 条」，包括每次会话结束问 Agent「哪里最费劲」、把这些阻力记下来交给每晚的修复任务、让 Agent 使用它看不到的密钥、给每个 Agent 只开所需权限等。别人替他总结的方法清单，被收藏的比例很高。</li>
+<li><a href="https://x.com/kentcdodds/status/2130546927142134034">They seriously cooked on this. Amazing work here. Found one critical vulnerability in Kody...</a>（12-09 14:15，引用帖）13,955 曝 / 50 藏，收藏率约 0.358%。他公开说第三方红队测试在 Kody 里找到一个需要多步串联才能利用的严重漏洞，并指出逐个功能做 AI 审查容易漏掉这类问题。公开承认自己产品的漏洞，值得学。</li>
+<li><a href="https://x.com/kentcdodds/status/2134056211096256993">This is what I see outside my office window every day.</a>（12-19 06:40）16,308 曝 / 6 藏，收藏率约 0.037%。邀请大家分享家乡风景，曝光不低，几乎没人存。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-16 00:00 起，Asia/Shanghai，非转推）：135 条，其中主帖 19 条，回复 116 条。</li>
+<li>采样窗口主帖 32 条：12-22 最多 5 条。</li>
+<li>主帖 : 回复 ≈ 32 : 199。回复曝光合计 132,097。他大量时间花在回复别人。</li>
+<li>主帖时段（Asia/Shanghai）：00:00–09:00 共 25 条，对应美国白天。</li>
+<li>「高频」主要来自回复，不是主帖数量。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 695.4:1，关注只有 494，非常健康。</li>
+<li><strong>回复工时（串门）：</strong> 回复 199 条，是主帖的 6 倍多。回复能维持关系，但我们不把回复量当作要复制的增长手段。</li>
+<li><strong>钩子话术：</strong> 引用帖常用一句短评：「I do this with Kody」「Called it」「These are good tips」。短评本身信息少，价值取决于被引用的内容和他补上的那句用法。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 没有。</li>
+<li><strong>跨平台导流：</strong> kody.codes、YouTube、个人站。</li>
+<li><strong>其他（今天的看数角度）：</strong> 第三方背书。Cloudflare 开发者账号介绍 Kody，别人整理他的 9 条经验，第三方红队测试他的产品。他把这些引用回来，收藏都不高不低地落在「有人验证过」的内容上。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>引用方法并补上自己的用法</th>
+<th>第三方介绍自己的产品</th>
+<th>一句兴奋</th>
+<th>提问引发回复</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/kentcdodds/status/2132012339129884788">I do this with Kody and it feeds right into my "factory"</a> 23,231 曝 / 140 藏</td>
+<td><a href="https://x.com/kentcdodds/status/2132522345164362108">I built your personal software ecosystem.</a> 21,213 曝 / 152 藏</td>
+<td><a href="https://x.com/kentcdodds/status/2132583121560436770">This is the magic we were promised</a> 27,683 曝 / 50 藏</td>
+<td><a href="https://x.com/kentcdodds/status/2134046979416350899">How much of what you learned about "best practices"...</a> 20,111 曝 / 25 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>别人的方法 + 自己接到哪一步</td>
+<td>第三方视频 + 一句定位</td>
+<td>一句感叹 + 引用</td>
+<td>两个连续问题</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>「factory」「automatically」</td>
+<td>无数字</td>
+<td>情绪强</td>
+<td>无数字</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 0.603%。</td>
+<td>收藏率约 0.717%。</td>
+<td>曝光最高，收藏率约 0.181%。</td>
+<td>回复最多，收藏率约 0.124%。</td>
+</tr>
+</tbody>
+</table>
+<p>窗口主帖整体收藏率 = 991 / 409,625 ≈ 0.242%。</p>
+<p>今天的判断：<strong>Kent 的收藏不来自他自己长篇讲产品，而来自把别人已经讲清楚的方法或介绍，接上自己真实的用法。</strong> 曝光最高的一句「This is the magic we were promised」收藏率只有约 0.181%；回复最多的提问收藏率约 0.124%。另外，别人整理的「9 条经验」被他引用后收藏率约 1.151%，说明一份替作者归纳好的方法清单，本身就是读者愿意存的东西。</p>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>引用别人的方法时，补一句自己把它接进了哪一步。</strong> → 迁到 LIS / AI入企：看到一个好的审核或自动化方法，写「我们在报告审核前加了这一步，异常会先停下来等人确认」。</li>
+<li><strong>请客户或合作方讲他们怎么用，再引用回来。</strong> → 迁到 LIS：在对方同意的前提下，引用科室使用者的真实反馈，比自己介绍功能更可信。注意患者和医院信息要脱敏。</li>
+<li><strong>公开第三方测试发现的问题，并说明它为什么难被发现。</strong> → 迁到 LIS：写一次测试发现的边界情况，以及现有检查为什么漏掉它、后来怎么补上。</li>
+<li><strong>回头引用自己早先的判断，并给出新证据。</strong> → 迁到微李玩AI：之前预测过的趋势有了新进展时，引用旧帖并写清新证据。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：大量引用和短评，如果没有补充自己的用法，容易显得像转发号。</li>
+<li>信任与品牌损耗：频繁把话题引回自己的产品，读者可能觉得每条都是广告。</li>
+<li>与我们定位冲突点：不学靠回复量维持曝光；医院项目的第三方背书必须经过对方同意并脱敏。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周找一条与检验或医院信息化相关、方法讲得清楚的帖子，引用它并补一句我们在哪个环节这样做、结果如何。</li>
+<li>整理一份「我们做 AI 入企项目时反复遇到的 5 个问题」，每条写问题、做法和人工确认点，作为可收藏的清单。</li>
+<li>一周后比较引用并补充用法的帖子、清单帖和普通产品介绍帖的收藏率。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 389681470，start_time=2026-12-09T00:00:00Z，exclude=retweets，翻页取全（10 页）；非转推 231 条，按 referenced_tweets 中是否有 replied_to 区分，主帖 32 条，回复 199 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-23 09:15 Asia/Shanghai。</li>
+<li>关键帖复核：get_posts_by_ids，2026-12-23 09:15 Asia/Shanghai。生态帖仍为 21,213 曝 / 152 藏；形式化验证帖曝光由 18,515 变为 18,518；「These are good tips」由 6,516 曝 / 75 藏变为 6,526 曝 / 76 藏。</li>
+<li>被引用帖：按编号读取 @ankrgyl 2131785894063690031、@CloudflareDev 2132522002359742931、Kent 自己的 2125272609193673186、@neciudan 2135389937834873098。</li>
+<li>窗口主帖整体收藏率 = 991 / 409,625 ≈ 0.242%。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

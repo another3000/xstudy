@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chubby · @kimmonismus · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-e.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 日终汇总拿曝光 + 把报告拆成带数字和出处的条目拿收藏</span>
+    <h1>Chubby · @kimmonismus</h1>
+<blockquote>
+<p>可学 · 高频 AI 新闻号：日终汇总拿曝光和点赞，把一份报告或一次发布拆成带数字、带出处的条目更容易被收藏；窗口只有约一天，结论限于这段时间</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/kimmonismus</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-23 09:14 读取帖子，09:15 读取账号资料并复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Chubby♨️ / @kimmonismus</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2022-09-23，约 4.2 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>171,535 / 3,690 / 49,017</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>11,256 / 3,479</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio：「Tech Analyst &amp; Content Creator. Editor-in-Chief @getsuperintel - Community of 300k+ in total」。所在地德国。粉关比约 46.5:1。置顶帖是与 Satya Nadella 的合影，225,458 曝 / 42 藏。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个德国 AI 新闻与评论号，发帖极密：从 12-22 06:14 到 12-23 07:30（Asia/Shanghai）约 25 小时里发了 20 条主帖和 30 条回复。曝光最高的是「Just to sum up today」日终汇总，收藏率更高的是把报告、发布或当事人说法拆成具体数字和出处的条目帖。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 科技分析师与内容创作者，Superintel 主编，社区合计 30 万以上。</li>
+<li><strong>时间线实际：</strong> 窗口主帖 20 条，集中在 OpenAI、Anthropic、Moonshot 的模型发布和内部消息，另有自己做的游戏测试视频、播客片段、科普好消息和芯片新闻。</li>
+<li><strong>目标受众：</strong> 跟踪前沿 AI 进展的英文读者，包括开发者、投资人和行业观察者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 速度快，常在消息出现后很快写出要点；喜欢在结尾加一句「All of this in 2026」之类的时间感叹。多数帖子配图或视频。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 强调分析，窗口里不少帖子是转述媒体报道，分析主要体现在挑选哪些数字和加一句判断。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口 2026-12-22 06:14 至 2026-12-23 07:30（Asia/Shanghai），非转推 50 条，其中主帖 20 条、回复 30 条。接口从 12-09 起查询，但返回的最早一条是 12-22 06:14，所以这个窗口只有约 25 小时。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日终汇总</td>
+<td>1 条</td>
+<td><a href="https://x.com/kimmonismus/status/2135136888776204771">Just to sum up today</a></td>
+<td>165,449 曝 / 3,724 赞 / 129 回复 / 403 藏</td>
+</tr>
+<tr>
+<td>Anthropic 内部进展与研究报告</td>
+<td>约 7 条</td>
+<td><a href="https://x.com/kimmonismus/status/2135475713620746542">Two METR researchers spent two months inside Anthropic</a></td>
+<td>24,442 曝 / 438 赞 / 28 回复 / 157 藏</td>
+</tr>
+<tr>
+<td>模型发布与跑分</td>
+<td>约 3 条</td>
+<td><a href="https://x.com/kimmonismus/status/2135281164956971176">Moonshot just released Kimi K3.2 Flash</a></td>
+<td>49,812 曝 / 1,100 赞 / 75 回复 / 173 藏</td>
+</tr>
+<tr>
+<td>自己上手的模型测试</td>
+<td>约 3 条</td>
+<td><a href="https://x.com/kimmonismus/status/2135440855800467541">I put Opus 5.6 through to test with my three go-to game tests</a></td>
+<td>29,656 曝 / 640 赞 / 45 回复 / 142 藏</td>
+</tr>
+<tr>
+<td>播客、视频生成与其他科技新闻</td>
+<td>约 6 条</td>
+<td><a href="https://x.com/kimmonismus/status/2135367251528397042">A business owner with no technical background built his whole sales operation over one weekend</a></td>
+<td>18,120 曝 / 168 赞 / 61 回复 / 96 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序，数字为 09:15 复核值。「曝光/粉丝」= 曝光 ÷ 171,535。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/kimmonismus/status/2135136888776204771">Just to sum up today</a>（12-22 06:14）</td>
+<td>165,449</td>
+<td>3,724</td>
+<td>129</td>
+<td>403 藏，收藏率约 0.244%，点赞很高，收藏约为点赞的 0.11 倍。曝光约为粉丝的 0.96 倍，占窗口主帖曝光约 24.7%、收藏约 17.7%。四条要点：GPT-6.3 Astra 发布 10 天后被超过、OpenAI 至少两个内部模型、Anthropic 发布的 Opus 5.6 其实是内部 Model 6、GPT-Ada 解决的开放 Erdős 问题是此前纪录的 3.5 倍以上。结尾「All of this in 2026.」。汇总方便读者跟上当天，但每条只点到为止。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/kimmonismus/status/2135312180455035186">Anthropic just crossed the 50% mark in AI R&amp;D automation.</a>（12-22 17:51，配图）</td>
+<td>65,355</td>
+<td>1,315</td>
+<td>91</td>
+<td>222 藏，收藏率约 0.340%。解释 AL4 的含义，并列出 January 2026 约 0%、August 2026 约 26%、November 2026 51%，最后一句「From virtually zero to more than half in less than a year.」。一个指标加三个时间点，读者能看懂变化速度。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/kimmonismus/status/2135321681119875182">Update: Anthropic internally expects significant levels of recursive self-improvement as early as summer 2027, according to the Financial Times.</a>（12-22 18:28，配图）</td>
+<td>50,370</td>
+<td>1,221</td>
+<td>53</td>
+<td>229 藏，收藏率约 0.455%，收藏数排窗口第 2。开头写明出处是金融时报，并区分「reportedly」。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/kimmonismus/status/2135281164956971176">Moonshot just released Kimi K3.2 Flash, beating DeepSeek V4.1 Flash on 29 out of 33 benchmarks in its own evaluation</a>（12-22 15:47，引用帖，配图）</td>
+<td>49,827</td>
+<td>1,100</td>
+<td>75</td>
+<td>173 藏，收藏率约 0.347%。注明是厂商自己的评测，并补充排除内部基准后是 26 项中的 24 项，再列上下文长度、价格、芯片适配。可学的是把「谁测的」写出来。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/kimmonismus/status/2135284761279045817">If you want to understand how fast software development is changing, read this: Boris Cherny, the creator of Claude Code, says "We are entering the software singularity."</a>（12-22 16:02，引用 Boris Cherny 原帖，配图）</td>
+<td>40,182</td>
+<td>748</td>
+<td>78</td>
+<td>210 藏，收藏率约 0.523%。先解释「软件奇点」指开发软件的时间少于规划时间，再列数字：Claude 写出 Anthropic 合并代码的比例从 2025 年 2 月的个位数低位到接近 100%，一名产品工程师的产出相当于几年前 10 到 100 名工程师，路线图周期从 4–6 个月缩短到 2–3 个月再到 1 个月。被引用的原帖本身有 1,248,587 曝 / 12,189 藏。</td>
+</tr>
+</tbody>
+</table>
+<p>补充（曝光不在前五，但收藏率更高）：</p>
+<ul>
+<li><a href="https://x.com/kimmonismus/status/2135475713620746542">Two METR researchers spent two months inside Anthropic.</a>（12-23 04:41，引用帖，配图）24,442 曝 / 157 藏，收藏率约 0.642%，窗口主帖最高。九条要点都带数字，例如人类通过聊天发出的指令占比从 15% 降到 3% 以下、来自其他 Agent 团队的指令从 20% 升到 45% 以上、监控系统每月做 80 亿次自动判断而最终只有两人复核。结尾一句 tl;dr。可学的是把长报告拆成可核对的条目。</li>
+<li><a href="https://x.com/kimmonismus/status/2135440855800467541">I put Opus 5.6 through to test with my three go-to game tests</a>（12-23 02:22，90 秒视频）29,656 曝 / 142 藏，收藏率约 0.479%。固定的三项游戏测试，但正文主要是感受，没有写每项的结果差异。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>窗口约 25 小时（非转推）：50 条，其中主帖 20 条，回复 30 条。按北京时间，12-22 有 9 条主帖，12-23 截至 07:30 有 11 条主帖。</li>
+<li>主帖 : 回复 ≈ 20 : 30。回复曝光合计 70,370。</li>
+<li>主帖时段（Asia/Shanghai）：00:00–06:00 有 9 条，对应欧洲的白天；15:00–21:00 有 7 条。</li>
+<li>「高频」靠持续追踪新闻和快速整理，一天内能围绕同一事件连续更新多条。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 46.5:1，关注 3,690，比例健康。</li>
+<li><strong>回复工时（串门）：</strong> 回复 30 条，多于主帖。</li>
+<li><strong>钩子话术：</strong> 「Just to sum up today」「Update:」「If you want to understand... read this」。汇总和更新提示读者这是连续事件的最新状态。</li>
+<li><strong>平台激励：</strong> 有蓝标。有一条 PixVerse 视频帖带 #PixVerseV7 标签，可能是合作内容，未在帖子文字里看到明确标注。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 没有擦边。</li>
+<li><strong>跨平台导流：</strong> Superintel 社区、linktr.ee、播客和 YouTube。</li>
+<li><strong>其他（今天的看数角度）：</strong> 这个号的点赞远多于收藏。日终汇总 3,724 赞 / 403 藏，读者用点赞表示「看到了、认同」；而条目更具体、写明出处的帖子，收藏相对点赞的比例更高。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>日终汇总</th>
+<th>报告拆条</th>
+<th>低收藏新闻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/kimmonismus/status/2135136888776204771">Just to sum up today</a> 165,449 曝 / 403 藏</td>
+<td><a href="https://x.com/kimmonismus/status/2135475713620746542">Two METR researchers spent two months inside Anthropic</a> 24,442 曝 / 157 藏</td>
+<td><a href="https://x.com/kimmonismus/status/2135407929184690386">smugglers are getting NVIDIA chips into China...</a> 10,399 曝 / 12 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>四条当天大事，每条一句</td>
+<td>九条带数字的发现 + tl;dr</td>
+<td>一条新闻 + 一句评论</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>「All of this in 2026」</td>
+<td>多个百分比和数量</td>
+<td>无图或配图，数字少</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>曝光最高，收藏率约 0.244%。</td>
+<td>曝光约为汇总的 15%，收藏率约 0.642%，约为汇总的 2.6 倍。</td>
+<td>收藏率约 0.115%。</td>
+</tr>
+</tbody>
+</table>
+<p>窗口主帖整体收藏率 = 2,283 / 670,818 ≈ 0.340%。</p>
+<p>今天的判断：<strong>汇总负责让人跟上进度，拆条负责让人留下来以后查。</strong> 日终汇总把四件事各用一句话带过，曝光和点赞最高；METR 报告帖把一份长报告拆成九条，每条都有可以核对的数字，曝光不高但收藏率最高。对做每日 AI 简报的微李玩AI来说，这意味着简报可以保留「今日汇总」的形式，但其中最重要的一条应该单独展开，写清数字、出处和口径。</p>
+<p>限制：窗口只有约 25 小时，而且赶上多个大模型消息集中发布，不能代表他平时的表现。</p>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>把一份长报告拆成 5–9 条带数字的要点，最后加一句总结。</strong> → 迁到微李玩AI：解读一份行业报告或监管文件时，每条写一个数字和它的含义。</li>
+<li><strong>写明数字是谁测的、出自哪里。</strong> → 迁到 LIS：引用性能数据时写明是厂商资料、文献还是本院数据。</li>
+<li><strong>用三个时间点展示一个指标的变化。</strong> → 迁到 AI入企：例如某流程自动化比例在三个月份的变化，让读者看到速度。</li>
+<li><strong>日终汇总里挑最重要的一条单独展开。</strong> → 迁到微李玩AI：每日 AI 简报之外，补一条讲透当天最值得收藏的进展。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：高频追踪未证实的内部消息，容易转述不准确的信息；带标签的产品视频如果是合作内容，应明确标注。</li>
+<li>信任与品牌损耗：「More to come」「friends」等语气偏情绪化，医疗信息化账号不宜模仿。</li>
+<li>与我们定位冲突点：新闻速度不是我们的优势，医院客户更看重准确和可追溯。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周选一份 AI 医疗或检验相关报告，拆成 5 条带数字和出处的要点，末尾写一句总结。</li>
+<li>每日简报发布后，挑其中最重要的一条，单独写一条展开帖，注明数据来源。</li>
+<li>一周后比较汇总帖和拆条帖的收藏率。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 1573399256836309009，start_time=2026-12-09T00:00:00Z，exclude=retweets，翻页取全（3 页）；非转推 50 条，按 referenced_tweets 中是否有 replied_to 区分，主帖 20 条，回复 30 条。返回结果最早一条为 12-22 06:14（Asia/Shanghai）。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-23 09:15 Asia/Shanghai。</li>
+<li>关键帖复核：get_posts_by_ids，2026-12-23 09:15–09:17 Asia/Shanghai。日终汇总曝光由 165,444 变为 165,449；Boris Cherny 引用帖由 40,162 曝 / 209 藏变为 40,182 曝 / 210 藏；METR 报告帖由 24,342 曝 / 156 藏变为 24,442 曝 / 157 藏。列表接口对超过 280 字符的帖子只返回开头，长帖正文按帖子编号重新读取了完整文本。</li>
+<li>窗口主帖整体收藏率 = 2,283 / 670,818 ≈ 0.340%。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
