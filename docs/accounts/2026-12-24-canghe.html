@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>苍何 · @canghe · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-b.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 多 Agent 协作写清谁派活、谁验收、人最后确认哪一次</span>
+    <h1>苍何 · @canghe</h1>
+<blockquote>
+<p>可学 · 把一次多机协作写成「谁派活、谁验收、人最后只确认一次」的长文；带投入数字的成片负责被看见，能照着分工的过程负责被收藏。只喊「太猛了」的进度帖不学</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/canghe</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-24 09:13 前后读取帖子，09:18 读取账号资料，09:19 前后复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>苍何 / @canghe</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2020-02-09，约 6.9 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>49,180 / 801 / 4,595</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>987 / 501</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio：「Founder @wesight_ai」「Former Alibaba Engineer · Microsoft MVP」「Exploring AI global growth &amp; AI-native Agents / Skills / MCP / Open Source」。所在地武汉。粉关比约 61.4:1。置顶是 X Article「爆肝两周，我把 Codex 最全实战指南开源了」。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个做 Agent 工作台、同时大量实测新模型的华语工程师号：窗口里收藏几乎集中在两处——一篇讲清多台电脑如何组成 Agent 集群、人最后只验收一次的长文，和一条把清华开源项目 OpenMAIC 讲成「资料能变成能听、能问、能动手的课」并给出自己试用结果的推荐。只说模型「猛」、只贴一段生成视频的帖子，曝光可以到几千到一万，收藏接近零。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> WeSight 创始人，前阿里工程师、微软 MVP，关注 AI 全球化增长和 Agent / Skills / MCP / 开源。</li>
+<li><strong>时间线实际：</strong> 窗口主帖 17 条，大量围绕 GPT 6.3 Astra 的生成结果：圆明园复刻、MV、ThreeJS、MS Paint 蒙娜丽莎、漫画风 3D 小星球、PCB。真正讲工作方法的是置顶之外的那篇 Agent 集群长文，以及 OpenMAIC 试用。另有订阅方式提醒、浏览器停服等短帖。</li>
+<li><strong>目标受众：</strong> 同时用多个编程 Agent、想把个人开发扩成多机或多角色协作的中文开发者，也包括想看模型能做出什么画面的读者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 第一人称实测，愿意把耗时、Token、网格面、水珠数这类投入写出来；长文里把自己放进流程，写清哪个 Agent 负责设计、哪个负责开发、哪个负责验收。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 写了 AI global growth，窗口里几乎没有出海增长方法，主体是模型演示和 Agent 工具上手。长文结尾有邀请码和付费额度，属于产品导流，正文前半仍是分工说明。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口 2026-12-10 13:07 至 2026-12-23 21:55（Asia/Shanghai），非转推 32 条，其中主帖 17 条、回复 15 条。主帖里有 3 条是引用帖，1 篇是 X Article。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent 集群与多机协作长文</td>
+<td>1 篇</td>
+<td><a href="https://x.com/canghe/status/2132154757993443553">把多台电脑组成 Agent 集群，让 Codex、Claude、Antigravity完美协同，太爽了</a></td>
+<td>57,296 曝 / 427 赞 / 31 回复 / 772 藏</td>
+</tr>
+<tr>
+<td>开源项目试用，并交代自己拿它做成了什么</td>
+<td>1 条</td>
+<td><a href="https://x.com/canghe/status/2134847905207091376">清华大学的这个开源项目，OpenMAIC</a></td>
+<td>22,211 曝 / 311 赞 / 46 回复 / 354 藏</td>
+</tr>
+<tr>
+<td>模型生成作品，附耗时或规模数字</td>
+<td>约 6 条</td>
+<td><a href="https://x.com/canghe/status/2132376892452032702">用 GPT 6.3 Astra + Blender 复刻大火前的圆明园</a></td>
+<td>31,124 曝 / 190 赞 / 38 回复 / 91 藏</td>
+</tr>
+<tr>
+<td>只报进度或情绪的模型动态</td>
+<td>约 4 条</td>
+<td><a href="https://x.com/canghe/status/2132031523100733658">我的 GPT 6.3 已经彻夜未眠，猛猛干了 18 小时了</a></td>
+<td>9,659 曝 / 28 赞 / 9 回复 / 1 藏</td>
+</tr>
+<tr>
+<td>工具、订阅与日常</td>
+<td>约 5 条</td>
+<td><a href="https://x.com/canghe/status/2135649605983543298">Arc 浏览器停服，改用 ego lite 配合 Agent</a></td>
+<td>2,957 曝 / 16 赞 / 13 回复 / 3 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。数字为 09:19 前后按帖子编号复核值，与读取值一致或只差个位数以内。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/canghe/status/2132154757993443553">把多台电脑组成 Agent 集群，让 Codex、Claude、Antigravity完美协同，太爽了</a>（12-14 00:44，X Article）</td>
+<td>57,296</td>
+<td>427</td>
+<td>31</td>
+<td>772 藏，收藏率约 1.347%，收藏数排窗口第 1，占窗口主帖收藏约 59.8%。正文在长文里：先比较 T3 Code、Orca 卡在「人的注意力」，再写自己用 Mira 把十几个 Agent 放进一个频道，Codex 做产品设计、Antigravity 开发、Claude 总指挥和验收，人最后只核查一次。后半写 macbook、macmini、MacStudio 组网，以及邀请同事进空间、给权限和额度。可学的是分工和验收点；文末邀请码和「吸一口」式导流不必学。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/canghe/status/2132376892452032702">大家好，我用 GPT 6.3 Astra + Blender 花了 40 多个小时，花了 40 亿 Token 尝试复刻了大火前的圆明园……近5000万个网格面……22799颗水珠……树 4 万多棵</a>（12-14 15:27，视频约 224 秒）</td>
+<td>31,124</td>
+<td>190</td>
+<td>38</td>
+<td>91 藏，收藏率约 0.292%。投入和规模写得很具体，所以容易被看完、被转发讨论；但读者没有得到一套能带走的做法，收藏率不到长文的四分之一。作品数字负责曝光，不自动等于收藏。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/canghe/status/2134847905207091376">牛逼的，清华大学的这个开源项目🔥……OpenMAIC，能直接把你的学习资料变成一门能听、能问、能动手操作的 AI 互动课程</a>（12-21 11:06）</td>
+<td>22,211</td>
+<td>311</td>
+<td>46</td>
+<td>354 藏，收藏率约 1.594%，窗口主帖里收藏率最高，收藏数第 2。开头有情绪和「赶紧偷偷收藏一波」，但后面落到开源地址、免费课程 12 小节，以及他自己把 15 篇 Codex 教程做成可交互课程、再用一句话生成可调预算的 Agent 课件。可学的是推荐一个工具时补上「我拿它做成了什么」。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/canghe/status/2131785693387247882">GPT6.3 自己做的 MV，还蛮感动的。</a>（12-13 00:18）</td>
+<td>13,879</td>
+<td>77</td>
+<td>16</td>
+<td>33 藏，收藏率约 0.238%。有成片，没有过程、分工或可复用步骤。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/canghe/status/2132031523100733658">我的 GPT 6.3 已经彻夜未眠，猛猛干了 18 小时了，太猛 了</a>（12-13 16:35）</td>
+<td>9,659</td>
+<td>28</td>
+<td>9</td>
+<td>1 藏，收藏率约 0.010%。有时长，没有结果，也没有方法。进度感本身几乎不被收藏。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：</p>
+<ul>
+<li><a href="https://x.com/canghe/status/2135380532850737215">刚用 Claude Opus 5.6（Max 模式）纯代码搓了一颗可以拿在手里转的漫画风 3D 小星球……单文件 HTML……耗时 93</a>（12-22 22:22）2,550 曝 / 4 藏。细节很多，但没有进入前排曝光，说明细节要配上读者能拿走的结构，或者配上更大的传播入口。</li>
+<li><a href="https://x.com/canghe/status/2135272948265283647">建议 Claude 不要轻易尝试更换订阅方式……重新注册谷歌账号，也能直接过</a>（12-22 15:15）6,983 曝 / 5 藏。涉及绕过订阅校验的操作，不迁移。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-16 00:00 起，Asia/Shanghai，非转推）：12 条，其中主帖 7 条。</li>
+<li>采样窗口主帖 17 条：12-12、12-14 各 3 条；12-17、12-18、12-20 没有主帖。</li>
+<li>主帖 : 回复 ≈ 17 : 15。回复曝光合计 8,189，远低于主帖。</li>
+<li>主帖时段（Asia/Shanghai）：15:00–18:00 有 6 条，09:00–12:00 有 4 条。</li>
+<li>「高频」不成立。窗口主帖不到每天两条，收藏靠少数把过程写完整的帖子。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 61.4:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 回复 15 条，和主帖差不多，不是主要增长来源。</li>
+<li><strong>钩子话术：</strong> 标题爱用「太爽了」「牛逼的」「太猛了」。真正拉开收藏的不是这些词，而是长文里的角色分工，以及推荐帖里的开源地址和自己的试用结果。</li>
+<li><strong>平台激励：</strong> 有蓝标。长文和带视频的作品更容易被点开。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 没有擦边。有一条订阅与注册相关的操作建议，属于规避平台规则的风险内容。</li>
+<li><strong>跨平台导流：</strong> Bio 有链接；Agent 集群长文结尾放邀请码和地址。</li>
+<li><strong>其他（今天的看数角度）：</strong> 同一作者、同一周里， spectacle 和 procedure 分开了。圆明园把 40 小时、40 亿 Token、5,000 万网格面写全，曝光 31,124，收藏 91。集群长文曝光更高，收藏 772，因为它回答的是「多个 Agent 同时跑时，人怎么不被窗口拖死」。OpenMAIC 则是推荐帖里少见的后半段：不只说项目厉害，还写自己把旧教程做成了课。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>可收藏的长文</th>
+<th>高曝光作品</th>
+<th>进度情绪帖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/canghe/status/2132154757993443553">Agent 集群长文</a> 57,296 曝 / 772 藏</td>
+<td><a href="https://x.com/canghe/status/2132376892452032702">圆明园复刻</a> 31,124 曝 / 91 藏</td>
+<td><a href="https://x.com/canghe/status/2132031523100733658">彻夜未眠 18 小时</a> 9,659 曝 / 1 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>先指出旧工具卡在注意力，再写角色、频道、验收和多机空间</td>
+<td>一段规模数字 + 视频</td>
+<td>一句时长和感叹</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>十几个 Agent、三台 Mac、人只确认一次</td>
+<td>40 小时、40 亿 Token、网格、水珠、树</td>
+<td>18 小时</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 1.347%。窗口主帖整体收藏率 = 1,292 / 180,631 ≈ 0.715%。</td>
+<td>收藏率约 0.292%，约为长文的五分之一。</td>
+<td>收藏率约 0.010%。</td>
+</tr>
+</tbody>
+</table>
+<p>今天的判断：数字要看它证明的是作品，还是做法。作品数字让人停下来看；做法里的分工、验收和「我后来拿它做成了什么」，才让人存下来。OpenMAIC 那条还说明，推荐开源项目时，一句「偷偷收藏」不如后面那段自己的试用具体。</p>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>写多 Agent 协作时，列出谁设计、谁执行、谁验收，以及人最后看哪一个结果。</strong> → 迁到 AI 入企：发一条「检验报告从接收到签发，哪些步骤交给 Agent、哪一步必须由人确认」，不要只写「上了 Agent」。</li>
+<li><strong>展示生成作品时，如果希望被收藏，补一段可重复的输入、约束和验收标准。</strong> → 迁到微李玩AI：科普视频成片可以单独发，另发一条写清脚本怎么拆、哪几处人工改过。</li>
+<li><strong>推荐开源或课程时，写自己用它处理了哪份旧材料、产出是什么。</strong> → 迁到 LIS 科普：推荐一个工具后，用一份脱敏的检验项目说明做一次前后对照。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：窗口里有一条讨论更换订阅方式和重新注册账号以通过校验的帖子，不要迁移这类操作。</li>
+<li>信任与品牌损耗：长文后半是具体产品体验，结尾带邀请码。「天花板」「太爽了」会让方法部分显得像推广，读者需要自己分开看。</li>
+<li>与我们定位冲突点：医疗场景不能把「人最后只确认一次」写成可以省略专业审核。验收点要写明由有资质的人负责。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一篇短长文或一条长帖：把一次内部 AI 协作拆成「总控、执行、验收、人确认」，每步写输入和交付物。</li>
+<li>若发作品视频，同周补一条过程帖，只写三件事：用了什么材料、卡在哪、人改了哪一处。</li>
+<li>一周后比较作品帖和过程帖的收藏率，不比较谁的曝光更高。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 1226419222474936320，start_time=2026-12-10T00:00:00Z，exclude=retweets，翻页取全。非转推 32 条，主帖 17 条，回复 15 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-24 09:18 Asia/Shanghai。</li>
+<li>关键帖复核：get_posts_by_ids。长文 57,296 曝 / 772 藏；圆明园 31,124 曝 / 91 藏；OpenMAIC 22,211 曝 / 354 藏。OpenMAIC 的完整正文比时间线摘要更长，含 12 小节课程和自己做的 Codex 课程。</li>
+<li>长文正文：X Article「把多台电脑组成 Agent 集群，让 Codex、Claude、Antigravity完美协同，太爽了」，plain text 3,133 字。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

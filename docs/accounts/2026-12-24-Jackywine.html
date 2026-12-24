@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jackywine · @Jackywine · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-c.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 推荐长文时点名作者，并按上/下或扫盲/清洗给出入口</span>
+    <h1>Jackywine · @Jackywine</h1>
+<blockquote>
+<p>可学 · 推荐别人的长文或作品时，写明作者、分成上/下或扫盲/清洗，并给出入口；只写「大制作」「很不错」的引用不学。置顶的回关征集不学</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/Jackywine</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-24 09:14 前后读取帖子，09:18 读取账号资料，09:19 前后复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Jackywine / @Jackywine</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2021-06-15，约 5.5 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>50,685 / 4,181 / 43,931</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>6,060 / 483</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio：「@flomo_app Ambassador</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个偏设计和创意总监身份的华语号：窗口里主帖很多、引用也很多，多数只有一句点评，曝光停在一两千。收藏集中在少数「替读者整理好入口」的推荐：点名作者的审美系列上下篇、一条作品集视频，以及按「扫盲 / 数据清洗」分开的企业知识库阅读顺序。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> flomo 大使、Obsidian VIP、提示词工程师、创意总监。</li>
+<li><strong>时间线实际：</strong> 接口返回的窗口从 2026-12-16 19:54 开始，到 2026-12-23 17:35（Asia/Shanghai），不是从 12-10 起；期间非转推 121 条，主帖 56 条，回复 65 条。主帖里 42 条是引用。内容包括角色设计、游戏片段、作品集、审美文章推荐，以及大量一两句的引用。</li>
+<li><strong>目标受众：</strong> 做 AI 产品、设计、作品集和企业知识库的中文读者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 会把别人的长内容重新标成阅读路径，例如「上 / 下」「扫盲 / 数据清洗」。自己也做角色和 Live2D 风格小作品，但这些帖在窗口里没有进入收藏前排。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 强调提示词和创意总监，窗口里直接给提示词的帖子很少。有一条「睡前让任务迭代十次」的提示词，2,483 曝 / 5 藏。置顶则是回关征集，和「分享作品」不是同一件事。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点名作者并给出分篇入口的推荐</td>
+<td>少数几条</td>
+<td><a href="https://x.com/Jackywine/status/2135303006220657016">每个人都值得读几遍 @Jaden_riku 的审美提升系列文章</a></td>
+<td>18,898 曝 / 280 赞 / 4 回复 / 397 藏</td>
+</tr>
+<tr>
+<td>作品集或设计展示，配一句评价</td>
+<td>少数几条</td>
+<td><a href="https://x.com/Jackywine/status/2135553584779644935">目前看过的最顶的作品集，太牛了</a></td>
+<td>18,682 曝 / 262 赞 / 4 回复 / 181 藏</td>
+</tr>
+<tr>
+<td>自己的角色、场景和游戏小作品</td>
+<td>约十余条</td>
+<td><a href="https://x.com/Jackywine/status/2135646790229893151">只需要一张立绘做成了会眨眼、会挥手……「大肥鱼」</a></td>
+<td>2,011 曝 / 8 赞 / 3 回复 / 1 藏</td>
+</tr>
+<tr>
+<td>一句式引用点评</td>
+<td>主帖中的多数引用</td>
+<td><a href="https://x.com/Jackywine/status/2133827990178222462">大制作！</a></td>
+<td>1,553 曝 / 6 赞 / 3 回复 / 1 藏</td>
+</tr>
+<tr>
+<td>观点与生活</td>
+<td>少数条</td>
+<td><a href="https://x.com/Jackywine/status/2135194226766000230">赚钱永远是最重要的事</a></td>
+<td>7,580 曝 / 90 赞 / 9 回复 / 24 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按返回窗口主帖曝光排序。第 1、2、知识库补充条为复核值。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/Jackywine/status/2135303006220657016">每个人都值得读几遍 @Jaden_riku 的审美提升系列文章：上：… 下：…</a>（12-22 17:14，引用 @Jaden_riku 的下册文章）</td>
+<td>18,898</td>
+<td>280</td>
+<td>4</td>
+<td>397 藏，收藏率约 2.101%，收藏约为点赞的 1.42 倍，占窗口主帖收藏约 50.4%。正文没有复述文章内容，只做三件事：说值得读几遍、点名作者、把上册和下册的入口分开。被引用的下册本身 261,957 曝 / 1,832 藏。可学的是目录式推荐，不是替原文再写一遍感想。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/Jackywine/status/2135553584779644935">目前看过的最顶的作品集，太牛了</a>（12-23 09:50，视频约 57 秒）</td>
+<td>18,682</td>
+<td>262</td>
+<td>4</td>
+<td>181 藏，收藏率约 0.969%。评价很满，作品本身在视频里。收藏低于上一条，因为没有告诉读者这套作品集解决什么问题、该从哪看起。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/Jackywine/status/2135405061954228399">真的牛逼，其中的案例至今仍然叹为观止👍佩服</a>（12-23 00:00，引用帖）</td>
+<td>13,618</td>
+<td>25</td>
+<td>1</td>
+<td>51 藏，收藏率约 0.375%。曝光第三，但正文没有点名对象，也没有分篇。赞只有 25，收藏多于赞，说明仍有人存下被引用的内容，只是推荐语没有提供路径。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/Jackywine/status/2135194226766000230">时至今日我依然被 @dontbesilent 的远见折服 / 不管任何时候，不管 AI 怎么发展，赚钱永远是最重要的事</a>（12-22 10:02）</td>
+<td>7,580</td>
+<td>90</td>
+<td>9</td>
+<td>24 藏，收藏率约 0.317%。态度清楚，没有可对照的材料。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/Jackywine/status/2133796276164825319">日本公司允许休一整周嘛？🥹 那很爽了</a>（12-18 13:27，引用帖）</td>
+<td>5,034</td>
+<td>6</td>
+<td>5</td>
+<td>0 藏。生活反应，没有可保存的信息。</td>
+</tr>
+</tbody>
+</table>
+<p>补充（曝光不在前五，但收藏率高）：</p>
+<ul>
+<li><a href="https://x.com/Jackywine/status/2135655101864038481">任何想要了解企业内部知识库的友友，就去看这几篇 @miles_mazy 哥写的 / 扫盲：… / 数据清洗，前期打好基础：…</a>（12-23 16:33，引用）3,055 曝 / 53 赞 / 2 回复 / 57 藏，收藏率约 1.866%。曝光不高，收藏率接近审美系列。它给出了阅读顺序：先扫盲，再看数据清洗。这和企业知识库、LIS 资料治理是同一类问题。</li>
+<li><a href="https://x.com/Jackywine/status/2135296252967612440">每一个设计师都应该看一看，Vercel 2026 年设计 Showreel</a>（12-22 16:47）1,653 曝 / 13 藏，收藏率约 0.786%。指定了该看的人和对象，但没有拆开看点。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>返回窗口全部落在近 7 天内：非转推 121 条，主帖 56 条，回复 65 条。</li>
+<li>主帖按日（Asia/Shanghai）：12-23 有 23 条，12-22 有 17 条，其余几天 3–5 条。</li>
+<li>主帖 : 回复 ≈ 56 : 65。回复曝光合计 15,395。</li>
+<li>主帖时段：15:00–18:00 有 22 条，09:00–12:00 有 13 条。</li>
+<li>「高频」主要来自引用和短评。数量本身没有带来收藏，收藏落在少数写清入口的推荐上。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 12.1:1，低于健康的方法型账号常见水平。置顶是回关征集，评论 212，高于点赞 181，说明置顶承担的是互相关注，而不是内容收藏。</li>
+<li><strong>回复工时（串门）：</strong> 回复 65 条，多于需要精读的方法帖。</li>
+<li><strong>钩子话术：</strong> 高收藏推荐用「每个人都值得读几遍」「任何想要了解……就去看这几篇」，把读者的用途说出来，再给链接。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 窗口主帖里有个别玩笑式引用，不是主路径。</li>
+<li><strong>跨平台导流：</strong> Bio 绑定 flomo、Obsidian 身份，窗口里没有明显外链成交。</li>
+<li><strong>其他（今天的看数角度）：</strong> 策展的价值在目录，不在形容词。同一账号里，「太牛了」「大制作」出现多次，收藏很低；一旦写出作者和篇章分工，收藏率升到约 2%。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>分篇推荐</th>
+<th>高曝光作品集</th>
+<th>一句式引用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/Jackywine/status/2135303006220657016">审美提升系列文章 上/下</a> 18,898 曝 / 397 藏</td>
+<td><a href="https://x.com/Jackywine/status/2135553584779644935">最顶的作品集</a> 18,682 曝 / 181 藏</td>
+<td><a href="https://x.com/Jackywine/status/2133827990178222462">大制作！</a> 1,553 曝 / 1 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>作者 + 上册入口 + 下册入口</td>
+<td>一句最高级评价 + 视频</td>
+<td>三个字</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>「值得读几遍」</td>
+<td>「最顶」「太牛了」</td>
+<td>无</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 2.101%。窗口主帖整体收藏率 = 787 / 139,234 ≈ 0.565%。</td>
+<td>曝光几乎一样，收藏率约 0.969%，约为分篇推荐的一半。</td>
+<td>几乎没有收藏。</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>推荐长文时写成小目录：适合谁、作者是谁、先看哪篇、再看哪篇。</strong> → 迁到 AI 入企：把企业知识库相关文章按「扫盲 → 数据清洗 → 再谈问答」排好，不要只转一句「值得看」。</li>
+<li><strong>作品展示如果希望被收藏，补一句它解决的问题和观看顺序。</strong> → 迁到微李玩AI：发作品集或成片时，写「先看第几段的前后对比」。</li>
+<li><strong>把回关征集和内容推荐分开。</strong> → 我们的内容品牌不靠「留下产品我来回关」换关注。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：回关征集会把评论区变成互换关注，和可学的目录推荐不是一类动作。</li>
+<li>信任与品牌损耗：关注 4,181，粉关比约 12.1:1，加上置顶回关帖，读者可能把账号理解成社交盘，而不是设计判断。</li>
+<li>与我们定位冲突点：医疗和检验内容更需要标明来源和适用边界。可以学「点名作者、给出阅读顺序」，不能学承诺回关。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周发一条目录帖：「检验科做 AI 知识库前，先看这三篇」，分别标成资料盘点、清洗、再接入问答，并写上来源作者。</li>
+<li>同一主题如果只有成片，补上「先看哪一段」。</li>
+<li>一周后看这条目录帖的收藏率，是否高于只有一句推荐的转发。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 1404738934043602947，start_time=2026-12-10T00:00:00Z，exclude=retweets，翻页至结束。返回最早一条为 2026-12-16 19:54 Asia/Shanghai。非转推 121 条，主帖 56 条，回复 65 条。</li>
+<li>粉丝与 Bio：2026-12-24 09:18 Asia/Shanghai。置顶帖 2046493625081811338 同期读取。</li>
+<li>关键帖复核：审美系列 18,898 曝 / 397 藏；作品集 18,682 曝 / 181 藏；知识库目录 3,055 曝 / 57 藏。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

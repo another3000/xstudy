@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>jack friks · @jackfriks · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-a.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 公开收入结果时同时写清获客方式</span>
+    <h1>jack friks · @jackfriks</h1>
+<blockquote>
+<p>可学 · 用别人做成的首月收入，加上一场公开比赛的结果，把「新业务能不能很快收到钱」变成可围观的事件。个人身份帖能拿到点赞，收藏很少。回复远多于主帖，不学靠回复堆量</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/jackfriks</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-24 09:13 前后读取帖子，09:18 读取账号资料（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>jack friks / @jackfriks</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2023-09-07，约 3.3 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>195,169 / 1,965 / 49,844</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>4,810 / 2,202</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio：「curious guy creating things」「official wife guy」。资料位置写着 post to 20+ accounts。粉关比约 99.3:1。置顶讲每天 1 小时做并发布 6 条视频、上月 30,000 下载、不投广告。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个做消费级应用、同时公开办收入比赛的独立开发者。窗口主帖只有 10 条，回复有 49 条。曝光和收藏都集中在一条讲别人新业务首月收入超过 40 万美元的帖子上；妻子、父母这类身份帖曝光不低，收藏很少。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 好奇、做东西，并自称 official wife guy。</li>
+<li><strong>时间线实际：</strong> 窗口主帖 10 条，一半左右围绕他和 Marc Lou 相关的收入黑客松：奖金、参赛者收入、审核和结束。另一部分是妻子、父母歌曲、跨平台同步。还有一条情侣应用里的小游戏。</li>
+<li><strong>目标受众：</strong> 想快速做出能收到钱的小产品的独立开发者，以及关注他个人生活叙事的读者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 把比赛写成连续剧：进行中、还剩不到 24 小时、结束、等待审核。收入数字是每一集的钩子。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 的 wife guy 在窗口里确实出现，但那条高曝光身份帖几乎不被收藏。真正被存下的是收入事件。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口 2026-12-10 20:13 至 2026-12-23 01:01（Asia/Shanghai），非转推 59 条，其中主帖 10 条、回复 49 条。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收入黑客松与别人的首月收入</td>
+<td>6 条</td>
+<td><a href="https://x.com/jackfriks/status/2132307564880617581">seeing someone make a new business that brings in $400,000+ in its first month</a></td>
+<td>221,802 曝 / 774 赞 / 114 回复 / 453 藏</td>
+</tr>
+<tr>
+<td>妻子 / 父母身份</td>
+<td>2 条</td>
+<td><a href="https://x.com/jackfriks/status/2131246014074110371">being a wife guy is the best</a></td>
+<td>37,147 曝 / 531 赞 / 46 回复 / 14 藏</td>
+</tr>
+<tr>
+<td>跨平台分发</td>
+<td>1 条</td>
+<td><a href="https://x.com/jackfriks/status/2131471805017706976">thanks to @postbridge_ for mirroring all my X posts to threads</a></td>
+<td>12,037 曝 / 88 赞 / 13 回复 / 5 藏</td>
+</tr>
+<tr>
+<td>自己的情侣应用小游戏</td>
+<td>1 条</td>
+<td><a href="https://x.com/jackfriks/status/2134644416979849383">mini tycoon game i put in my couples app</a></td>
+<td>7,273 曝 / 58 赞 / 36 回复 / 5 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/jackfriks/status/2132307564880617581">my brain is being expanded, seeing someone make a new business that brings in $400,000+ in its first month is wild / YES its powered from paid ads but thats the fun part</a>（12-14 10:51）</td>
+<td>221,802</td>
+<td>774</td>
+<td>114</td>
+<td>453 藏，收藏率约 0.204%，引用 54。占窗口主帖曝光约 64.0%、收藏约 84.7%。数字具体，并且主动承认是付费广告带来的，没有把结果说成纯自然流量。可学的是公开一个可核对的结果，并补上获客方式；「brain is being expanded」这种感叹不必学。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/jackfriks/status/2131246014074110371">being a wife guy is the best i wonder what it's like now to be a dad guy</a>（12-11 12:33）</td>
+<td>37,147</td>
+<td>531</td>
+<td>46</td>
+<td>14 藏，收藏率约 0.038%。赞很多，收藏很少。身份内容能被喜欢，不被当作以后要用的材料。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/jackfriks/status/2132088852302979329">if you told me that this hackathon went like this last month i would have never believed you / "yeah right someone is going to make $250,000 revenue in one month from a new business"</a>（12-13 20:22，引用一条赛况：26 天总收入 $538,751，284 位 builder 在 61 个国家赚到钱）</td>
+<td>20,510</td>
+<td>155</td>
+<td>50</td>
+<td>26 藏，收藏率约 0.127%。他用一句不相信来引出收入，详细分布在被引用的赛况里。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/jackfriks/status/2131371420131483692">there are some really good songs about love but what are the best songs about being a parent?</a>（12-11 20:52）</td>
+<td>14,658</td>
+<td>71</td>
+<td>55</td>
+<td>5 藏，收藏率约 0.034%。提问带来回复，不带来收藏。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/jackfriks/status/2131471805017706976">thanks to @postbridge_ for mirroring all my X posts to threads :) wife appreciation posts going big over there</a>（12-12 03:30，引用帖）</td>
+<td>12,037</td>
+<td>88</td>
+<td>13</td>
+<td>5 藏，收藏率约 0.042%。分发动作本身没有被当成方法保存。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：</p>
+<ul>
+<li><a href="https://x.com/jackfriks/status/2133195280019497020">the $100K HACKATHON is now over. almost ONE MILLION dollars in revenue was made from new businesses created within the last 30 days</a>（12-16 21:39）8,279 曝 / 1 藏。结束公告有总数，但收藏几乎没有，可能因为读者已经在前面的帖子里看过赛况，或者这条更像通知。</li>
+<li><a href="https://x.com/jackfriks/status/2132870405966709238">blows my mind that so many people started a business last month and mades $100+ SO FAST</a>（12-16 00:08）9,348 曝 / 17 藏，收藏率约 0.182%。把「没拿到前 12 名也能留下一个新方向和能赚钱的业务」写出来，比单纯宣布结束更有内容。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-16 00:00 起，Asia/Shanghai，非转推）：37 条，其中主帖 4 条。</li>
+<li>采样窗口主帖 10 条：12-16 有 3 条，12-17 至 12-19、12-21 至 12-23 没有主帖。</li>
+<li>主帖 : 回复 ≈ 10 : 49。回复曝光合计 57,162。</li>
+<li>主帖时段分散，21:00–24:00 有 4 条。</li>
+<li>高频主要在回复。主帖少，结果由一条收入帖决定。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 99.3:1，健康。</li>
+<li><strong>回复工时：</strong> 回复 49 条，是主帖的近 5 倍。窗口产能主要花在回复上。</li>
+<li><strong>钩子话术：</strong> 收入数字、奖金池、比赛倒计时。身份帖用生活角色。</li>
+<li><strong>平台激励：</strong> 有蓝标。资料写向 20 多个账号发帖，说明他有跨账号分发习惯，但本次没有逐个核对这些账号。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 没有擦边。</li>
+<li><strong>跨平台导流：</strong> 有一条把 X 帖同步到 Threads 的说明。置顶讲短视频带来下载。</li>
+<li><strong>其他（今天的看数角度）：</strong> 公开比赛把别人的收入变成连续事件。最大的一条同时给出金额和获客方式（付费广告）。身份帖的赞和收藏分开：wife guy 帖 531 赞只有 14 藏。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>收入事件</th>
+<th>身份帖</th>
+<th>提问帖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/jackfriks/status/2132307564880617581">首月 $400,000+</a> 221,802 曝 / 453 藏</td>
+<td><a href="https://x.com/jackfriks/status/2131246014074110371">wife guy</a> 37,147 曝 / 14 藏</td>
+<td><a href="https://x.com/jackfriks/status/2131371420131483692">best songs about being a parent</a> 14,658 曝 / 5 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>一个具体金额 + 承认付费广告 + 还有更多赚钱方式</td>
+<td>个人身份感叹</td>
+<td>向读者提问</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>$400,000+</td>
+<td>生活照片或视频</td>
+<td>无数字</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 0.204%。窗口主帖整体收藏率 = 535 / 346,451 ≈ 0.154%。</td>
+<td>赞 531，收藏率约 0.038%。</td>
+<td>回复 55，收藏率约 0.034%。</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>公开结果时同时写获客方式，避免读者把付费结果误读成自然增长。</strong> → 迁到微李玩AI：若分享播放或咨询结果，写清来自公众号、视频号还是投放。</li>
+<li><strong>把一次活动写成有阶段的记录：进行中、截止、审核、结果。</strong> → 迁到小程序或内部试点：每个阶段只更新一个新事实，例如完成了几家、卡在验收还是数据。</li>
+<li><strong>提问可以换回复，但不等于值得收藏。</strong> → 不要用生活提问代替案例。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：没有明显违规。收入数字来自他的叙述和所引用的赛况，转述时要保留来源，不能写成我们核实过的财务数据。</li>
+<li>信任与品牌损耗：回复量很大，主帖很少。若只看粉丝，会高估主帖产能。</li>
+<li>与我们定位冲突点：黑客松奖金和消费应用增长，不等于医院软件的成交方式。学「结果 + 来源 + 阶段」，不学把收入竞赛当成专业背书。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周如果有一个可公开的小结果，写成「结果是什么、从哪来、还没验证什么」。</li>
+<li>不增加回复量来追求活跃。</li>
+<li>一周后只比较这条结果帖和一条日常帖的收藏率。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 1699591741043527680，start_time=2026-12-10T00:00:00Z，exclude=retweets，翻页取全。非转推 59 条，主帖 10 条，回复 49 条。</li>
+<li>粉丝与 Bio：2026-12-24 09:18 Asia/Shanghai。</li>
+<li>关键帖复核：首月收入帖 221,802 曝 / 774 赞 / 114 回复 / 453 藏。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
