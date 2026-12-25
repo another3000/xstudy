@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Linus Ekenstam · @LinusEkenstam · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-a.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 给演示补一句判断，并放进可对照的价格或时间</span>
+    <h1>Linus Ekenstam · @LinusEkenstam</h1>
+<blockquote>
+<p>可学 · 给别人的演示补上一句可对照的判断，并放进具体价格或时间。只转述「这个机器人很棒」可以拿到极高曝光，收藏接近于无</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/LinusEkenstam</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-25 09:10 前后读取时间线，09:12 前后读取账号资料，随后按帖子编号复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Linus ✦ Ekenstam / @LinusEkenstam</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2007-04-09，约 19.7 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>253,183 / 4,212 / 64,920</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>13,797 / 5,705</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio：AI for good, robotics, science；e/opt - Effective Optimist。所在地栏写 Get Free Newsletter。粉关比约 60.1:1。置顶是自我介绍：dad, designer and polymath，482,838 曝光 / 708 赞 / 152 回复 / 63 藏。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个高曝光的海外 AI、机器人和乐观主义评论号。窗口曝光第一是一条空气曲棍球机器人视频，1,453,443 曝光，只有 41 藏，收藏率约 0.003%。收藏最多的是另一类：他在别人的内容上补了一句判断，并给出可以对照的事实，例如制造成本趋零，以及中国已经出现约 8,000 美元的汽车和每晚约 70 美元的五星酒店。可学的是「演示之后补判断和对照」，不是追那条百万曝光。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 为善的 AI、机器人、科学，以及有效乐观主义。</li>
+<li><strong>时间线实际：</strong> 2026-12-11 14:42 至 12-24 21:56（Asia/Shanghai），非转推 261 条，主帖 78 条、回复 183 条。主帖里引用 35 条。内容横跨机器人视频、模型发布、视频生成、硬件和少量生活见闻。</li>
+<li><strong>目标受众：</strong> 关注 AI 和机器人社会影响的英文读者，也包括看演示视频的泛科技读者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 常把单条演示接到更大的判断：AGI 早期、制造成本、软件奇点、硬件年份。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 偏乐观和科学。时间线也有政治人物跑步、军事基地这类离开 AI 主线的内容。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机器人或产品演示，正文主要是赞叹</td>
+<td>高曝光</td>
+<td><a href="https://x.com/LinusEkenstam/status/2132072010150723679">Robots for Fun &amp; Pleasure Part 1</a></td>
+<td>1,453,443 曝 / 137 赞 / 6 回复 / 41 藏</td>
+</tr>
+<tr>
+<td>给演示补上经济或能力判断</td>
+<td>收藏靠这类</td>
+<td><a href="https://x.com/LinusEkenstam/status/2132378441324319079">when the cost of manufacturing goes to zero</a></td>
+<td>449,332 曝 / 3,967 赞 / 421 回复 / 2,979 藏</td>
+</tr>
+<tr>
+<td>模型发布后的阶段判断，并指向例子</td>
+<td>数条</td>
+<td><a href="https://x.com/LinusEkenstam/status/2131740630716178927">we have arrived at the early days of AGI</a></td>
+<td>324,336 曝 / 1,860 赞 / 92 回复 / 1,941 藏</td>
+</tr>
+<tr>
+<td>视频生成能力的社会含义</td>
+<td>数条</td>
+<td><a href="https://x.com/LinusEkenstam/status/2133593171955187771">This is AI video now</a></td>
+<td>216,479 曝 / 1,993 赞 / 122 回复 / 1,590 藏</td>
+</tr>
+<tr>
+<td>非 AI 见闻</td>
+<td>少量</td>
+<td><a href="https://x.com/LinusEkenstam/status/2132760947068694633">No Trump Run Club</a></td>
+<td>80,572 曝 / 1,810 赞 / 87 回复 / 23 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。数字为按帖子编号复核值。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/LinusEkenstam/status/2132072010150723679">Robots for Fun &amp; Pleasure Part 1. Xanders friend was very impressed by his air hockey robot.</a>（12-13 19:15，引用）</td>
+<td>1,453,443</td>
+<td>137</td>
+<td>6</td>
+<td>41 藏，收藏率约 0.003%。正文称赞想法和完成度，并引导关注。曝光极大，收藏极少。奇观被看完，不等于被保存。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/LinusEkenstam/status/2133102050053390594">Even nail techs are gone</a>（12-16 15:28，引用）</td>
+<td>1,116,531</td>
+<td>4,261</td>
+<td>199</td>
+<td>1,340 藏，收藏率约 0.120%。一句冲击性判断配视频。比机器人趣闻更容易被保存，但仍远低于带对照事实的判断帖。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/LinusEkenstam/status/2132378441324319079">Finally someone who properly understands what happens when the cost of manufacturing goes to zero.</a>（12-14 15:33）</td>
+<td>449,332</td>
+<td>3,967</td>
+<td>421</td>
+<td>2,979 藏，收藏率约 0.663%，窗口主帖收藏第一，约占主帖收藏 11,174 的 26.7%。判断后面有对照：中国已有约 8,000 美元的汽车、每晚约 70 美元的五星酒店。回复 421，讨论也高。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/LinusEkenstam/status/2131740630716178927">It's been less than 24 hours since GPT 6.3 Astra got released, and this time I'm pretty confident we have arrived at the early days of AGI.</a>（12-12 21:19）</td>
+<td>324,336</td>
+<td>1,860</td>
+<td>92</td>
+<td>1,941 藏，收藏率约 0.598%。给出时间点「发布不到 24 小时」，并说下面有让他停下来的例子。阶段判断加上例子入口，比空喊 AGI 更可保存。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/LinusEkenstam/status/2133593171955187771">This is AI video now. The super talented Monique Pryce just showed what can be done with Meta Muse Video 2 using the API.</a>（12-18 00:00）</td>
+<td>216,479</td>
+<td>1,993</td>
+<td>122</td>
+<td>1,590 藏，收藏率约 0.734%，这五条里收藏率最高。点名作者和工具，说明是 API 做出来的，再请读者想社会影响。</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-18 00:00 起，Asia/Shanghai，非转推）：80 条，其中主帖 32 条。</li>
+<li>主帖多数日子 3–10 条，12-20、12-21、12-24 较少。</li>
+<li>主帖 : 回复 = 78 : 183。</li>
+<li>主帖时段（Asia/Shanghai）分散，15:00–18:00 有 17 条，03:00–06:00 有 16 条。</li>
+<li>高频包含大量回复。主帖里，收藏并不随曝光同步上升。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 60.1:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 回复 183 条，多于主帖。</li>
+<li><strong>钩子话术：</strong> 「gone」「singularity」「AGI」能制造停留。收藏更高的帖子在判断之外还有价格、时间或作者与工具名。</li>
+<li><strong>平台激励：</strong> 有蓝标。视频演示容易获得很高曝光。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 机器人趣闻不是擦边，但属于奇观分发。</li>
+<li><strong>跨平台导流：</strong> 所在地栏和简介导向免费 newsletter。</li>
+<li><strong>其他（今天的看数角度）：</strong> 窗口主帖收藏 11,174 / 曝光 4,789,708，整体收藏率约 0.233%。曝光第一的收藏率约 0.003%，制造成本帖约 0.663%，相差两个数量级以上。今天看这五个人，同一规律再次出现：能被带走的是判断所依据的对照，不是画面本身有多惊人。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>有对照的判断</th>
+<th>高曝光奇观</th>
+<th>非主线见闻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/LinusEkenstam/status/2132378441324319079">制造成本趋零</a> 449,332 曝 / 2,979 藏</td>
+<td><a href="https://x.com/LinusEkenstam/status/2132072010150723679">空气曲棍球机器人</a> 1,453,443 曝 / 41 藏</td>
+<td><a href="https://x.com/LinusEkenstam/status/2132760947068694633">跑步见闻</a> 80,572 曝 / 23 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>判断 + 两个具体价格 + 已谈过这个判断</td>
+<td>称赞机器人有趣、完成得好</td>
+<td>现场人物和一句玩笑</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>8,000 美元汽车、70 美元酒店</td>
+<td>视频</td>
+<td>照片或视频</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 0.663%</td>
+<td>收藏率约 0.003%。曝光约为判断帖的 3.2 倍，收藏不到其 2%</td>
+<td>收藏率约 0.029%</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>转发或评论一条演示时，补一句判断，并给一个读者能对照的数字或时间。</strong> → 迁到微李玩AI：介绍模型演示时，写清它改变了哪项成本、耗时或准确度，不写「太强了」。</li>
+<li><strong>点名做出结果的人和所用工具。</strong> → 迁到 AI 入企：案例帖写清是谁在什么系统里完成的，方便读者核对，而不是只贴成片。</li>
+<li><strong>不要用曝光最高的奇观决定下周选题。</strong> → 迁到 LIS 科普：科室演示视频可以发，但要另配一条写清流程变化的说明，并用收藏率比较。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：没有明显违规。宏大判断如「AGI 早期」缺少可复核定义，容易变成口号。</li>
+<li>信任与品牌损耗：极高曝光配极低收藏，说明传播和保存不是一回事。若只追求前者，账号会显得热闹但没有可学资产。</li>
+<li>与我们定位冲突点：医疗内容不能用「某个职业已经消失」这类冲击句代替证据。对照数字必须来自可说明的来源。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周选一条已有的演示或案例，补写三行：判断是什么、对照数字是什么、读者下一步可以核对什么。</li>
+<li>同一素材保留一条只展示结果的短帖，作为对照。</li>
+<li>一周后比较两条的收藏率，不比较曝光。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 3888491，start_time=2026-12-11T00:00:00Z，exclude=retweets，翻页取全。非转推 261 条，主帖 78 条，回复 183 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames。帖量取 public_metrics.post_count。</li>
+<li>关键帖复核：get_posts_by_ids。机器人视频 1,453,443 曝 / 41 藏；制造成本 449,332 曝 / 2,979 藏；AGI 判断 324,336 曝 / 1,941 藏；AI video 216,479 曝 / 1,590 藏。</li>
+<li>窗口主帖收藏合计 11,174，曝光合计 4,789,708。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

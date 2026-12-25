@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ding · @dingyi · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-d.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 推荐工具时写清是什么、是否免费开源、能做什么、支持哪些平台</span>
+    <h1>Ding · @dingyi</h1>
+<blockquote>
+<p>可学 · 推荐工具时写清它是什么、是否免费或开源、能做什么、支持哪些平台。一句审美评价或人身攻击可以有曝光，收藏率低。成人内容争议帖不学</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/dingyi</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-25 09:09–09:13 读取时间线与账号资料，随后按帖子编号复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Ding / @dingyi</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2006-12-08，约 20.0 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>161,449 / 5,428 / 68,064</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>3,305 / 870</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio 以 cooking 开头，并列多个产品链接，另有 promote your product 和邮箱。所在地 Remote。粉关比约 29.7:1。置顶是 2026-12-20 的说明：已经隐藏很多账号，不需要回复、加热、商单或拉帮结派，并说明年认真做国内平台、少玩推特。置顶 8,735 曝光 / 77 赞 / 13 回复 / 2 藏。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个高产的中文产品与工具观察号。窗口里收藏率最高的几条，都是把一个免费或开源工具说清楚：Darkline 是什么、支持哪些系统；Shift Nudge 把 16 条设计原则做成了免费 skill；69 个复古视频滤镜加一个试用编辑器。曝光最高的是一条成人内容审核争议，收藏数也高，但不适合作为业务内容去学。骂人的短评有赞，几乎不被收藏。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> cooking，多个产品链接，以及帮产品做推广。</li>
+<li><strong>时间线实际：</strong> 2026-12-11 11:54 至 12-25 03:34（Asia/Shanghai），非转推 488 条，主帖 114 条、回复 374 条。主帖里引用 57 条。内容包括开源工具、模型套餐、设计作品和短评。</li>
+<li><strong>目标受众：</strong> 关注独立产品、开发工具和设计资源的中文读者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 工具帖很短，但信息密度高：名称、作者或母公司、免费或开源、功能、平台。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 像产品目录。时间线更像高频策展和即时评论。置顶反而说不需要商单，并准备少玩推特。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>免费 / 开源工具说明</td>
+<td>收藏靠这类</td>
+<td><a href="https://x.com/dingyi/status/2134467824014004471">OpenCode 的母公司 Anomaly 刚开源了一个叫 Darkline 的免费 PDF 阅读和编辑器</a></td>
+<td>43,662 曝 / 405 赞 / 28 回复 / 654 藏</td>
+</tr>
+<tr>
+<td>产品与套餐动态</td>
+<td>数条</td>
+<td><a href="https://x.com/dingyi/status/2133810374885679129">omp 被 @fal 收购了</a></td>
+<td>93,257 曝 / 401 赞 / 40 回复 / 321 藏</td>
+</tr>
+<tr>
+<td>作品审美短评</td>
+<td>数条</td>
+<td><a href="https://x.com/dingyi/status/2132577641081582036">太美了。如果圆明园可以获得千万曝光，这种古法设计值得一个亿曝光</a></td>
+<td>58,928 曝 / 452 赞 / 15 回复 / 176 藏</td>
+</tr>
+<tr>
+<td>争议与审核</td>
+<td>1 条进入曝光第一</td>
+<td><a href="https://x.com/dingyi/status/2134075741512122712">抱脸迟早成为 AI 色情基地</a></td>
+<td>154,392 曝 / 534 赞 / 37 回复 / 1,067 藏</td>
+</tr>
+<tr>
+<td>攻击性短评</td>
+<td>少量</td>
+<td><a href="https://x.com/dingyi/status/2135201781256962230">都是大傻逼</a></td>
+<td>39,585 曝 / 744 赞 / 31 回复 / 19 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。数字为按帖子编号复核值。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/dingyi/status/2134075741512122712">抱脸迟早成为 AI 色情基地，安装说明里竟然明目张胆的把大尺度照片都放上去了</a>（12-19 07:58）</td>
+<td>154,392</td>
+<td>534</td>
+<td>37</td>
+<td>1,067 藏，收藏率约 0.691%。曝光和收藏都是窗口主帖第一，收藏约占主帖收藏 7,539 的 14.2%。争议带来保存，但题材是成人内容审核，不迁移。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/dingyi/status/2133810374885679129">我靠 omp 被 @fal 收购了。还推出了支持 Neon、Opus 5.5、Astra 6.3 的套餐，99/月可以用 1000 美金</a>（12-18 14:23，引用）</td>
+<td>93,257</td>
+<td>401</td>
+<td>40</td>
+<td>321 藏，收藏率约 0.344%。有收购事实和价格，读者能对照套餐，所以收藏高于纯情绪帖，但低于把工具能力写全的说明。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/dingyi/status/2135638049937883500">年底了，这一页变化很大</a>（12-23 15:26，引用）</td>
+<td>61,884</td>
+<td>446</td>
+<td>47</td>
+<td>248 藏，收藏率约 0.401%。正文很短，信息在配图或被引用内容里。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/dingyi/status/2132577641081582036">太美了。如果圆明园可以获得千万曝光，这种古法设计值得一个亿曝光</a>（12-15 04:45）</td>
+<td>58,928</td>
+<td>452</td>
+<td>15</td>
+<td>176 藏，收藏率约 0.299%。审美判断能被看见，没有说明作品怎么做、在哪获取。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/dingyi/status/2135080273826222449">笑死，比圆明园厉害太多了！</a>（12-22 02:29，引用）</td>
+<td>58,393</td>
+<td>240</td>
+<td>14</td>
+<td>78 藏，收藏率约 0.134%。和上一条曝光接近，收藏不到一半。比较句本身不构成可保存信息。</td>
+</tr>
+</tbody>
+</table>
+<p>补充，按收藏：</p>
+<ul>
+<li><a href="https://x.com/dingyi/status/2134467824014004471">Darkline 免费 PDF 阅读和编辑器</a>（12-20 09:56）43,662 曝 / 654 藏，收藏率约 1.498%。一句里有母公司、开源、免费、产品名、用途、Rust 原生、macOS / Windows / Linux，以及网页打开。</li>
+<li><a href="https://x.com/dingyi/status/2133004188783349813">Shift Nudge 把他们的 16 条设计原则做成了一个免费的 skill</a>（12-16 09:00）19,707 曝 / 529 藏，收藏率约 2.684%。</li>
+<li><a href="https://x.com/dingyi/status/2131637926945775807">一套给 agent 产品用的开源 UI 库，55 个组件，有 Blueprint、Soft、Studio 三套风格</a> 17,937 曝 / 352 藏，收藏率约 1.962%。</li>
+<li><a href="https://x.com/dingyi/status/2133585266799742980">69 个模拟复古效果的视频滤镜，外加一个用来试效果的编辑器</a>（12-17 23:29）7,504 曝 / 211 藏，收藏率约 2.812%。曝光不高，收藏率是这几条里最高的。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-18 00:00 起，Asia/Shanghai，非转推）：234 条，其中主帖 53 条。</li>
+<li>主帖几乎每天 4–11 条。回复 374 条，多于主帖。</li>
+<li>主帖 : 回复 = 114 : 374。</li>
+<li>主帖时段（Asia/Shanghai）比较分散，21:00–24:00 有 18 条，09:00–12:00 有 17 条。</li>
+<li>高频来自持续转发式观察和回复，不是长文。可学的是短工具说明的信息结构，不是发帖量本身。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 29.7:1，不低。置顶明确说不需要回复和拉帮结派。</li>
+<li><strong>回复工时（串门）：</strong> 回复很多，但置顶把自己定位成不靠回复加热。</li>
+<li><strong>钩子话术：</strong> 「我靠」「笑死」「太美了」负责停留。收藏更高的句子反而更平：开源、免费、多少个组件、支持哪些平台。</li>
+<li><strong>平台激励：</strong> 有蓝标。短帖配图或引用，适合快速浏览。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 曝光第一涉及成人内容审核。不要学这个选题。</li>
+<li><strong>跨平台导流：</strong> Bio 有产品链接和推广入口。置顶说明年更多做国内平台。</li>
+<li><strong>其他（今天的看数角度）：</strong> 窗口主帖收藏 7,539 / 曝光 1,654,000，整体收藏率约 0.456%。滤镜帖约 2.812%，设计原则 skill 约 2.684%，骂人短评约 0.048%。短不是问题，缺的是「这是什么、能不能直接用、在哪用」。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>工具说明</th>
+<th>高曝光争议</th>
+<th>攻击性短评</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/dingyi/status/2134467824014004471">Darkline</a> 43,662 曝 / 654 藏</td>
+<td><a href="https://x.com/dingyi/status/2134075741512122712">审核争议</a> 154,392 曝 / 1,067 藏</td>
+<td><a href="https://x.com/dingyi/status/2135201781256962230">大傻逼</a> 39,585 曝 / 19 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>名称、开源免费、用途、技术、平台</td>
+<td>定性 + 审核质疑</td>
+<td>否定 + 辱骂</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>免费、跨平台</td>
+<td>大尺度</td>
+<td>744 赞，收藏 19</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 1.498%</td>
+<td>收藏率约 0.691%，收藏绝对数高，题材不可迁移</td>
+<td>收藏率约 0.048%。赞可以很高，收藏很低</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>推荐工具时，用一句写完：谁做的、是否免费或开源、解决什么、支持哪些环境。</strong> → 迁到微李玩AI：介绍一个开源工具时，不写「太强了」，写清用途和获取条件。</li>
+<li><strong>把一组原则或组件写成可数的资产，例如 16 条原则、55 个组件。</strong> → 迁到 LIS 科普：把一套操作规范收成可数的条目，并说明它是给谁用的。</li>
+<li><strong>曝光高的争议和赞高的骂人不进入选题。</strong> → 迁到 AI 入企：比较内容时看收藏率，并排除靠冲突获得的保存。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：成人内容争议可能带来曝光，也带来审核和品牌风险。</li>
+<li>信任与品牌损耗：公开辱骂会让工具推荐的可信度下降。该帖 744 赞只有 19 藏。</li>
+<li>与我们定位冲突点：医院和检验内容需要克制、可核对，不适合用对立和羞辱换互动。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写 3 条工具短帖，每条不超过四项信息：名称、免费或开源、能做什么、支持的环境。</li>
+<li>其中一条改写成 LIS 或输血场景能用的说明，例如某个开源组件适合放在哪个内部工具里。</li>
+<li>周末只比较这 3 条的收藏率，不把争议帖当对照目标。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 50683，start_time=2026-12-11T00:00:00Z，exclude=retweets，翻页取全。非转推 488 条，主帖 114 条，回复 374 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames。帖量取 public_metrics.post_count。</li>
+<li>关键帖复核：get_posts_by_ids。争议帖 154,392 曝 / 1,067 藏；Darkline 43,662 曝 / 654 藏；设计原则 skill 19,707 曝 / 529 藏；骂人短评 39,585 曝 / 19 藏。</li>
+<li>窗口主帖收藏合计 7,539，曝光合计 1,654,000。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
