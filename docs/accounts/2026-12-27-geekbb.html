@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Geek · @geekbb · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-d.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 介绍工具时写清替代什么、体积或内存、支持系统</span>
+    <h1>Geek · @geekbb</h1>
+<blockquote>
+<p>可学 · 介绍一个工具时写清它替代什么、体积或内存、支持哪些系统，以及一个具体限制或救援办法</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/geekbb</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-27 09:05–09:07 读取账号资料与时间线，随后按帖子编号复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Geek / @geekbb</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2010-07-18，约 16.4 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>117,911 / 569 / 30,775</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>8,270 / 1,287</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio 写在家居士、素食、马拉松、科技宅，并出现「搭🪜技术」。粉关比约 207.2:1。本次资料未返回置顶帖。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个华语科技折腾号。它的高收藏帖通常不是一句「好东西」，而是把工具写成：基于什么、多大、支持哪些系统、替代哪个收费或麻烦的做法。吐槽命名的帖子曝光很高，收藏很低。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 科技宅、更新狂，同时有生活标签。Bio 里的梯子相关表述不作为可学定位。</li>
+<li><strong>时间线实际：</strong> 2026-12-12 10:21 至 12-26 23:21（Asia/Shanghai），非转推 180 条，其中主帖 71 条、回复 109 条。主帖里引用 20 条。</li>
+<li><strong>目标受众：</strong> 折腾 NAS、远程桌面、桌面工具和家庭网络的中文读者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 工具帖会写体积、内存、平台和替代对象。社区巡帖会用编号列出最近在折腾什么。</li>
+<li><strong>与 Bio 的错位：</strong> 时间线确实在更新工具和社区动态。部分内容涉及代理和刷机，迁移时只学说明结构。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口见上。主帖 71 条。窗口主帖曝光合计 1,632,314，收藏合计 11,918，整体收藏率约 0.730%。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>远程或备份工具，写体积、平台和替代对象</td>
+<td>收藏前排</td>
+<td><a href="https://x.com/geekbb/status/2132140236377579818">Tailscale 远程桌面</a></td>
+<td>332,238 曝 / 3,026 赞 / 103 回复 / 4,706 藏</td>
+</tr>
+<tr>
+<td>在现有系统旁边加控制台，并写失败后的救援</td>
+<td>少量</td>
+<td><a href="https://x.com/geekbb/status/2135930230460268836">OpenWrt 旁挂中控台</a></td>
+<td>81,865 曝 / 683 赞 / 30 回复 / 979 藏</td>
+</tr>
+<tr>
+<td>开源平替，写内存和适用系统</td>
+<td>少量</td>
+<td><a href="https://x.com/geekbb/status/2134625855456637175">Fences 开源平替</a></td>
+<td>25,954 曝 / 420 赞 / 30 回复 / 498 藏</td>
+</tr>
+<tr>
+<td>社区巡帖，编号列出最近动态</td>
+<td>少量</td>
+<td><a href="https://x.com/geekbb/status/2136354065256697969">恩山最近在折腾啥</a></td>
+<td>73,281 曝 / 407 赞 / 33 回复 / 449 藏</td>
+</tr>
+<tr>
+<td>吐槽命名或猎奇形态</td>
+<td>曝光前排之一</td>
+<td><a href="https://x.com/geekbb/status/2134184383431258358">Gemini 命名吐槽</a></td>
+<td>88,819 曝 / 369 赞 / 85 回复 / 36 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。数字为按帖子编号复核值。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/geekbb/status/2132140236377579818">基于 Tailscale 构建 0.5 MB 原生远程桌面</a>（12-13 23:47）</td>
+<td>332,238</td>
+<td>3,026</td>
+<td>103</td>
+<td>4,706 藏，收藏率约 1.416%，约占窗口主帖收藏 11,918 的 39.5%。写出基于什么、0.5 MB、支持 macOS、Windows、Omarchy。曝光和收藏都是第一。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/geekbb/status/2134184383431258358">Gemini 命名吐槽</a>（12-19 15:09）</td>
+<td>88,819</td>
+<td>369</td>
+<td>85</td>
+<td>36 藏，收藏率约 0.041%。情绪吐槽能被看见，几乎不被保存。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/geekbb/status/2135930230460268836">更现代的家宽中控台</a>（12-24 10:47）</td>
+<td>81,865</td>
+<td>683</td>
+<td>30</td>
+<td>979 藏，收藏率约 1.196%。写明不替换 LuCI，也不动原有拨号和防火墙，并加 :4443 救援页，防止改错配置失联。其中切代理的能力不作为迁移内容。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/geekbb/status/2136354065256697969">恩山坛友最近在折腾啥</a>（12-25 14:51）</td>
+<td>73,281</td>
+<td>407</td>
+<td>33</td>
+<td>449 藏，收藏率约 0.613%。用编号整理社区动态，并写出 19～50 元退役设备这类具体价格。刷机和直播源不学。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/geekbb/status/2132038063404577068">把 iPhone 和 iPad 备份到自己的 NAS</a>（12-13 17:01）</td>
+<td>67,283</td>
+<td>430</td>
+<td>38</td>
+<td>787 藏，收藏率约 1.170%。写清适合谁、替代 iCloud 月费、首备后自动无线备份、群晖开箱即用。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：</p>
+<ul>
+<li><a href="https://x.com/geekbb/status/2135579427853771192">浏览器里的 SSH 与 SFTP</a>（12-23 11:33）46,836 曝 / 606 藏，收藏率约 1.294%。写清不用自建中转 VPS，跑在 Cloudflare Workers 等组件上，单个工作区最多 200 台主机，并写出加密方式。</li>
+<li><a href="https://x.com/geekbb/status/2134625855456637175">Fences 免费开源平替</a>（12-20 20:23）25,954 曝 / 498 藏，收藏率约 1.919%，是窗口里收藏率较高的一条。Rust、Windows 11 和 10、静置 2 到 5 MB、11 国语言、便携模式。</li>
+<li><a href="https://x.com/geekbb/status/2133426767138636200">Rust 网速测试工具</a>（12-17 12:59）28,384 曝 / 388 藏，收藏率约 1.367%。正文很短，但点明语言和用途。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-20 00:00 起，Asia/Shanghai，非转推）：108 条，其中主帖 35 条。</li>
+<li>主帖每天大约 3 到 8 条，没有明显停更。</li>
+<li>主帖 : 回复 = 71 : 109。</li>
+<li>主帖时段（Asia/Shanghai）：09:00–14:00 较多，10 点有 10 条。</li>
+<li>产能稳定。收藏靠工具说明的完整度，不靠吐槽。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 207.2:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 回复 109 条，多于主帖，但主帖本身承担收藏。</li>
+<li><strong>钩子话术：</strong> 「有点意思」「好东西」「这也太棒了吧」之后，马上落到规格。开头口语，正文给条件。</li>
+<li><strong>平台激励：</strong> 有蓝标。引用 20/71，用来接项目演示。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 有黑苹果装到平板一类猎奇，曝光不低。不作为学习重点。</li>
+<li><strong>跨平台导流：</strong> 帖内多指向项目页面。</li>
+<li><strong>其他（今天的看数角度）：</strong> 这个号和 FinanceYF5 相反：最高曝光帖本身就是一份工具说明，所以曝光和收藏落在同一条。命名吐槽说明，争议和情绪可以进曝光前排，但收藏率只有约 0.041%。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>规格完整的工具帖</th>
+<th>开源平替</th>
+<th>命名吐槽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/geekbb/status/2132140236377579818">Tailscale 远程桌面</a> 332,238 曝 / 4,706 藏</td>
+<td><a href="https://x.com/geekbb/status/2134625855456637175">Fences 平替</a> 25,954 曝 / 498 藏</td>
+<td><a href="https://x.com/geekbb/status/2134184383431258358">Gemini 命名</a> 88,819 曝 / 36 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>基于什么 + 体积 + 平台</td>
+<td>替代谁 + 内存 + 系统 + 便携</td>
+<td>列出名字后吐槽</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>0.5 MB</td>
+<td>2 到 5 MB</td>
+<td>无可用规格</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 1.416%</td>
+<td>收藏率约 1.919%</td>
+<td>收藏率约 0.041%</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>介绍工具时写替代对象、体积或资源占用、支持环境。</strong> → 迁到微李玩AI / 小程序：发布一个内部小工具时，写清它替代哪一步手工操作、在什么环境能打开、有什么体积或权限限制。</li>
+<li><strong>改系统时写明不动哪些原有部分，以及改错后怎么回来。</strong> → 迁到 LIS / 定制开发：上线一个旁路功能时，写清不替换原流程，并给出回退或救援入口。</li>
+<li><strong>社区动态用编号整理，并保留价格、型号这类可核对信息。</strong> → 迁到检验科普：整理一周行业动态时，每条留一个可核对的数字或型号，不写刷机和规避限制的做法。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：Bio 和部分帖子涉及代理、刷机。这些不迁移。</li>
+<li>信任与品牌损耗：口语夸张可以有，但医院场景不宜学嘲讽式吐槽。</li>
+<li>与我们定位冲突点：只学「规格、替代对象、回退办法」，不学网络规避。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周介绍一个自己的工具或模块，固定四项：替代哪一步、适用环境、一个资源或限制数字、出问题怎么退回。先给人审。</li>
+<li>若写一条旁路改造，明确写出不改动的原流程。</li>
+<li>一周后比较这条规格帖和一条观点帖的收藏率。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 168139512，start_time=2026-12-12T00:00:00Z，exclude=retweets，翻页取全。非转推 180 条，主帖 71 条，回复 109 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-27 上午 Asia/Shanghai。</li>
+<li>关键帖复核：get_posts_by_ids。Tailscale 远程桌面 332,238 曝 / 4,706 藏；OpenWrt 中控台 81,865 曝 / 979 藏；命名吐槽 88,819 曝 / 36 藏；Fences 平替 25,954 曝 / 498 藏。</li>
+<li>窗口主帖收藏合计 11,918，曝光合计 1,632,314。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
