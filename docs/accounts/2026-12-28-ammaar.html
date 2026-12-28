@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ammaar Reshi · @ammaar · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-a.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 模型发布负责被看见，年度回顾和现场构建的流程更容易被收藏</span>
+    <h1>Ammaar Reshi · @ammaar</h1>
+<blockquote>
+<p>可学 · 模型发布和家庭故事负责被看见；年度作品回顾和把面试改成现场做东西，收藏率更高</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/ammaar</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-28 09:12–09:15 读取账号资料与时间线，随后按帖子编号复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Ammaar Reshi / @ammaar</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2009-03-21，约 17.8 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>118,170 / 1,955 / 9,989</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>763 / 2,296</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio 写 Lead Product + Design @GoogleAIStudio，以及探索 AI 并分享所学。地点 New York, NY。粉关比约 60.4:1。置顶是 2026-08-12 的 Google AI Professional Certificate 课程说明：129,278 曝光 / 831 赞 / 51 回复 / 650 藏。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个代表 Google AI Studio 做产品和设计表达的海外账号。窗口主帖很少，回复很多。曝光最高的是模型发布，列出了三项能力，收藏率约 0.247%。收藏最高的是年度 Builder Passport，其次是把产品设计面试改成现场构建。家庭里父亲做出应用的故事曝光不低，收藏率约 0.075%。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> AI Studio 的产品与设计负责人，分享自己学到的东西。</li>
+<li><strong>时间线实际：</strong> 2026-12-08 01:29 至 12-28 07:30（Asia/Shanghai），非转推 193 条，其中主帖 10 条、回复 183 条。主帖里引用 2 条。主帖是发布、观察和招聘说明，回复占绝大多数。</li>
+<li><strong>目标受众：</strong> 使用 AI Studio、关心产品和设计的英文读者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 能给一个现象起名字，例如 performative productivity；也能把团队做法说成可对照的流程。</li>
+<li><strong>与 Bio 的错位：</strong> 不明显。时间线围绕 AI Studio 和自己做的东西。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口见上。主帖 10 条。窗口主帖曝光合计 351,488，收藏合计 1,237，整体收藏率约 0.352%。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型发布，列出能力</td>
+<td>曝光第一</td>
+<td><a href="https://x.com/ammaar/status/2130349107760050577">Nano Banana 3</a></td>
+<td>93,994 曝 / 1,157 赞 / 77 回复 / 232 藏</td>
+</tr>
+<tr>
+<td>年度作品回顾</td>
+<td>收藏第一</td>
+<td><a href="https://x.com/ammaar/status/2131439225996558357">AI Studio Builder Passport</a></td>
+<td>32,716 曝 / 670 赞 / 51 回复 / 390 藏</td>
+</tr>
+<tr>
+<td>面试流程改成现场构建</td>
+<td>收藏第二</td>
+<td><a href="https://x.com/ammaar/status/2131193810281439550">产品设计面试</a></td>
+<td>27,054 曝 / 390 赞 / 46 回复 / 340 藏</td>
+</tr>
+<tr>
+<td>给现象命名</td>
+<td>回复高</td>
+<td><a href="https://x.com/ammaar/status/2132250726109786317">performative productivity</a></td>
+<td>51,239 曝 / 970 赞 / 108 回复 / 127 藏</td>
+</tr>
+<tr>
+<td>家庭故事</td>
+<td>曝光前排</td>
+<td><a href="https://x.com/ammaar/status/2134415565938897361">父亲做出三个 iOS 应用</a></td>
+<td>38,784 曝 / 640 赞 / 67 回复 / 29 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。数字为按帖子编号复核值。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/ammaar/status/2130349107760050577">Nano Banana 3 is here</a>（12-09 01:09）</td>
+<td>93,994</td>
+<td>1,157</td>
+<td>77</td>
+<td>232 藏，收藏率约 0.247%。三条能力：透明、图层和蒙版，最高 8K 放大，颜色和字体引导。发布能被看见，收藏率低于回顾和流程帖。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/ammaar/status/2132250726109786317">performative productivity</a>（12-14 07:06）</td>
+<td>51,239</td>
+<td>970</td>
+<td>108</td>
+<td>127 藏，收藏率约 0.248%。给现象起名，并指出启动了代理却不检查结果。回复 108，讨论高于保存。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/ammaar/status/2134415565938897361">父亲做出三个 iOS 应用</a>（12-20 06:28）</td>
+<td>38,784</td>
+<td>640</td>
+<td>67</td>
+<td>29 藏，收藏率约 0.075%。故事具体，但没有留下可复用的步骤。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/ammaar/status/2131439225996558357">AI Studio Builder Passport</a>（12-12 01:21）</td>
+<td>32,716</td>
+<td>670</td>
+<td>51</td>
+<td>390 藏，收藏率约 1.192%，约占窗口主帖收藏 1,237 的 31.5%。把一年里做过的东西收成可回看的回顾，并问要不要做实体版。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/ammaar/status/2137242049082495300">Soon, build and deploy from any of your favorite surfaces</a>（12-28 01:39）</td>
+<td>28,416</td>
+<td>535</td>
+<td>28</td>
+<td>41 藏，收藏率约 0.144%。预告，细节还没展开。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：</p>
+<ul>
+<li><a href="https://x.com/ammaar/status/2131193810281439550">产品设计面试改成现场构建</a>（12-11 09:06）27,054 曝 / 340 藏，收藏率约 1.257%。引用了一篇主张让构建者去构建的面试反思。它说明面试改成用模型做东西、展示判断，再和团队聊。</li>
+<li><a href="https://x.com/ammaar/status/2130089310800208210">What could it be?</a>（12-08 07:57）26,562 曝 / 20 藏，收藏率约 0.075%。悬念能带来赞，收藏低。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-21 00:00 起，Asia/Shanghai，非转推）：66 条，其中主帖 3 条。</li>
+<li>12-25 非转推 24 条，其中主帖 1 条。回复占多数。</li>
+<li>主帖 : 回复 = 10 : 183。回复远多于主帖。</li>
+<li>主帖时段（Asia/Shanghai）：凌晨 1 点有 4 条。这是账号自己的发布时间，对应纽约时间的白天或傍晚，不能直接当成中文读者的高峰。</li>
+<li>主帖很少。两条可回看的对象贡献了窗口收藏的一半以上。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 60.4:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 回复 183 条，远多于主帖。</li>
+<li><strong>钩子话术：</strong> 发布列能力；观察帖给现象起名；回顾帖给用户一个可回看的对象。</li>
+<li><strong>平台激励：</strong> 有蓝标。公司产品发布本身有分发。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 未见。</li>
+<li><strong>跨平台导流：</strong> 发布指向 AI Studio、Gemini app 和 Flow。</li>
+<li><strong>其他（今天的看数角度）：</strong> 模型发布曝光最高，收藏率约 0.247%。Passport 和面试流程的收藏率都超过 1%。发布解决被看见，回顾和流程解决被留下来。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>年度回顾</th>
+<th>模型发布</th>
+<th>家庭故事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/ammaar/status/2131439225996558357">Builder Passport</a> 32,716 曝 / 390 藏</td>
+<td><a href="https://x.com/ammaar/status/2130349107760050577">Nano Banana 3</a> 93,994 曝 / 232 藏</td>
+<td><a href="https://x.com/ammaar/status/2134415565938897361">父亲做应用</a> 38,784 曝 / 29 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>一年作品回顾 + 细节</td>
+<td>产品名 + 三条能力 + 上线位置</td>
+<td>具体人物和三个应用</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>这一年</td>
+<td>8K</td>
+<td>THREE</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 1.192%</td>
+<td>收藏率约 0.247%</td>
+<td>收藏率约 0.075%</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>把一段时间里做成的东西收成可回看的回顾。</strong> → 迁到微李玩AI：年末或项目节点，整理做过的演示和文章，让读者能保存这份回顾。</li>
+<li><strong>发布时列出三条具体能力，并写清在哪里能用。</strong> → 迁到小程序 / 定制开发：上线说明写能力、入口和限制，不只写「来了」。</li>
+<li><strong>把评价方式改成现场做一件事。</strong> → 迁到 AI 入企：评估一个工具时，让对方用它完成一个真实小任务，再看判断，而不是只看介绍。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：未见明显问题。</li>
+<li>信任与品牌损耗：公司账号的发布有品牌分发，个人账号不能假设同样的曝光。</li>
+<li>与我们定位冲突点：悬念帖和「很快就能」的预告，收藏低。不要用悬念代替说明。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周整理一份自己的阶段回顾，列出已经做成的东西和入口。先给人审。</li>
+<li>若发布功能，写成三条能力和一个入口。</li>
+<li>一周后比较回顾帖和预告帖的收藏率。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 25667970，start_time=2026-12-07T00:00:00Z，exclude=retweets，翻页取全。非转推 193 条，主帖 10 条，回复 183 条。以 @ 开头且未标成回复的帖，按回复计。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-28 上午 Asia/Shanghai。</li>
+<li>关键帖复核：get_posts_by_ids。Nano Banana 3 为 93,994 曝 / 232 藏；Passport 为 32,716 曝 / 390 藏；面试流程为 27,054 曝 / 340 藏。</li>
+<li>窗口主帖收藏合计 1,237，曝光合计 351,488。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
