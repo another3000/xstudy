@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elie Steinbock · @elie2222 · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-e.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 赠送额度能拉高回复，体积和内存对照更容易被收藏</span>
+    <h1>Elie Steinbock · @elie2222</h1>
+<blockquote>
+<p>可学 · 赠送额度能同时拉高回复和曝光；把体积、内存和对照测试写清楚的作品帖，收藏率更高</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/elie2222</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-29 09:07–09:12 读取账号资料与时间线，随后按帖子编号复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Elie Steinbock / @elie2222</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2010-06-23，约 16.5 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>18,754 / 3,290 / 40,939</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>3,381 / 250</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio 列出开源 Grok Bot 替代、开源邮件助手等产品链接。粉关比约 5.7:1。置顶是 2026-11-12 02:08 的 Rakazo 介绍：136,957 曝光 / 417 赞 / 95 回复 / 333 藏。置顶不在本次主帖窗口内。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个海外开源产品作者，时间线围绕 Rakazo，以及用 Blood 重写的桌面客户端。窗口里曝光最高的是赠送 100 亿 token，回复 1,335，收藏也有 742，因为它本身是一份可领取的额度。收藏率更高的是 Blood Bot 发布帖，把安装体积、空闲内存和对照降幅写成可核对的数字。另有一条复测没有复现对方宣称的倍数，这种把失败结果写出来的做法也可学。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 开源 Grok Bot 替代，以及开源的邮件助手。</li>
+<li><strong>时间线实际：</strong> 2026-12-08 19:57 至 12-29 03:56（Asia/Shanghai），非转推 364 条，其中排除回复后的主帖 69 条，其余 295 条按非转推减去主帖计为回复。主帖有赠送、发布、收入节点、市场提交和复测。</li>
+<li><strong>目标受众：</strong> 关心开源助手、自托管和开发工具的海外读者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 用对照数字说明重写后的体积和内存，并公开一次没有达到宣称效果的测试。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 是产品列表。时间线同时有大量回复，粉关比约 5.7:1，回复工时重。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口：2026-12-08 00:00 UTC 起。主帖 69 条。窗口主帖曝光合计 251,380，收藏合计 1,711，整体收藏率约 0.681%。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>赠送并要求回复或私信</td>
+<td>曝光第一，回复第一</td>
+<td><a href="https://x.com/elie2222/status/2133943916240027827">赠送 100 亿 token</a></td>
+<td>84,767 曝 / 926 赞 / 1,335 回复 / 742 藏</td>
+</tr>
+<tr>
+<td>作品发布加对照规格</td>
+<td>收藏率高于赠送</td>
+<td><a href="https://x.com/elie2222/status/2137190515451867314">Blood Bot</a></td>
+<td>40,214 曝 / 508 赞 / 41 回复 / 499 藏</td>
+</tr>
+<tr>
+<td>可复制的提交提示词</td>
+<td>收藏率最高的一条</td>
+<td><a href="https://x.com/elie2222/status/2130312351085654140">市场提交提示词</a></td>
+<td>5,237 曝 / 67 赞 / 15 回复 / 103 藏</td>
+</tr>
+<tr>
+<td>收入节点</td>
+<td>曝光前排</td>
+<td><a href="https://x.com/elie2222/status/2131299202470924539">$100k ARR</a></td>
+<td>7,670 曝 / 185 赞 / 40 回复 / 32 藏</td>
+</tr>
+<tr>
+<td>复测并写出未通过项</td>
+<td>少量</td>
+<td><a href="https://x.com/elie2222/status/2137523551833846182">Bloodwright 复测</a></td>
+<td>5,263 曝 / 57 赞 / 7 回复 / 20 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。数字为按帖子编号复核值。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/elie2222/status/2133943916240027827">赠送 100 亿 token</a>（12-18 23:14）</td>
+<td>84,767</td>
+<td>926</td>
+<td>1,335</td>
+<td>742 藏，收藏率约 0.875%，约占窗口主帖收藏 1,711 的 43.4%。要求回复或私信领取。回复远高于赞。赠送本身是可领取的东西，所以收藏不低，但机制是用回复换额度。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/elie2222/status/2137190515451867314">Blood Bot</a>（12-27 22:15）</td>
+<td>40,214</td>
+<td>508</td>
+<td>41</td>
+<td>499 藏，收藏率约 1.241%，约占收藏 29.2%。写出 18 MB、空闲内存 73 MB，以及相对 Electron 的体积 -97%、空闲内存 -77%。并给出仓库。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/elie2222/status/2134393860122153194">赠送 deepseek token</a>（12-20 05:02）</td>
+<td>10,365</td>
+<td>122</td>
+<td>96</td>
+<td>63 藏，收藏率约 0.608%。后续还在处理如何把额度发给回复的人。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/elie2222/status/2131299202470924539">$100k ARR</a>（12-11 16:05）</td>
+<td>7,670</td>
+<td>185</td>
+<td>40</td>
+<td>32 藏，收藏率约 0.417%。收入节点能被看见，收藏率低于规格帖。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/elie2222/status/2136190162790965480">开源 SaaS 与大公司</a>（12-25 03:59）</td>
+<td>5,449</td>
+<td>17</td>
+<td>2</td>
+<td>28 藏，收藏率约 0.514%。列出透明、可本地部署、可定制三点。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：</p>
+<ul>
+<li><a href="https://x.com/elie2222/status/2130312351085654140">市场提交提示词</a>（12-08 22:43）5,237 曝 / 103 藏，收藏率约 1.967%。给出一段可复制的提交提示词，并写明先检查缺什么、展示请求内容、得到同意后再发送。</li>
+<li><a href="https://x.com/elie2222/status/2137523551833846182">Bloodwright 复测</a>（12-28 20:18）5,263 曝 / 20 藏。对方宣称 8.7 倍更快、内存少 5.4 倍。他在 547 个测试上得到 4 分 05 秒到 3 分 30 秒，约快 14%，峰值内存低 16%；只有 158 个通过，346 个超时。</li>
+<li><a href="https://x.com/elie2222/status/2135304393130184744">$10k MRR</a>（12-22 17:20）4,496 曝 / 10 藏，收藏率约 0.222%。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-22 00:00 起，Asia/Shanghai，非转推）：81 条，其中主帖 14 条。</li>
+<li>12-20 非转推 57 条，是已核对日期里最密的一天，其中主帖 5 条。这一天靠近赠送之后的回复往来。</li>
+<li>主帖 : 回复 = 69 : 295。回复远多于主帖。</li>
+<li>主帖时段（Asia/Shanghai）：3 点和 5 点各 8 条。这是账号自己的发布时间，对应其常用时区的白天或傍晚，不代表我们要跟着这个钟点发。</li>
+<li>高频主要靠回复工时，不是主帖产能。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 5.7:1，关注 3,290，偏高。不能据此断定互关，但回复量说明他在评论区投入很多。</li>
+<li><strong>回复工时（串门）：</strong> 回复约 295 条，远多于主帖 69 条。</li>
+<li><strong>钩子话术：</strong> 赠送用「reply or DM」。作品帖用对照数字。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 未见擦边。赠送会吸引为了额度而来的回复。</li>
+<li><strong>跨平台导流：</strong> Bio 和发布帖给仓库。市场提交帖把上架流程写成提示词。</li>
+<li><strong>其他（今天的看数角度）：</strong> 赠送帖收藏 742，是窗口收藏数量第一，因为它能被领。Blood Bot 的收藏率更高，读者留下的是规格和仓库。收入节点曝光不低，收藏率更低。可保存的对象，不一定是最大的数字。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>规格发布</th>
+<th>赠送</th>
+<th>收入节点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/elie2222/status/2137190515451867314">Blood Bot</a> 40,214 曝 / 499 藏</td>
+<td><a href="https://x.com/elie2222/status/2133943916240027827">赠送 100 亿 token</a> 84,767 曝 / 742 藏</td>
+<td><a href="https://x.com/elie2222/status/2135304393130184744">$10k MRR</a> 4,496 曝 / 10 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>作品 + 体积内存对照 + 仓库</td>
+<td>赠送 + 回复或私信领取</td>
+<td>收入节点</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>-97%、-77%</td>
+<td>100 亿 token、1,335 回复</td>
+<td>$10k MRR</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 1.241%</td>
+<td>收藏率约 0.875%，回复 1,335</td>
+<td>收藏率约 0.222%</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>发布作品时写清体积、内存和对照降幅，并给仓库。</strong> → 迁到小程序 / 定制开发：发版本时写安装包或页面体积、关键耗时，以及和上一版的差别。</li>
+<li><strong>复测别人的倍数，并把没通过的部分写出来。</strong> → 迁到 AI 入企：供应商说快多少倍时，用自己的样本复测，写通过数、失败数和条件。</li>
+<li><strong>把一个提交或上架流程写成可复制步骤，并保留人工确认。</strong> → 迁到 LIS：接口或资料提交前列出检查项，发出前由人确认。</li>
+<li><strong>收入节点可以报，但不要指望它承担收藏。</strong> → 迁到微李玩AI：晒结果之后，补一条读者能带走的做法。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：用回复或私信换赠送，会带来大量低意图回复。</li>
+<li>信任与品牌损耗：回复占比很高。如果回复是为了维持曝光，不适合作为专业账号的日常。</li>
+<li>与我们定位冲突点：粉关比约 5.7:1，加上大量回复，不宜当成健康增长的样板。学规格和复测，不学赠送换回复。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条版本对照：改前、改后、测了多少条、失败多少条。先给人审。</li>
+<li>把一个内部提交步骤写成可复制清单，并写明哪一步必须人确认。</li>
+<li>不做「回复领取」式互动。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 158899715，start_time=2026-12-08T00:00:00Z，exclude=retweets，翻页取全，非转推 364 条。另用 exclude=retweets,replies 取主帖 69 条。回复按 364 减 69 计为 295 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-29 上午 Asia/Shanghai。</li>
+<li>关键帖复核：get_posts_by_ids。赠送为 84,767 曝 / 1,335 回复 / 742 藏；Blood Bot 为 40,214 曝 / 499 藏；市场提交提示词为 5,237 曝 / 103 藏。</li>
+<li>窗口主帖收藏合计 1,711，曝光合计 251,380。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

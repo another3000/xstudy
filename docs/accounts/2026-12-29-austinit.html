@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Austin · @austinit · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-b.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 观点和方法能拿到曝光，带得走的做法和对照更容易被收藏</span>
+    <h1>Austin · @austinit</h1>
+<blockquote>
+<p>可学 · 观点和方法能拿到曝光；带得走的做法、对照视频和可核对的规格，更容易被收藏</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/austinit</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-29 09:07–09:12 读取账号资料与时间线，随后按帖子编号复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Austin / @austinit</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2016-08-19，约 10.4 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>42,395 / 445 / 2,563</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>508 / 375</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio 写「AI 产品创业者｜单一项目营收过 8 位数」。粉关比约 95.3:1。置顶是 2026-07-24 12:49 的插件收入回顾：1,421,223 曝光 / 2,184 赞 / 645 回复 / 1,346 藏。置顶不在本次主帖窗口内。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个华语 AI 产品创业者账号，时间线主要在转述模型、工具和工作流，而不是连续晒收入。窗口里曝光最高的是一条讲怎么去掉 AI 味的方法帖，但它的收藏率很低。收藏最高的是一条引用动作捕捉方案、并补一句「也能转白膜视频」的短帖。学的是把做法落到读者以后还能打开、对照或复现的对象上，不是学粗口，也不是学只抛观点。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> AI 产品创业者，单一项目营收过 8 位数，关注智能体、AI 员工和开源模型。</li>
+<li><strong>时间线实际：</strong> 2026-12-01 10:43 至 12-28 18:53（Asia/Shanghai），非转推 48 条，其中主帖 26 条、回复 22 条。主帖里有模型新闻、工具移植、生成效果和工作流补充。收入只在少数帖子里出现，例如 12-23 的 Vibe Coding 收入图。</li>
+<li><strong>目标受众：</strong> 做 AI 产品、跟工具和工作流的中文读者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 用自己试过的效果、别人移植出来的客户端、以及带硬件和吞吐数字的规格，把新闻落成可对照的东西。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 强调营收，窗口主帖并不以晒收入为主。置顶才是那条「第一个插件仍在赚钱」。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口：2026-12-01 00:00 UTC 起，至采集时。主帖 26 条。窗口主帖曝光合计 154,286，收藏合计 590，整体收藏率约 0.382%。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可复用的做法，但没有可打开的对象</td>
+<td>曝光第一</td>
+<td><a href="https://x.com/austinit/status/2136364597125013755">怎么去掉 AI 味</a></td>
+<td>58,447 曝 / 95 赞 / 19 回复 / 39 藏</td>
+</tr>
+<tr>
+<td>别人做出的可用工具</td>
+<td>收藏第二</td>
+<td><a href="https://x.com/austinit/status/2129421117702201812">Gemini desktop 移植到 Linux</a></td>
+<td>20,143 曝 / 75 赞 / 12 回复 / 145 藏</td>
+</tr>
+<tr>
+<td>自己试出来的生成路径</td>
+<td>收藏前排</td>
+<td><a href="https://x.com/austinit/status/2130680292428157290">Nano Banana 3 用频谱图生成音频</a></td>
+<td>12,918 曝 / 129 赞 / 4 回复 / 123 藏</td>
+</tr>
+<tr>
+<td>接着一条方案，补一个新用途</td>
+<td>收藏第一</td>
+<td><a href="https://x.com/austinit/status/2133542295064678866">这套方案也能转白膜视频</a></td>
+<td>12,864 曝 / 159 赞 / 1 回复 / 159 藏</td>
+</tr>
+<tr>
+<td>带硬件和吞吐的规格</td>
+<td>曝光第五</td>
+<td><a href="https://x.com/austinit/status/2136643394336436670">MFlashKV 对比 SGLang</a></td>
+<td>7,214 曝 / 51 赞 / 7 回复 / 64 藏</td>
+</tr>
+<tr>
+<td>一句态度或玩笑</td>
+<td>曝光前排但收藏低</td>
+<td><a href="https://x.com/austinit/status/2137180487647166684">Linux 和 macOS 的玩笑</a></td>
+<td>5,634 曝 / 39 赞 / 9 回复 / 1 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。数字为按帖子编号复核值。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/austinit/status/2136364597125013755">怎么去掉 AI 味</a>（12-25 15:33）</td>
+<td>58,447</td>
+<td>95</td>
+<td>19</td>
+<td>39 藏，收藏率约 0.067%。写了微调小模型、做训练对的步骤，但没有给出可打开的模型、数据或入口。曝光是窗口第一，收藏不高。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/austinit/status/2129421117702201812">Gemini desktop 移植到 Linux</a>（12-06 11:42）</td>
+<td>20,143</td>
+<td>75</td>
+<td>12</td>
+<td>145 藏，收藏率约 0.720%，约占窗口主帖收藏 590 的 24.6%。指出原来只限 macOS，以及移植后多了什么。帖里同时写了自动同意、去掉命令沙盒，这个用法不学。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/austinit/status/2130680292428157290">Nano Banana 3 用频谱图生成音频</a>（12-09 23:05）</td>
+<td>12,918</td>
+<td>129</td>
+<td>4</td>
+<td>123 藏，收藏率约 0.952%。先说做法：先生成梅尔频谱图，再转成音频，并附一段雨夜海浪的试听。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/austinit/status/2133542295064678866">这套方案也能转白膜视频</a>（12-17 20:38）</td>
+<td>12,864</td>
+<td>159</td>
+<td>1</td>
+<td>159 藏，收藏率约 1.236%，窗口收藏第一，约占 26.9%。它引用的是一条多模型动作捕捉方案：全身、手部、脚踝、面部和空间位移分开解算。短句本身信息少，收藏跟着被引用的方案和视频走。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/austinit/status/2136643394336436670">MFlashKV 对比 SGLang</a>（12-26 10:00）</td>
+<td>7,214</td>
+<td>51</td>
+<td>7</td>
+<td>64 藏，收藏率约 0.887%。写出单卡 32GB、512K 上下文 28 并发 1,548 tok/s、相对纯 GPU 版 9.2 倍，并说代码和权重已开源。开头粗口不学。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：</p>
+<ul>
+<li><a href="https://x.com/austinit/status/2137180487647166684">Linux 和 macOS 的玩笑</a>（12-27 21:35）5,634 曝 / 1 藏，收藏率约 0.018%。它引用的原句是在说 C++。态度能被看见，几乎不被保存。</li>
+<li><a href="https://x.com/austinit/status/2135601299320345022">Vibe Coding 的 AI 产品能赚到钱吗</a>（12-23 13:00）1,745 曝 / 2 藏。写了最高约每月 2,000 刀、后来下滑，并判断要尽早进入。有数字，但曝光和收藏都低。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天（12-22 00:00 起，Asia/Shanghai，非转推）：19 条，其中主帖 13 条。</li>
+<li>12-17 主帖 5 条，12-23 和 12-25 主帖各 4 条，是窗口里较密的几天。12-02 至 12-04、12-07、12-08 等日期没有采到非转推。</li>
+<li>主帖 : 回复 = 26 : 22。两者接近。</li>
+<li>主帖时段（Asia/Shanghai）：21 点、10 点、20 点各 4 条。</li>
+<li>主帖不多。收藏集中在少数带做法或带对照的帖子上。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 95.3:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 回复 22 条，略少于主帖。</li>
+<li><strong>钩子话术：</strong> 曝光最高的帖用一个反常识判断开头：主流 AI 味浓，是因为大家都在用。可学的帖用「具体做法是」或硬件、并发、倍数。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 有粗口和带性暗示的玩笑。它们不是收藏来源。</li>
+<li><strong>跨平台导流：</strong> 置顶讲第一个插件仍在赚钱。窗口里也有可玩的 3D 网页游戏链接。</li>
+<li><strong>其他（今天的看数角度）：</strong> 回复高，不等于收藏高。反过来，写出步骤也不自动等于被收藏。去掉 AI 味那条有步骤，收藏率约 0.067%；白膜那条正文很短，收藏率约 1.236%，因为它接在一条拆开了身体部位和模型分工的方案后面。读者留下来的，是以后还能对照的方案和效果，不只是一段方法说明。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>收藏第一的补充</th>
+<th>曝光第一的方法帖</th>
+<th>态度玩笑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/austinit/status/2133542295064678866">白膜视频</a> 12,864 曝 / 159 藏</td>
+<td><a href="https://x.com/austinit/status/2136364597125013755">去掉 AI 味</a> 58,447 曝 / 39 藏</td>
+<td><a href="https://x.com/austinit/status/2137180487647166684">Linux 玩笑</a> 5,634 曝 / 1 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>一句补充 + 引用一条分工明确的方案 + 视频</td>
+<td>判断 + 微调步骤，没有入口</td>
+<td>一句态度 + 引用</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>白膜视频</td>
+<td>2023 年之前的语料</td>
+<td>玩笑</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 1.236%</td>
+<td>收藏率约 0.067%</td>
+<td>收藏率约 0.018%</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>补一句新用途时，把原方案的分工和效果一起带上。</strong> → 迁到微李玩AI：引用自己或别人已经拆开的流程，再补一个检验或办公场景能用的新用途，并附对照画面。</li>
+<li><strong>讲生成效果时，写出中间产物。</strong> → 迁到 LIS 科普：不要只说「AI 能生成」。写清先得到什么中间结果，再变成什么，并给一个可看的例子。</li>
+<li><strong>讲工具规格时，写硬件、并发、对照倍数和是否开源。</strong> → 迁到 AI 入企：给客户看的性能说明用同一组条件，不写「很快」「很强」。</li>
+<li><strong>方法帖如果没有可打开的对象，就补上入口、样例或前后对照。</strong> → 迁到微李玩AI：去 AI 味可以讲，但要附一段改前改后，或一份可复制的对照规则。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：粗口和带性暗示的玩笑不适合医院和检验账号。</li>
+<li>信任与品牌损耗：去掉沙盒、自动同意这类用法，不适合写成推荐。</li>
+<li>与我们定位冲突点：曝光最高的方法帖说明，步骤写出来仍可能不被保存。不要把曝光第一直接当成下周要模仿的成品。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条「一个流程，两个用途」：先给出分工步骤，再补一个 LIS 或小程序场景，并附对照图。先给人审。</li>
+<li>把一条只有方法、没有样例的草稿，改成带改前改后的版本，比较收藏。</li>
+<li>不模仿粗口开头。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 766530325652484097，start_time=2026-12-01T00:00:00Z，exclude=retweets，翻页取全。非转推 48 条，主帖 26 条，回复 22 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-29 上午 Asia/Shanghai。</li>
+<li>关键帖复核：get_posts_by_ids。去掉 AI 味为 58,447 曝 / 39 藏；白膜补充为 12,864 曝 / 159 藏；Linux 玩笑为 5,634 曝 / 1 藏。</li>
+<li>窗口主帖收藏合计 590，曝光合计 154,286。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
