@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pontus Abrahamsson · @pontusab · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-e.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 怀旧清单能拿到点赞，写清任务和验收的提示词更容易被收藏</span>
+    <h1>Pontus Abrahamsson · @pontusab</h1>
+<blockquote>
+<p>可学 · 怀旧清单和未来预言能拿到曝光和点赞；一条写清任务和验收的提示词，更容易被收藏</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/pontusab</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-30 09:11–09:20 读取账号资料与主帖，随后按帖子编号复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Pontus Abrahamsson / @pontusab</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2009-09-08，约 17.3 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>36,144 / 663 / 12,610</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>1,911 / 384</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio 写 Building Glass @tryramp，此前做 Midday。粉关比约 54.5:1。置顶是 2026-05-07 21:04 的 Midday 并入 Ramp：210,717 曝光 / 1,324 赞 / 203 回复 / 233 藏。置顶不在本次主帖窗口内。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个海外产品和工程账号，窗口里反复发「Prompt of the day」。曝光最高的是一条删除无用代码的提示词，收藏也最高。怀旧的 2018 清单曝光接近它，点赞更高，但收藏率明显更低。学的是把提示词写成可执行任务，并要求给出前后对照或抓到的问题；不学只靠怀旧清单换点赞。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 在做 Glass，此前做 Midday。</li>
+<li><strong>时间线实际：</strong> 2026-12-01 14:32 至 12-30 02:49（Asia/Shanghai），主帖 60 条，其中原创 49 条、引用 11 条。主帖有每日提示词、产品演示、框架发布，以及年份对照清单。</li>
+<li><strong>目标受众：</strong> 用 AI 写代码、关心工程效率和产品工作流的开发者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 把一条提示词配上结果图，让读者可以直接拿去跑。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 偏产品，时间线里被收藏的更多是工程提示词，而不只是 Glass 介绍。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口：2026-12-01 00:00 UTC 起，至采集时。主帖 60 条。窗口主帖曝光合计 1,231,780，收藏合计 15,614，整体收藏率约 1.268%。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可执行的清理提示词</td>
+<td>曝光和收藏第一</td>
+<td><a href="https://x.com/pontusab/status/2129602086052761849">删除不出力的代码</a></td>
+<td>158,339 曝 / 1,877 赞 / 84 回复 / 2,301 藏</td>
+</tr>
+<tr>
+<td>怀旧清单</td>
+<td>曝光第二，点赞最高</td>
+<td><a href="https://x.com/pontusab/status/2137627133262594448">The year is 2018</a></td>
+<td>150,471 曝 / 4,265 赞 / 100 回复 / 339 藏</td>
+</tr>
+<tr>
+<td>产品工作流演示</td>
+<td>收藏前排</td>
+<td><a href="https://x.com/pontusab/status/2127775534763692337">打开 Glass 已有待办</a></td>
+<td>81,075 曝 / 921 赞 / 71 回复 / 1,357 藏</td>
+</tr>
+<tr>
+<td>未来预言清单</td>
+<td>曝光前排，收藏低</td>
+<td><a href="https://x.com/pontusab/status/2136467895068631101">looking forward to 2027</a></td>
+<td>69,066 曝 / 777 赞 / 58 回复 / 180 藏</td>
+</tr>
+<tr>
+<td>带性能数字的发布</td>
+<td>曝光前排</td>
+<td><a href="https://x.com/pontusab/status/2135023574700458101">Hyper v1.0.0</a></td>
+<td>59,086 曝 / 901 赞 / 75 回复 / 553 藏</td>
+</tr>
+<tr>
+<td>短句加图的提示词</td>
+<td>收藏率很高</td>
+<td><a href="https://x.com/pontusab/status/2134705275143967046">API 加速提示词循环</a></td>
+<td>31,784 曝 / 888 赞 / 13 回复 / 1,373 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。数字为按帖子编号复核值。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/pontusab/status/2129602086052761849">删除不出力的代码</a>（12-06 23:41）</td>
+<td>158,339</td>
+<td>1,877</td>
+<td>84</td>
+<td>2,301 藏，收藏率约 1.453%，约占窗口主帖收藏 15,614 的 14.7%。提示词要求删掉死代码、无用依赖、已结束的 feature flag 和重复 helper，不改变行为，并展示前后对照。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/pontusab/status/2137627133262594448">The year is 2018</a>（12-29 03:09）</td>
+<td>150,471</td>
+<td>4,265</td>
+<td>100</td>
+<td>339 藏，收藏率约 0.225%。清单唤起旧开发习惯，点赞 4,265，高于提示词帖的 1,877，但收藏少。点赞不等于收藏。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/pontusab/status/2127775534763692337">打开 Glass 已有待办</a>（12-01 22:43）</td>
+<td>81,075</td>
+<td>921</td>
+<td>71</td>
+<td>1,357 藏，收藏率约 1.674%。写了早上打开时，夜里已经从 Slack、Linear 和日历整理出待办，并附演示视频。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/pontusab/status/2136467895068631101">looking forward to 2027</a>（12-25 22:23）</td>
+<td>69,066</td>
+<td>777</td>
+<td>58</td>
+<td>180 藏，收藏率约 0.261%。列出不再需要代码评审、PR、IDE。预言清单曝光可以，收藏率低。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/pontusab/status/2135023574700458101">Hyper v1.0.0</a>（12-21 22:44）</td>
+<td>59,086</td>
+<td>901</td>
+<td>75</td>
+<td>553 藏，收藏率约 0.936%。写出 AOT、0 依赖和 504,360 req/s。有数字，但收藏率低于可复制提示词。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：</p>
+<ul>
+<li><a href="https://x.com/pontusab/status/2129704784974524611">your CI will thank you</a>（12-07 06:29）57,257 曝 / 1,376 藏，收藏率约 2.403%。正文很短，收藏跟着配图里的提示词走。</li>
+<li><a href="https://x.com/pontusab/status/2134705275143967046">API 加速提示词循环</a>（12-21 01:39）31,784 曝 / 1,373 藏，收藏率约 4.320%。</li>
+<li><a href="https://x.com/pontusab/status/2134279369204158833">100/100 pagespeed</a>（12-19 21:27）35,359 曝 / 1,337 藏，收藏率约 3.781%。</li>
+<li><a href="https://x.com/pontusab/status/2137539336098959629">重复提交测试</a>（12-28 21:21）28,566 曝 / 741 藏，收藏率约 2.594%。要求对写接口、webhook 和任务在同一毫秒打两次，修好重复或损坏，并展示抓到了什么。</li>
+</ul>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天主帖（12-23 00:00 起，Asia/Shanghai）：24 条。</li>
+<li>12-28 和 12-29 主帖各 6 条，12-22 主帖 5 条。</li>
+<li>主帖时段（Asia/Shanghai）：22 点 8 条、20 点 7 条，也有凌晨。</li>
+<li>12-28 00:04 至 12-30 05:03 的非转推抽样 50 条中，主帖 14 条、回复 36 条。这段未覆盖完整 7 天。</li>
+<li>收藏集中在提示词系列，不靠单条产品口号。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 54.5:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 抽样里回复多于主帖。</li>
+<li><strong>钩子话术：</strong> 「Prompt of the day」形成系列。有效的是任务、约束和验收，例如不改变行为、展示前后对照、展示抓到了什么。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 未见。</li>
+<li><strong>跨平台导流：</strong> Glass、Hyper 是产品资产。</li>
+<li><strong>其他（今天的看数角度）：</strong> 点赞和收藏会分开。2018 清单点赞 4,265、收藏 339；删除无用代码点赞 1,877、收藏 2,301。曝光接近时，情绪清单赢点赞，可执行提示词赢收藏。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>可执行提示词</th>
+<th>怀旧清单</th>
+<th>短产品名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/pontusab/status/2129602086052761849">删除不出力的代码</a> 158,339 曝 / 2,301 藏</td>
+<td><a href="https://x.com/pontusab/status/2137627133262594448">2018 清单</a> 150,471 曝 / 339 藏</td>
+<td><a href="https://x.com/pontusab/status/2137841019232403852">hyper</a> 2,358 曝 / 2 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>任务 + 范围 + 不改变行为 + 前后对照</td>
+<td>年份 + 怀旧条目</td>
+<td>产品名 + 链接</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>配图</td>
+<td>共同记忆</td>
+<td>链接</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 1.453%</td>
+<td>收藏率约 0.225%，点赞更高</td>
+<td>曝光和收藏都低</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>提示词写清任务、不能破坏的约束，以及要交回的对照。</strong> → 迁到 AI 入企：让模型清理流程时，要求不改变业务结果，并交出前后差异。</li>
+<li><strong>测试类提示词要求重复触发，并展示抓到的问题。</strong> → 迁到 LIS：对同一条检验结果写入、接口重试，要求重复提交后检查是否产生重复记录。</li>
+<li><strong>产品演示写成一个具体时刻。</strong> → 迁到微李玩AI：不要只说系统智能。写清早上打开时，夜里已经整理好哪些待办。</li>
+<li><strong>发布帖给出可核对的性能条件。</strong> → 迁到定制开发：写依赖数量和请求数字，并说明测试条件。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：未见明显风险。</li>
+<li>信任与品牌损耗：预言「不再需要代码评审」不能直接当成交付承诺。</li>
+<li>与我们定位冲突点：怀旧清单可以带来点赞，但不适合作为医院内容的收藏目标。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条「每日提示词」草稿：清理重复步骤，要求不改变结果，并展示前后对照。先给人审。</li>
+<li>用同一主题各写一条怀旧清单和一条可执行提示词，比较点赞和收藏。</li>
+<li>不把点赞最高的清单直接当成要模仿的成品。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 72615190，start_time=2026-12-01T00:00:00Z，exclude=retweets,replies。返回 89 条，去掉串回复后主帖 60 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-30 上午 Asia/Shanghai。</li>
+<li>关键帖复核：get_posts_by_ids。删除无用代码为 158,339 曝 / 2,301 藏；2018 清单为 150,471 曝 / 4,265 赞 / 339 藏。</li>
+<li>窗口主帖收藏合计 15,614，曝光合计 1,231,780。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
