@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>金尘马 · @jinchenma_ai · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-b.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 交出可复用的分发工具和教程，比单纯后悔买了什么设备更容易被收藏</span>
+    <h1>金尘马 · @jinchenma_ai</h1>
+<blockquote>
+<p>可学 · 把别人已经做成的工作流讲成自己的用法，并交出可复用的工具，比单纯后悔买了什么设备更容易被收藏</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/jinchenma_ai</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-31 09:06–09:12 读取账号资料与主帖，随后按帖子编号复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>金尘马 / @jinchenma_ai</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2016-11-09，约 10.1 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>36,374 / 668 / 10,514</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>1,518 / 293</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio 写前互联网大厂程序员、AI 分享、AI 视频剪辑、企业 AI 落地，并导向社群「尘AI派」。粉关比约 54.5:1。置顶是 2026-12-22 16:08 的年度复盘：18,558 曝光 / 117 赞 / 75 回复 / 84 藏。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个把 AI 工具、剪辑和内容分发做成日常记录的华语账号。窗口里曝光和收藏都最高的，是引用别人「把微信群聊做成知识库」之后，自己补上「拿到聊天记录之后能做什么」。更适合迁移的，是一鱼多吃的分发工具，以及评论区点名要的剪辑教程。不学把私人聊天记录说成可以「无痛获取」，也不学年末还没展开的导购。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> AI 分享、AI 视频剪辑、企业 AI 落地，外加成长和商业认知。</li>
+<li><strong>时间线实际：</strong> 2026-12-01 22:49 至 12-31 07:17（Asia/Shanghai），主帖 144 条，其中原创 47 条、引用 97 条。窗口里还有 12 条被接口留在主帖结果中的自回复。内容大量是引用后再写自己的判断：工具上手、剪辑、分发、现场评审。企业 AI 落地写在 Bio 里，窗口高曝光帖更多落在个人内容生产和工具。</li>
+<li><strong>目标受众：</strong> 用 AI 做内容、剪辑和效率工具的中文读者，以及想把个人经验产品化的人。</li>
+<li><strong>差异点 / 人设钩子：</strong> 先承认自己不是专业剪辑师，再交出自己搓的工具和教程；也会把别人的工作流接到自己的使用场景上。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 强调企业 AI 落地。窗口里被收藏的，更多是内容分发工具和可跟着做的教程，不是企业交付案例。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口：2026-12-01 00:00 UTC 起，至采集时。主帖 144 条。窗口主帖曝光合计 1,292,843，收藏合计 5,856，整体收藏率约 0.453%。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>引用后再讲「聊天记录能做什么」</td>
+<td>曝光和收藏第一</td>
+<td><a href="https://x.com/jinchenma_ai/status/2137585973626372603">微信账号是最大的知识库</a></td>
+<td>424,702 曝 / 1,906 赞 / 75 回复 / 2,220 藏</td>
+</tr>
+<tr>
+<td>自己做的多平台分发工具</td>
+<td>收藏率高</td>
+<td><a href="https://x.com/jinchenma_ai/status/2130678735670317210">一鱼多吃</a></td>
+<td>99,251 曝 / 1,012 赞 / 62 回复 / 1,111 藏</td>
+</tr>
+<tr>
+<td>评论区点名要的剪辑教程</td>
+<td>收藏前排</td>
+<td><a href="https://x.com/jinchenma_ai/status/2128345096425029846">如何用 AI 剪辑视频</a></td>
+<td>25,988 曝 / 227 赞 / 31 回复 / 292 藏</td>
+</tr>
+<tr>
+<td>设备后悔与使用条件</td>
+<td>曝光第二</td>
+<td><a href="https://x.com/jinchenma_ai/status/2135763612002127872">Mac mini 有点鸡肋</a></td>
+<td>109,990 曝 / 165 赞 / 64 回复 / 95 藏</td>
+</tr>
+<tr>
+<td>现场评审学生作品</td>
+<td>曝光第四</td>
+<td><a href="https://x.com/jinchenma_ai/status/2137814390984548763">北京四中 AI 作品评审</a></td>
+<td>42,072 曝 / 245 赞 / 78 回复 / 96 藏</td>
+</tr>
+<tr>
+<td>工具上手记录</td>
+<td>中段</td>
+<td><a href="https://x.com/jinchenma_ai/status/2129948835862757480">Orca 上手玩了一晚上</a></td>
+<td>30,278 曝 / 41 赞 / 29 回复 / 20 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。关键帖数字为按帖子编号复核值。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/jinchenma_ai/status/2137585973626372603">微信账号是最大的知识库</a>（12-29 00:26）</td>
+<td>424,702</td>
+<td>1,906</td>
+<td>75</td>
+<td>2,220 藏，收藏率约 0.523%，约占窗口主帖收藏 5,856 的 37.9%。引用的是 @leaf_sanren 把 35 个微信群、11.4 万条群聊做成知识库的帖。可学的是把「资料在哪里、能产出什么」说清楚。不学「无痛获取」聊天记录这种说法。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/jinchenma_ai/status/2135763612002127872">Mac mini 有点鸡肋</a>（12-23 23:45）</td>
+<td>109,990</td>
+<td>165</td>
+<td>64</td>
+<td>95 藏，收藏率约 0.086%。写了 16G 内存、256G 硬盘，以及当初为了 24 小时跑工具才买。后悔能被看见，但收藏率明显低于交出工具的帖。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/jinchenma_ai/status/2130678735670317210">一鱼多吃</a>（12-09 22:59）</td>
+<td>99,251</td>
+<td>1,012</td>
+<td>62</td>
+<td>1,111 藏，收藏率约 1.119%。写了 B 站、小红书、抖音、视频号一键上传，以及标题、封面、简介可以分别填。这是本窗口最值得迁移的一条。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/jinchenma_ai/status/2137814390984548763">北京四中 AI 作品评审</a>（12-29 15:34）</td>
+<td>42,072</td>
+<td>245</td>
+<td>78</td>
+<td>96 藏，收藏率约 0.228%。现场感强，写了十几分钟的 AIGC 短片和学科解密游戏。现场能带来讨论，收藏低于可复用工具。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/jinchenma_ai/status/2129948835862757480">Orca 上手玩了一晚上</a>（12-07 22:39）</td>
+<td>30,278</td>
+<td>41</td>
+<td>29</td>
+<td>20 藏，收藏率约 0.066%。初步结论是门槛高，但诉求只是在一个应用里调用其他 harness。上手感受如果没有留下步骤，收藏很少。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：<a href="https://x.com/jinchenma_ai/status/2128345096425029846">如何用 AI 剪辑视频</a>（12-03 12:26）25,988 曝 / 292 藏，收藏率约 1.124%。写了评论区呼声最高，以及目前支持纯口播加字幕、暗黑科技风两种效果。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天主帖（12-24 00:00 起，Asia/Shanghai）：47 条。</li>
+<li>12-12 主帖 15 条，12-28 主帖 13 条，是窗口里较密的两天。</li>
+<li>主帖时段（Asia/Shanghai）：23 点和 0 点各 21 条，22 点 15 条。</li>
+<li>最近一段含回复的抽样 25 条（12-30 11:53 至 12-31 07:17）里，回复 20 条、原创 2 条、引用 3 条。这段只覆盖约一天，说明回复不少，但不能代表整月。</li>
+<li>引用占主帖多数。增长不只靠原创长帖，也靠接到别人已经展开的工作流上。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 54.5:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 最近抽样里回复多于主帖。回复本身不是窗口收藏的来源。</li>
+<li><strong>钩子话术：</strong> 「一定要一鱼多吃」「评论区呼声最高」把用途和需求来源放在开头。设备后悔帖用个人损失开头，曝光高、收藏低。</li>
+<li><strong>平台激励：</strong> 有蓝标。置顶年度复盘收藏 84，不是窗口里的收藏主力。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 未见以擦边为主。聊天记录帖涉及私人数据，属于信任风险，不是猎奇擦边。</li>
+<li><strong>跨平台导流：</strong> Bio 导向社群。剪辑教程把开源 Skill 地址放在评论区。</li>
+<li><strong>其他（今天的看数角度）：</strong> 12 月 23 日一篇对公开排序代码的梳理写道，复制链接的权重高于点赞，收藏不在那组权重里。所以今天同时看收藏和引用。微信知识库帖引用 12、转发 278；一鱼多吃引用 6、转发 139。被带走的，是以后还能再用的做法。Mac mini 帖曝光 109,990，收藏只有 95。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>可复用的分发工具</th>
+<th>设备后悔</th>
+<th>当天尚未展开的回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/jinchenma_ai/status/2130678735670317210">一鱼多吃</a> 99,251 曝 / 1,111 藏</td>
+<td><a href="https://x.com/jinchenma_ai/status/2135763612002127872">Mac mini 有点鸡肋</a> 109,990 曝 / 95 藏</td>
+<td><a href="https://x.com/jinchenma_ai/status/2138414099897966926">2026 年最后一天回顾</a> 625 曝 / 2 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>用途 + 参考来源 + 四个平台 + 可分别填写的字段</td>
+<td>购买时间 + 配置 + 为什么后悔</td>
+<td>列出年度事件标题，采集时曝光仍低</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>一键上传，减轻发布阻力</td>
+<td>16G / 256G</td>
+<td>10 件大事的目录</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 1.119%</td>
+<td>收藏率约 0.086%</td>
+<td>刚发出，不能和整月帖直接比热度，但目录本身还没有给出做法</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>把一次制作拆成多个平台各自要填的字段。</strong> → 迁到微李玩AI：一条检验科普成片，分别写公众号标题、视频号简介和封面要保留的信息，不要只说「一键分发」。</li>
+<li><strong>评论区反复要的教程，做成可打开的 Skill 或步骤，并写清目前支持哪几种效果。</strong> → 迁到 LIS 科普：读者问「报告怎么讲给患者」时，给出两种口播结构，而不是只说以后会做。</li>
+<li><strong>引用别人的工作流时，补上自己的使用条件和产出。</strong> → 迁到 AI 入企：转述一个知识库案例时，写清输入是什么、产出是纪要还是手册，以及哪些数据不能随便导出。</li>
+<li><strong>现场评审可以写完成度，但要补一个可复用的判断标准。</strong> → 迁到小程序或定制项目复盘：不要只说「完成度高」，写验收看了哪一项。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：把微信聊天记录说成可以无痛获取，容易碰到隐私和平台规则。</li>
+<li>信任与品牌损耗：医院和检验场景里的聊天、报告、患者信息不能按「个人知识库」来处理。</li>
+<li>与我们定位冲突点：Bio 里的企业 AI 落地，如果只停留在工具上手和内容分发，读者看不到交付边界。年末导购帖如果没有自己的使用记录，也不宜照搬。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条「一鱼多吃」草稿：同一条 LIS 科普，列出公众号、视频号各自的标题、封面和简介字段。先给人审。</li>
+<li>从评论或客户问题里挑一个反复出现的问题，做成两种可执行效果，而不是只发感想。</li>
+<li>不把导出聊天记录、群记录当作内容素材。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 796179107172257792，start_time=2026-12-01T00:00:00Z，exclude=retweets,replies。分页取完，返回 156 条，去掉其中的自回复后主帖 144 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-31 上午 Asia/Shanghai。</li>
+<li>关键帖复核：get_posts_by_ids。微信知识库为 424,702 曝 / 2,220 藏；一鱼多吃为 99,251 曝 / 1,111 藏；剪辑教程为 25,988 曝 / 292 藏。</li>
+<li>窗口主帖收藏合计 5,856，曝光合计 1,292,843。</li>
+<li>被引用原帖：@leaf_sanren 2137541467631742976，正文写 35 个微信群、11.4 万条群聊。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>lauren · @poteto · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-a.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 一句赞叹能拿到曝光，写成可调用技能的决策原则更容易被收藏</span>
+    <h1>lauren · @poteto</h1>
+<blockquote>
+<p>可学 · 一句玩笑或成片能拿到最大曝光；把决策原则、项目目标和实证检查写成可调用的技能，更容易被收藏</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/poteto</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2026-12-31 09:08–09:12 读取账号资料与主帖，随后按帖子编号复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>lauren / @poteto</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2014-09-26，约 12.3 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>590,160 / 911 / 8,742</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>569 / 3,803</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio 写 Grok Bot Super Overlord at SpaceXSI。粉关比约 647.8:1。置顶是 2026-11-15 02:36 的 AIE 演讲：6,085,873 曝 / 15,995 赞 / 642 回复 / 13,753 藏。置顶不在本次 12 月主帖窗口内。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个讲 Agent 如何做决定、以及产品交互该用什么词的海外工程账号。窗口里曝光最高的是「generational prompter」，收藏最高的是新项目里的三个技能：设计原则、项目目标、对照原则做实证检查。学的是把判断标准写成 Agent 能反复调用的条目；不学只丢一句赞叹。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> 在 SpaceXSI 做 Grok Bot 相关工作。具体职责以 Bio 原文为准，不额外推断。</li>
+<li><strong>时间线实际：</strong> 2026-12-01 12:52 至 12-31 03:27（Asia/Shanghai），主帖 58 条。内容包括技能与原则、对「software factory」一词的批评、交互词汇，以及短句配视频。</li>
+<li><strong>目标受众：</strong> 用 Agent 做产品和工程决策的人，以及关心交互细节的开发者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 把「怎么决定」拆成少数几个可调用的技能，并说明前期仍要人在回路里，原则写够并评估之后，模型才更能代为判断。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 很短。时间线里更具体的是设计原则、目标和研究方法，而不是职位介绍。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口：2026-12-01 00:00 UTC 起，至采集时。主帖 58 条。窗口主帖曝光合计 51,633,348，收藏合计 237,862，整体收藏率约 0.461%。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>短句加视频</td>
+<td>曝光第一</td>
+<td><a href="https://x.com/poteto/status/2131297203998036158">generational prompter</a></td>
+<td>12,833,021 曝 / 86,333 赞 / 1,268 回复 / 23,940 藏</td>
+</tr>
+<tr>
+<td>批评被用滥的词</td>
+<td>收藏第二</td>
+<td><a href="https://x.com/poteto/status/2130046873268334977">software factory</a></td>
+<td>3,109,327 曝 / 15,468 赞 / 502 回复 / 27,325 藏</td>
+</tr>
+<tr>
+<td>三个可调用技能</td>
+<td>收藏第一</td>
+<td><a href="https://x.com/poteto/status/2137630422595231887">3 skills</a></td>
+<td>2,899,365 曝 / 28,899 赞 / 1,090 回复 / 38,782 藏</td>
+</tr>
+<tr>
+<td>短句判断</td>
+<td>曝光第四</td>
+<td><a href="https://x.com/poteto/status/2133112995723292804">the student has become the master</a></td>
+<td>2,351,515 曝 / 36,999 赞 / 670 回复 / 10,232 藏</td>
+</tr>
+<tr>
+<td>纠正 Agent 时的一个动作</td>
+<td>曝光第五</td>
+<td><a href="https://x.com/poteto/status/2134680206749352047">shift left</a></td>
+<td>1,817,189 曝 / 17,875 赞 / 714 回复 / 6,673 藏</td>
+</tr>
+<tr>
+<td>交互和系统词汇表</td>
+<td>收藏前排</td>
+<td><a href="https://x.com/poteto/status/2128224903812006072">learn new words</a></td>
+<td>1,667,801 曝 / 15,147 赞 / 466 回复 / 15,936 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。关键帖数字为按帖子编号复核值。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/poteto/status/2131297203998036158">generational prompter</a>（12-11 15:57）</td>
+<td>12,833,021</td>
+<td>86,333</td>
+<td>1,268</td>
+<td>23,940 藏，收藏率约 0.187%。正文几乎只有一句和视频。曝光远高于粉丝数，收藏率是这五条里最低的。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/poteto/status/2130046873268334977">software factory</a>（12-08 05:08）</td>
+<td>3,109,327</td>
+<td>15,468</td>
+<td>502</td>
+<td>27,325 藏，收藏率约 0.879%。指出这个词已经被用到失去意义。有判断的长一点的批评，收藏率高于一句赞叹。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/poteto/status/2137630422595231887">3 skills</a>（12-29 03:23）</td>
+<td>2,899,365</td>
+<td>28,899</td>
+<td>1,090</td>
+<td>38,782 藏，收藏率约 1.338%，是窗口收藏第一。三个技能分别管决策原则、如何衡量成功、把新想法对照原则做实证检查。并写明前期要人在回路里。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/poteto/status/2133112995723292804">the student has become the master</a>（12-16 16:12）</td>
+<td>2,351,515</td>
+<td>36,999</td>
+<td>670</td>
+<td>10,232 藏，收藏率约 0.435%。短句加链接，收藏率低于技能帖。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/poteto/status/2134680206749352047">shift left</a>（12-20 23:59）</td>
+<td>1,817,189</td>
+<td>17,875</td>
+<td>714</td>
+<td>6,673 藏，收藏率约 0.367%。给出一个纠正 Agent 时可用的说法。短，但有动作。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：<a href="https://x.com/poteto/status/2128224903812006072">learn new words</a>（12-03 04:28）1,667,801 曝 / 15,936 藏，收藏率约 0.956%。列出 coyote time、hitstop、perceived latency、optimistic UI 等词，并说只能提出自己想象得到的要求。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天主帖（12-24 00:00 起，Asia/Shanghai）：10 条。</li>
+<li>12-03 和 12-14 各 4 条。</li>
+<li>主帖时段（Asia/Shanghai）：05 点 8 条，03 点和 02 点各 6 条。这是北京时间凌晨，对应她所在时区的白天或傍晚，不宜直接当成我们的发布时间建议。</li>
+<li>最近一段含回复的抽样 25 条（12-28 至 12-31）里，回复 21 条、原创 3 条、引用 1 条。</li>
+<li>曝光基数很大。比较时看收藏率，不看绝对收藏。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 647.8:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 最近抽样里回复很多。</li>
+<li><strong>钩子话术：</strong> 「generational prompter」靠一句评价和视频扩散。技能帖靠三个命名清楚的条目。</li>
+<li><strong>平台激励：</strong> 有蓝标。置顶演讲收藏 13,753，是长期资产，但不在本窗口 Top5。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 未见以擦边为主。</li>
+<li><strong>跨平台导流：</strong> 置顶导向演讲。窗口技能帖以正文为主。</li>
+<li><strong>其他（今天的看数角度）：</strong> 曝光第一的短句，收藏率约 0.187%，引用 1,943 次，转发也高，说明它被传开了。技能帖曝光约为它的四分之一不到，收藏 38,782，高于短句的 23,940。被传开和被存下来不是同一条。词汇表收藏率约 0.956%，也高于短句。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>三个技能</th>
+<th>一句赞叹</th>
+<th>相对较低的展示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/poteto/status/2137630422595231887">3 skills</a> 2,899,365 曝 / 38,782 藏</td>
+<td><a href="https://x.com/poteto/status/2131297203998036158">generational prompter</a> 12,833,021 曝 / 23,940 藏</td>
+<td><a href="https://x.com/poteto/status/2127838730383663115">response time</a> 152,366 曝 / 128 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>三个命名技能 + 何时需要人在回路</td>
+<td>一句评价 + 视频</td>
+<td>一句感受 + 链接</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>原则、目标、实证检查</td>
+<td>赞叹</td>
+<td>响应时间</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 1.338%</td>
+<td>收藏率约 0.187%</td>
+<td>在这个账号里属于低位，绝对曝光仍高</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>把决策标准写成少数几个可调用的条目。</strong> → 迁到 AI 入企：给 Agent 三份说明：什么原则不能破、怎样算做成、新需求如何对照原则检查。前期由人补全。</li>
+<li><strong>给交互问题准备准确的词。</strong> → 迁到小程序：评审时用「感知延迟」「乐观更新」「渐进披露」，比只说「体验不好」更容易改。</li>
+<li><strong>纠正 Agent 时给一个固定动作。</strong> → 迁到定制开发：发现它做错时，要求它回到更早的约束，而不是只说「不对」。</li>
+<li><strong>短句可以传播，但不要用它代替方法。</strong> → 迁到微李玩AI：成片或一句评价之后，补一条写清原则和验收的帖。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：未见。</li>
+<li>信任与品牌损耗：账号曝光量级和我们不同，不能按绝对收藏定目标。</li>
+<li>与我们定位冲突点：三个技能是工程决策框架。搬到检验业务时，原则必须包括不能改写的医学和数据边界，不能让 Agent 自行决定。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一版「三个技能」草稿，改成 LIS 或 AI 入企语境：不可破的原则、验收标准、新需求如何对照检查。先给人审。</li>
+<li>给小程序评审准备 6 个交互词，下次评审直接用。</li>
+<li>对照自己的帖：曝光最高的一条，和收藏率最高的一条，是不是同一条。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 2832427459，start_time=2026-12-01T00:00:00Z，exclude=retweets,replies。分页取完，主帖 58 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2026-12-31 上午 Asia/Shanghai。</li>
+<li>关键帖复核：get_posts_by_ids。三个技能为 2,899,365 曝 / 38,782 藏；generational prompter 为 12,833,021 曝 / 23,940 藏；software factory 为 3,109,327 曝 / 27,325 藏。</li>
+<li>窗口主帖收藏合计 237,862，曝光合计 51,633,348。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
