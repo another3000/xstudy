@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bindu Reddy · @bindureddy · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-d.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 按任务列出该用哪个模型，比发布当天的欢呼更容易被收藏；欢呼能拿到极大曝光</span>
+    <h1>Bindu Reddy · @bindureddy</h1>
+<blockquote>
+<p>可学 · 按任务列出该用哪个模型，比发布当天的欢呼更容易被收藏；欢呼能拿到极大曝光</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/bindureddy</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2027-01-02 上午读取账号资料与主帖，随后按帖子编号复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Bindu Reddy / @bindureddy</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2007-05-29，约 19.6 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>393,943 / 310 / 19,358</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>1,857 / 3,369</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio 写 Abacus.AI CEO，做 AI Agent，前 AWS 与 Google。粉关比约 1270.8:1。本次资料未返回置顶帖。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个海外 AI 公司负责人，高频评论模型发布、开源和监管争论。窗口曝光第一是 GPT Astra 6.3 发布当天的欢呼，曝光超过两百万，收藏只有 79。收藏第一是一条月度回顾清单。收藏率最高的是按任务分配模型的对照表。发布欢呼负责被看见，能拿去选型的对照表更容易被存。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> Abacus.AI 的 CEO，面向企业建设 AI Agent。</li>
+<li><strong>时间线实际：</strong> 2026-12-01 09:12 至 2027-01-02 08:45（Asia/Shanghai），主帖 76 条，全部是原创。大量内容是模型排名、价格、速度，以及对 OpenAI、Anthropic 监管立场的批评。</li>
+<li><strong>目标受众：</strong> 关注前沿模型和开源模型的海外开发者、创业者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 用自家工程团队有多少人切换、便宜多少、适合哪类任务，给判断加上使用现场。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 是公司产品。时间线更多是行业评论和模型站队，产品名偶尔出现在发布帖里。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口：2026-12-01 00:00 UTC 起，至采集时。主帖 76 条。窗口主帖曝光合计 3,867,778，收藏合计 2,676，整体收藏率约 0.069%。中位曝光 16,050。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型发布欢呼</td>
+<td>曝光第一，收藏率极低</td>
+<td><a href="https://x.com/bindureddy/status/2131469139361530342">GPT Astra 6.3 Is Here</a></td>
+<td>2,335,583 曝 / 1,045 赞 / 36 回复 / 79 藏</td>
+</tr>
+<tr>
+<td>月度回顾清单</td>
+<td>收藏数第一</td>
+<td><a href="https://x.com/bindureddy/status/2127571617664626723">In case you missed it</a></td>
+<td>56,378 曝 / 1,139 赞 / 99 回复 / 149 藏</td>
+</tr>
+<tr>
+<td>按任务选模型</td>
+<td>收藏率最高</td>
+<td><a href="https://x.com/bindureddy/status/2132468808359317909">Use the best model for the task</a></td>
+<td>20,731 曝 / 276 赞 / 97 回复 / 133 藏</td>
+</tr>
+<tr>
+<td>带团队切换比例的模型评价</td>
+<td>收藏中等</td>
+<td><a href="https://x.com/bindureddy/status/2133339224145551540">Astra 6.3 coding</a></td>
+<td>49,901 曝 / 799 赞 / 84 回复 / 102 藏</td>
+</tr>
+<tr>
+<td>开源榜单</td>
+<td>收藏中等</td>
+<td><a href="https://x.com/bindureddy/status/2138387947917554174">Kimi K3.2 Flash</a></td>
+<td>45,532 曝 / 398 赞 / 84 回复 / 112 藏</td>
+</tr>
+<tr>
+<td>两个模型各擅长什么</td>
+<td>收藏率中等</td>
+<td><a href="https://x.com/bindureddy/status/2131879348282257598">Neon and Astra</a></td>
+<td>20,186 曝 / 254 赞 / 53 回复 / 68 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。关键帖数字为按帖子编号复核值。时间为 Asia/Shanghai。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/bindureddy/status/2131469139361530342">BOOM! GPT Astra 6.3 Is Here</a>（12-12 03:20）</td>
+<td>2,335,583</td>
+<td>1,045</td>
+<td>36</td>
+<td>79 藏，收藏率约 0.003%。约占窗口曝光 3,867,778 的 60.4%，只约占窗口收藏 2,676 的 3.0%。发布瞬间能被大量看见，几乎不留下可再用的结构。帖内还写到正在 ChatLLM 上线。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/bindureddy/status/2128286902881251592">Gemini Krypton is coming and will be a step above Neon</a>（12-03 08:35）</td>
+<td>87,770</td>
+<td>1,253</td>
+<td>94</td>
+<td>66 藏，收藏率约 0.075%。预测下一款模型，收藏仍低。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/bindureddy/status/2127571617664626723">In case you missed it 月度回顾</a>（12-01 09:12）</td>
+<td>56,378</td>
+<td>1,139</td>
+<td>99</td>
+<td>149 藏，收藏第一，收藏率约 0.264%。多条事实并列，比单句欢呼更值得存，但仍混有立场判断。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/bindureddy/status/2133339224145551540">Astra 6.3 Is The New Supreme King of Coding</a>（12-17 07:11）</td>
+<td>49,901</td>
+<td>799</td>
+<td>84</td>
+<td>102 藏，收藏率约 0.204%。写了比 Opus 5.5 高约 10 分、便宜 50%，以及工程团队 25% 本周切换。有使用比例，比纯欢呼更具体。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/bindureddy/status/2138387947917554174">Kimi K3.2 Flash Tops The Open-Source Leaderboard</a>（12-31 05:33）</td>
+<td>45,532</td>
+<td>398</td>
+<td>84</td>
+<td>112 藏，收藏率约 0.246%。榜单加价格对比，并补了一句什么任务不必上最贵模型。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：<a href="https://x.com/bindureddy/status/2132468808359317909">Use the best model for the task</a>（12-14 21:32）20,731 曝 / 133 藏，收藏率约 0.642%，是窗口里收藏率最高的一条。它按数据分析、编码、个人 Agent、图像、浏览器、设计、视频、语音、定时任务列出模型。<a href="https://x.com/bindureddy/status/2131879348282257598">Neon and Astra are best in class for different use-cases</a>（12-13 06:30）20,186 曝 / 68 藏，收藏率约 0.337%，把两个模型的长处分开写。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天主帖（12-26 起，Asia/Shanghai）：21 条。</li>
+<li>12-27、12-30 各 4 条，是窗口里较密的两天。</li>
+<li>主帖时段（Asia/Shanghai）：11 点 8 条，08 点和 10 点各 7 条。这些是北京时间，对应她所在的美国时段需另行换算，这里只记采集时区。</li>
+<li>本次窗口排除转推和回复，只统计主帖。</li>
+<li>产能靠连续评论发布和争论，不靠长教程。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 1270.8:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 本次未把回复计入窗口。</li>
+<li><strong>钩子话术：</strong> 「BOOM」「Supreme King」「Tops The Leaderboard」制造发布感。对照表的开头是「Use the best model for the task」。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 未见擦边。部分帖子用强烈贬损评价竞争对手，属于站队表达。</li>
+<li><strong>跨平台导流：</strong> 发布帖提到 ChatLLM 和 Livebench。</li>
+<li><strong>其他（今天的看数角度）：</strong> 曝光和收藏可以严重错位。发布欢呼拿走窗口六成曝光，只拿走约 3% 的收藏。按任务列出模型的帖子曝光只有对照表那一档，收藏率约 0.642%。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>发布欢呼</th>
+<th>任务对照表</th>
+<th>月度回顾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/bindureddy/status/2131469139361530342">欢呼</a> 2,335,583 曝 / 79 藏</td>
+<td><a href="https://x.com/bindureddy/status/2132468808359317909">对照表</a> 20,731 曝 / 133 藏</td>
+<td><a href="https://x.com/bindureddy/status/2127571617664626723">回顾</a> 56,378 曝 / 149 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>一句发布 + 去哪看</td>
+<td>任务到模型的逐行对照</td>
+<td>多条短事实</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>BOOM</td>
+<td>十个任务各配一个模型</td>
+<td>GPU 价格、用量变化</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 0.003%</td>
+<td>收藏率约 0.642%</td>
+<td>收藏率约 0.264%</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>按任务写模型，不按发布写欢呼。</strong> → 迁到 AI 入企：给检验或办公场景列“这类任务先用哪类工具、哪一步必须人工看”。</li>
+<li><strong>评价里放一个使用比例或价格差。</strong> → 迁到微李玩AI：说模型切换时，写清自己这边多少任务换了、贵在哪，不写“封王”。</li>
+<li><strong>把两个模型的长处分行写。</strong> → 迁到 LIS / 定制开发：一个负责起草，一个负责核对，分行写各自适合的步骤。</li>
+<li><strong>发布当天可以报事实，交付物另写。</strong> → 迁到内容节奏：快讯负责出现，对照表负责被收藏。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：未见明显违规操作。</li>
+<li>信任与品牌损耗：对竞争对手和监管人物的贬损措辞，不适合医院和企业沟通。</li>
+<li>与我们定位冲突点：模型排名和“25% 团队切换”是她的说法，迁移时换成我们自己的试用记录。不学站队骂战。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周做一张“任务 → 工具 → 人工确认点”的短对照，落到 LIS 或 AI 入企的一个流程，先给人审。</li>
+<li>如果要评论一次模型发布，另写一条带适用任务的说明，不把欢呼当正文。</li>
+<li>回看自己的快讯：曝光高的那条，收藏是不是明显更低。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 6398252，start_time=2026-12-01T00:00:00Z，exclude=retweets,replies。分页取完，主帖 76 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2027-01-02 上午 Asia/Shanghai。</li>
+<li>关键帖复核：get_posts_by_ids。发布欢呼 2,335,583 曝 / 79 藏；任务对照表 20,731 曝 / 133 藏；月度回顾 56,378 曝 / 149 藏。</li>
+<li>窗口主帖收藏合计 2,676，曝光合计 3,867,778。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

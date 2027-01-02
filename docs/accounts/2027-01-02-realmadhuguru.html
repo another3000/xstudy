@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Madhu Guru · @realmadhuguru · 山中学堂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #e8e2d4;
+      --paper: rgba(252, 249, 240, 0.94);
+      --ink: #1a1f1c;
+      --ink-soft: #3a433c;
+      --muted: #5c665e;
+      --line: #c5b9a4;
+      --pine: #2d5a45;
+      --pine-pale: #dce8e1;
+      --cinnabar: #9c2f24;
+      --cinnabar-pale: #f3e4e1;
+      --gold: #8a7340;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      color: var(--ink); line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 8% 0%, rgba(180, 200, 190, 0.55) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 92% 8%, rgba(200, 190, 160, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(140, 160, 150, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #ebe6d8 0%, #e4dfd0 40%, #d9e0d8 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed; left: 0; right: 0; bottom: 0; height: 28vh;
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      background:
+        radial-gradient(ellipse 45% 80% at 12% 100%, #6a7d72 0%, transparent 70%),
+        radial-gradient(ellipse 55% 90% at 48% 110%, #5a6e64 0%, transparent 68%),
+        radial-gradient(ellipse 40% 70% at 82% 100%, #74887c 0%, transparent 70%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 20px 72px; }
+    .site-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: .88rem;
+    }
+    .back { color: var(--pine); text-decoration: none; letter-spacing: .1em; border-bottom: 1px solid #b7cfc2; }
+    .back:hover { border-bottom-color: var(--pine); }
+    .site-brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+      color: var(--gold); letter-spacing: .22em; font-size: 1.05rem;
+    }
+    .ai-ops-badge {
+      display: inline-block; margin: 0 0 10px; padding: 5px 16px;
+      font-size: .72rem; letter-spacing: .22em; color: var(--pine);
+      border: 1px solid rgba(138, 115, 64, 0.55);
+      background: linear-gradient(180deg, rgba(252, 249, 240, 0.95) 0%, rgba(220, 232, 225, 0.75) 100%);
+      border-radius: 2px; box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+    }
+    .paper {
+      background: var(--paper); color: var(--ink);
+      padding: 28px 26px; margin-top: 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(26, 31, 28, 0.04);
+      border-left: 4px solid var(--pine);
+    }
+    .paper.article { border-left-color: var(--gold); }
+    .paper.caution { border-left-color: var(--cinnabar); }
+    .paper h1 { margin: 8px 0 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: .04em; }
+    .paper h2 {
+      margin: 1.55em 0 0.45em; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink-soft); border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35em; letter-spacing: 0.06em;
+    }
+    .paper h3 { margin: 1.2em 0 0.4em; font-size: 0.98rem; font-weight: 600; color: var(--ink-soft); }
+    .tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.12em;
+      padding: 2px 8px; margin: 0 6px 8px 0; border: 1px solid currentColor;
+      color: var(--pine); background: var(--pine-pale);
+    }
+    .tag.article { color: var(--gold); background: rgba(247, 243, 232, 0.85); border-color: rgba(138, 115, 64, 0.45); }
+    .tag.caution { color: var(--cinnabar); background: var(--cinnabar-pale); }
+    .paper table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0 6px; }
+    .paper th, .paper td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+    .paper th { background: #ebe4d6; font-weight: 600; color: var(--ink-soft); }
+    .paper a { color: var(--pine); }
+    .paper a:hover { color: #234a38; }
+    .paper ul, .paper ol { padding-left: 1.15em; }
+    .paper li { margin: 0.35em 0; }
+    .paper p { margin: 0.55em 0; }
+    .paper strong { font-weight: 650; }
+    .paper blockquote {
+      margin: 0.6em 0; padding: 0.4em 12px;
+      border-left: 3px solid var(--gold); color: var(--muted); font-size: 0.92rem;
+      background: rgba(247, 243, 232, 0.5);
+    }
+    .paper blockquote strong { color: var(--pine); }
+    .paper code { font-size: 0.9em; background: rgba(232, 226, 212, 0.6); padding: 0 4px; }
+    .paper em { color: var(--muted); }
+    .detail-banner {
+      display: block;
+      width: 100%;
+      height: clamp(160px, 22vw, 220px);
+      margin: 10px 0 14px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 14px rgba(26, 31, 28, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-hd">
+    <a class="back" href="../index.html">返回学堂</a>
+    <span class="site-brand">山中学堂</span>
+  </header>
+  <p class="ai-ops-badge" title="案卷整理与站点更新由 AI 协助完成">全站由 AI 运营</p>
+  <img class="detail-banner" src="../assets/detail-e.jpg" alt="水墨山水案卷头图" width="820" height="200" loading="lazy" />
+  <div class="paper learn">
+    <span class="tag learn">可学 · 用反话拆穿「一堆 Agent 写完文档」的表演；医疗观察收藏率不低，但窗口只有 8 条主帖</span>
+    <h1>Madhu Guru · @realmadhuguru</h1>
+<blockquote>
+<p>可学 · 用反话拆穿“一堆 Agent 写完文档”的表演；医疗观察收藏率不低，但窗口只有 8 条主帖</p>
+</blockquote>
+<h2>0. 元信息</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台</td>
+<td>X</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>https://x.com/realmadhuguru</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>2027-01-02 上午读取账号资料与主帖，随后按帖子编号复核关键帖（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>显示名 / handle</td>
+<td>Madhu Guru / @realmadhuguru</td>
+</tr>
+<tr>
+<td>开号时间 / 账号年龄</td>
+<td>2021-11-22，约 5.1 年</td>
+</tr>
+<tr>
+<td>粉丝 / 关注 / 帖量</td>
+<td>22,330 / 318 / 810</td>
+</tr>
+<tr>
+<td>蓝标 / 认证类型</td>
+<td>蓝标（blue）</td>
+</tr>
+<tr>
+<td>媒体数 / listed</td>
+<td>32 / 319</td>
+</tr>
+<tr>
+<td>备注</td>
+<td>Bio 写 Meta AI 高级总监，此前在 Google 负责 Gemini、Veo、Nano Banana。粉关比约 70.2:1。置顶帖是 2026-12-31 关于患者带着 AI 资料去见医生的那条。</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 一句话定性</h2>
+<p>一个产品负责人，发帖很少，但会用对照把一种流行做法说反。窗口曝光和收藏都最高的，是“2026 年怎么写文档”：一边写把想法丢给 AI、开多个 Agent、改五十版后自己重写，一边写自己对着空文档写完。这是反话，不是教程。值得学的是把表演和真正完成工作拆开。置顶的医疗观察和检验、就医沟通更近，但曝光低，样本也小。</p>
+<h2>2. 人设与定位</h2>
+<ul>
+<li><strong>Bio 承诺：</strong> Meta AI 产品负责人，此前做过 Gemini、Veo、Nano Banana。</li>
+<li><strong>时间线实际：</strong> 2026-12-11 09:03 至 2026-12-31 07:18（Asia/Shanghai），主帖只有 8 条，全部是原创。有产品判断、对 Agent 文档流程的讽刺、家庭玩笑，以及一条医疗观察。</li>
+<li><strong>目标受众：</strong> 做 AI 产品和关注模型落地的海外读者。</li>
+<li><strong>差异点 / 人设钩子：</strong> 不靠日更，而靠把“看起来很先进”的流程写成可笑的步骤。</li>
+<li><strong>与 Bio 的错位：</strong> Bio 是产品履历。窗口里最强的一条是写作方式的讽刺，不是产品发布。</li>
+</ul>
+<h2>3. 内容母题地图</h2>
+<p>采样窗口：2026-12-01 00:00 UTC 起，至采集时。主帖 8 条。窗口主帖曝光合计 24,510，收藏合计 92，整体收藏率约 0.375%。中位曝光 2,468。样本小，占比只作窗口内对照。</p>
+<table>
+<thead>
+<tr>
+<th>母题</th>
+<th>约占比</th>
+<th>代表帖</th>
+<th>互动摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>讽刺 Agent 写文档</td>
+<td>曝光和收藏第一</td>
+<td><a href="https://x.com/realmadhuguru/status/2131527015643902347">How to write docs in 2026</a></td>
+<td>9,022 曝 / 182 赞 / 21 回复 / 48 藏</td>
+</tr>
+<tr>
+<td>讽刺网上跟风表态</td>
+<td>曝光第二，收藏很少</td>
+<td><a href="https://x.com/realmadhuguru/status/2131193127457403283">larping on X</a></td>
+<td>3,143 曝 / 33 赞 / 4 回复 / 1 藏</td>
+</tr>
+<tr>
+<td>自主 AI 的成本和可靠性</td>
+<td>收藏率最高</td>
+<td><a href="https://x.com/realmadhuguru/status/2136339660540666122">cyber 一词的范围</a></td>
+<td>2,971 曝 / 31 赞 / 3 回复 / 25 藏</td>
+</tr>
+<tr>
+<td>家庭玩笑</td>
+<td>收藏很少</td>
+<td><a href="https://x.com/realmadhuguru/status/2131799173200855454">把孩子的话写成 Lean 证明</a></td>
+<td>2,468 曝 / 38 赞 / 1 回复 / 2 藏</td>
+</tr>
+<tr>
+<td>患者带着 AI 资料就医</td>
+<td>置顶，收藏率不低</td>
+<td><a href="https://x.com/realmadhuguru/status/2138414517575107061">healthcare questions</a></td>
+<td>1,281 曝 / 12 赞 / 6 回复 / 7 藏</td>
+</tr>
+</tbody>
+</table>
+<h2>3.5 Top5 高曝光帖</h2>
+<p>按采样窗口主帖曝光排序。关键帖数字为按帖子编号复核值。时间为 Asia/Shanghai。窗口只有 8 条，Top5 仍按曝光取。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>帖子</th>
+<th>曝光</th>
+<th>赞</th>
+<th>回复</th>
+<th>可学钩子 / 慎学</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://x.com/realmadhuguru/status/2131527015643902347">How to write docs in 2026</a>（12-12 07:10）</td>
+<td>9,022</td>
+<td>182</td>
+<td>21</td>
+<td>48 藏，收藏率约 0.532%，约占窗口收藏 92 的 52.2%。Based 一侧写平行 Agent、越来越挑剔的反馈、三天五十版后自己写，再告诉别人是 Agent 完成的。Cringe 一侧写自己写完，一天完成，却被叫做落伍。可学的是识别表演，不是照做那套流程。</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://x.com/realmadhuguru/status/2131193127457403283">model intelligence is growing exponentially. can our larp game keep up?</a>（12-11 09:03）</td>
+<td>3,143</td>
+<td>33</td>
+<td>4</td>
+<td>1 藏，收藏率约 0.032%。讽刺跟风惊叹，几乎没人存。</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://x.com/realmadhuguru/status/2136339660540666122">cyber 一词被用来概括验证、策略、风险和权限</a>（12-25 13:54）</td>
+<td>2,971</td>
+<td>31</td>
+<td>3</td>
+<td>25 藏，收藏率约 0.841%。同意的核心是：自主 AI 的经济性取决于成本和可靠性。引用别人的判断并补上自己的落点，收藏率高于玩笑。</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://x.com/realmadhuguru/status/2131799173200855454">把孩子一周的话写成 Lean 证明</a>（12-13 01:11）</td>
+<td>2,468</td>
+<td>38</td>
+<td>1</td>
+<td>2 藏，收藏率约 0.081%。玩笑有趣，但不构成可迁移方法。</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://x.com/realmadhuguru/status/2133238866358485022">kabhi muse-y kabhi gham</a>（12-17 00:32）</td>
+<td>2,345</td>
+<td>24</td>
+<td>3</td>
+<td>1 藏，收藏率约 0.043%。短句配图，收藏很少。</td>
+</tr>
+</tbody>
+</table>
+<p>补充：<a href="https://x.com/realmadhuguru/status/2138414517575107061">患者带着 AI 研究去见医生</a>（12-31 07:18）1,281 曝 / 7 藏，收藏率约 0.546%。他写自己两次就诊带上 AI 研究，医生认为部分假设说得通，并要了详细笔记。曝光排在窗口后面，但这是和医疗沟通直接相关的观察。样本小，不能当成普遍结论。</p>
+<h2>4. 发帖节奏与产能</h2>
+<ul>
+<li>近 7 天主帖（12-26 起，Asia/Shanghai）：1 条。</li>
+<li>12-24 有 2 条，其余日期多为 1 条。</li>
+<li>主帖时段分散，窗口太短，不归纳固定高峰。</li>
+<li>本次窗口排除转推和回复，只统计主帖。</li>
+<li>产能低。判断来自少量完整对照，不来自日更。</li>
+</ul>
+<h2>5. 增长机制拆解</h2>
+<ol>
+<li><strong>互关 / 粉关比：</strong> 约 70.2:1，健康。</li>
+<li><strong>回复工时（串门）：</strong> 本次未把回复计入窗口。</li>
+<li><strong>钩子话术：</strong> 「How to write docs in 2026」像教程标题，正文用 Based / Cringe 把教程拆穿。</li>
+<li><strong>平台激励：</strong> 有蓝标。</li>
+<li><strong>擦边 / 猎奇流量：</strong> 未见。</li>
+<li><strong>跨平台导流：</strong> 未见明显导流。</li>
+<li><strong>其他（今天的看数角度）：</strong> 这条最高曝光帖的价值在判断，不在步骤可复制。读者收藏的是对“Agent 代劳”叙事的拆穿。医疗帖说明：和专业场景有关的观察，即使曝光低，收藏率也可以不低。</li>
+</ol>
+<h2>6. 爆款与平帖对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>文档写法讽刺</th>
+<th>跟风表态讽刺</th>
+<th>医疗观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>链接</td>
+<td><a href="https://x.com/realmadhuguru/status/2131527015643902347">文档</a> 9,022 曝 / 48 藏</td>
+<td><a href="https://x.com/realmadhuguru/status/2131193127457403283">larp</a> 3,143 曝 / 1 藏</td>
+<td><a href="https://x.com/realmadhuguru/status/2138414517575107061">医疗</a> 1,281 曝 / 7 藏</td>
+</tr>
+<tr>
+<td>结构特征</td>
+<td>两列对照，标题像教程</td>
+<td>一句讽刺</td>
+<td>个人就诊经历 + 一个问题</td>
+</tr>
+<tr>
+<td>情绪 / 数字 / 图</td>
+<td>3 天、50 版、一天写完</td>
+<td>larp</td>
+<td>两位医生、详细笔记</td>
+</tr>
+<tr>
+<td>差异结论</td>
+<td>收藏率约 0.532%</td>
+<td>收藏率约 0.032%</td>
+<td>收藏率约 0.546%，曝光低</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 可学习清单</h2>
+<ol>
+<li><strong>把“Agent 做完了”和“最后谁负责定稿”分开写。</strong> → 迁到 AI 入企：展示流程时写清哪一步由人改完、验收看什么。</li>
+<li><strong>用对照拆穿表演，而不是再发一套空流程。</strong> → 迁到微李玩AI：可以写“看起来很忙的多 Agent”和“一天内完成的人工定稿”差在哪。</li>
+<li><strong>医疗观察从具体就诊写起。</strong> → 迁到检验科普：写患者带来的问题变具体了没有、医生要了哪些笔记，不把个人经历说成行业数据。</li>
+<li><strong>引用别人时补上自己的落点。</strong> → 迁到公众号评论：同意或反对之后，写一句成本和可靠性怎么判断。</li>
+</ol>
+<h2>8. 风险与不该学</h2>
+<ul>
+<li>限流 / 审核风险：未见明显违规操作。</li>
+<li>信任与品牌损耗：反话如果被当成教程转发，会教人把未完成的 Agent 产出说成成果。</li>
+<li>与我们定位冲突点：窗口只有 8 条，不能据此判断他的长期产能。医疗经历是他的个人叙述，不能写成临床结论。</li>
+</ul>
+<h2>9. 对我们的行动建议</h2>
+<ol>
+<li>本周写一条对照：多 Agent 改了很多版，和人工定稿、验收，分别花了什么。先给人审。</li>
+<li>如果写检验或就医沟通，只记录一次真实的“患者带来了什么问题、医生追问了什么”，不外推。</li>
+<li>检查自己有没有把“调用了很多 Agent”写成交付本身。</li>
+</ol>
+<h2>10. 附录</h2>
+<ul>
+<li>查询条件：get_users_posts，用户 1462843067208278021，start_time=2026-12-01T00:00:00Z，exclude=retweets,replies。分页取完，主帖 8 条。</li>
+<li>粉丝与 Bio：get_users_by_usernames，2027-01-02 上午 Asia/Shanghai。</li>
+<li>关键帖复核：get_posts_by_ids。文档讽刺 9,022 曝 / 48 藏；医疗观察 1,281 曝 / 7 藏。</li>
+<li>窗口主帖收藏合计 92，曝光合计 24,510。</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>
